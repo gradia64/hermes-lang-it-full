@@ -369,7 +369,7 @@ assistant:
         body: "{1} è limitato a monte di {0}, non dal tuo account. Riprova tra un momento."
         title: "{1} è occupato in questo momento"
       usage_window:
-        body: L’utilizzo incluso del tuo piano è esaurito fino al ripristino. Aggiungi crediti in /topup per continuare.
+        body: L’utilizzo incluso del tuo piano è esaurito fino al ripristino. Aggiungi crediti in /billing topup per continuare.
         title: Utilizzo incluso esaurito
       workspace_unavailable:
         body: La cartella in cui lavora questa chat è stata spostata o eliminata, quindi il tuo messaggio non è stato eseguito. Ricrea la cartella, oppure usa «Sposta nel progetto» per assegnarne un’altra alla chat, poi riprova.
@@ -712,6 +712,11 @@ boot:
     title: Un aggiornamento precedente trattiene ancora Hermes
     titleUnverified: Hermes non può confermare che l’ultimo aggiornamento sia terminato
     unverified: L’assistente di aggiornamento non è riuscito a verificare chi possiede l’installazione di Hermes in questo momento. Hermes continua a controllare.
+  webapp:
+    ready: Hermes è pronto
+    steps:
+      startingConnection: Avvio della connessione
+      startingHermes: Avvio di Hermes…
 butterbar:
   goTo: Mostra avviso {0} di {1}
   legal:
@@ -1078,10 +1083,10 @@ composer:
   attachUrlTitle: Allega una URL
   attachmentOnly: Turno con solo allegato
   attachments: "{0} allegati"
+  browseAllSessions: Sfoglia tutte le sessioni…
   commandDescs:
     /agents: Mostra gli agenti attivi e le attività in corso
     /approvals: Mostra o imposta la modalità persistente di approvazione dei comandi pericolosi
-    /battery: Mostra o nascondi un indicatore di batteria a colori nella barra di stato
     /bg: Esegui un prompt in una sessione indipendente in background
     /blueprint: Configura un’automazione a partire da un template
     /branch: Ramifica l’ultimo messaggio in una nuova chat
@@ -1089,20 +1094,16 @@ composer:
     /btw: Fai una domanda a margine su questa conversazione senza interromperla
     /bundles: Elenca i pacchetti di skill (alias /<name> per più skill)
     /clear: avvia una nuova sessione
-    /codex-runtime: Attiva o disattiva il runtime codex app-server per i modelli OpenAI/Codex
     /compress: Comprimi il contesto di questa conversazione
     /context: Mostra la vista dettagliata della finestra di contesto con indicatore di utilizzo, suddivisione per categoria, statistiche di compressione e prestazioni
     /copy: copia la selezione o l’ultimo messaggio dell’assistente
     /debug: "Rapporto di debug (versioni, chiavi di configurazione, conteggi di errori; nessun testo di log): mostra l’informativa sulla privacy; /debug upload condivide i link"
     /details: controlla il livello di dettaglio della trascrizione
     /diff: Mostra le modifiche git nella directory di lavoro
-    /egress: Mostra lo stato del proxy di uscita di Docker
     /export: Esporta un profilo (configurazione, skill, tema) in un file condivisibile
-    /focus: "Attiva o disattiva la vista focus: solo il tuo prompt e la risposta finale"
     /goal: Fissa un obiettivo permanente su cui Hermes lavora per diversi turni finché non lo completa
     /handoff: Passa questa sessione a una piattaforma di messaggistica
     /hatch: Genera una nuova mascotte (apre il generatore)
-    /heartbeat: Configura un prompt ricorrente che torna su questa sessione quando è inattiva
     /help: Mostra i comandi slash del desktop
     /import: Importa un file di profilo condiviso come nuovo profilo
     /init: Genera o aggiorna le istruzioni di progetto AGENTS.md a partire da un’analisi del repository
@@ -1135,14 +1136,11 @@ composer:
     /status: Mostra lo stato della sessione corrente
     /steer: Inserisci un messaggio dopo la prossima chiamata allo strumento senza interrompere
     /stop: Ferma il turno attivo e i processi in background
-    /subgoal: Aggiungi o gestisci criteri aggiuntivi dell’obiettivo attivo
-    /subscription: Vedi il tuo piano Nous e cambialo nel browser
     /suggestions: Rivedi le automazioni suggerite (accetta/scarta)
     /timestamps: Mostra o nascondi le marche temporali [HH:MM] nei messaggi e in /history
     /title: Rinomina la sessione corrente
     /tools: "Gestisci gli strumenti: /tools [list|disable|enable] [name...]"
     /topic: Attiva o ispeziona le sessioni per argomento degli MD di Telegram
-    /topup: Mostra il tuo saldo Nous e gestisci la fatturazione nel portale
     /undo: Torna indietro di N turni dell’utente e chiedi di nuovo (1 per impostazione predefinita)
     /usage: Mostra l’uso dei token e i limiti di frequenza; `reset` riscatta un ripristino del limite di Codex accumulato
     /version: Mostra la versione di Hermes Agent
@@ -1814,6 +1812,9 @@ desktop:
   sessionBusy: Sessione occupata
   sessionExportFailed: Impossibile esportare la sessione
   sessionExported: Sessione esportata
+  sessionOpenFailed: Impossibile aprire questa sessione
+  sessionOwnerConflictBody: Un’altra chat con lo stesso ID è già aperta. Chiudila prima, oppure apri questa chat in una nuova finestra.
+  sessionOwnerConflictTitle: Impossibile aprire questa chat
   sessionUnavailable: Sessione non disponibile
   setProfileFailed: Impossibile impostare il profilo
   skillCommandsAvailable: "{0} comandi skill disponibili."
@@ -1879,6 +1880,24 @@ firstRun:
     plugins: Plugin
     theme: Colore d’accento
     tour: Tour
+  guide:
+    appearance: Aspetto
+    back: Indietro
+    check: Verifica la preparazione
+    checking: Verifica…
+    finish: Termina la configurazione
+    freeModel: Usa il modello gratuito
+    freeUnavailable: Il modello gratuito non è disponibile qui. Collega un provider oppure scegline uno più tardi.
+    intro: Qualche preferenza facoltativa e poi la tua chat normale. La configurazione non crea mai una conversazione.
+    model: Scegli un modello
+    privacy: La condivisione delle metriche di utilizzo è facoltativa.
+    providerNeeded: Collega un provider o usa il modello gratuito prima di inviare un messaggio.
+    providers: Collega un provider
+    ready: Il tuo modello è pronto.
+    resume: Riprendi la configurazione
+    skip: Salta la configurazione
+    title: Configura il tuo agente
+    upgradeRequired: Hermes su questa macchina va aggiornato per la configurazione senza sessione. Su quella macchina esegui hermes update, riavvia Hermes e riprova. Le tue chat restano invariate.
   install: Installa
   installed: Installato
   intro:
@@ -1973,6 +1992,21 @@ gatewayGroupOpen:
   lookupFailed: Impossibile cercare questo gruppo sul gateway. Riprova.
   missing: Questo gruppo del gateway non esiste più.
   opening: Apertura del gruppo del gateway…
+inbox:
+  emptyDesc: Quando un’attività pianificata termina, il suo risultato arriva qui.
+  emptyTitle: Ancora nessun risultato
+  loadFailed: Impossibile caricare la posta in arrivo
+  loading: Caricamento della posta in arrivo…
+  markReadFailed: Impossibile segnare il risultato come letto
+  newResultsBody: Apri la posta in arrivo per leggerli.
+  newResultsTitle: "{0} nuovi risultati di attività pianificate"
+  noPreview: Terminata senza una risposta.
+  refresh: Aggiorna
+  refreshing: Aggiornamento…
+  running: In esecuzione
+  title: Posta in arrivo
+  unread: Non letto
+  unreadCount: "{0} da leggere"
 install:
   activeDesc: Questa configurazione viene eseguita una sola volta. Il programma di installazione di Hermes sta scaricando le dipendenze e configurando la tua macchina. I successivi avvii salteranno questo passaggio.
   applyRemote: Applica e riconnetti
@@ -2061,6 +2095,8 @@ keepAwakeOffer:
   title: Il computer si è spento mentre Hermes lavorava
 keybinds:
   actions:
+    agents:
+      new: Nuovo profilo (pagina Profili)
     appearance:
       toggleMode: Attiva/disattiva chiaro / scuro
     composer:
@@ -2090,10 +2126,12 @@ keybinds:
     nav:
       agents: Apri agenti
       artifacts: Apri artefatti
+      back: Torna indietro
       capabilities: Apri skills
       commandCenter: Apri Centro comandi
       commandPalette: Apri palette dei comandi
       cron: Apri attività pianificate
+      forward: Vai avanti
       messaging: Apri messaggistica
       profiles: Apri profili
       settings: Apri le impostazioni
@@ -2462,7 +2500,6 @@ modelPicker:
   freeTier: Piano gratuito
   included: Tutti i modelli qui sotto sono inclusi
   includedUsedUp: Utilizzo incluso esaurito
-  largeFootnote: I modelli Large usano anche il tuo limite mensile dei modelli Large.
   limitNames:
     day: giornaliero
     month: mensile
@@ -2493,9 +2530,10 @@ modelPicker:
   today: Oggi
   topTier: Modelli Large (mensili)
   unknown: (sconosciuto)
-  usageLevels:
-    free: Gratis
-    top_tier: Large
+  usageBasis: 1× = prezzo di {0}
+  usageFree: Gratis
+  usageLessTip: Rispetto a {0}, usa meno dell’utilizzo del tuo piano per richiesta.
+  usageMultiplierTip: Rispetto a {1}, usa circa {0}× in più dell’utilizzo del tuo piano per richiesta.
   wasPrice: prima
   week: Settimana
 modelVisibility:
@@ -2673,6 +2711,7 @@ onboarding:
   preparingInstall: Hermes sta completando l’installazione. Al primo avvio di solito richiede meno di un minuto.
   price: "{0} in ingresso / {1} in uscita per Mtok"
   pro: Pro
+  qwenOAuthDiscontinued: "L’accesso OAuth a Qwen è stato dismesso. Esegui questo comando in un terminale, scegli un provider Qwen con chiave API e poi torna qui e scegli \"Accesso già effettuato\":"
   recommended: Consigliato
   reopenAuthPage: Riapri pagina di autorizzazione
   reopenVerification: Riapri pagina di verifica
@@ -2961,6 +3000,7 @@ promptNotices:
   compactedTurnUnavailable: Quel messaggio è stato riassunto durante la compressione della chat, quindi non può più essere ripristinato o modificato.
   desktopCommands:
     agentsEmpty: Nessun subagente attivo o processo in background in questa chat.
+    backupUsage: "uso: /backup export [profilo] | /backup import; /backup snapshot si esegue nel terminale"
     checkpointsDisabled: I checkpoint non sono attivati per questa sessione (imposta checkpoints.enabled in config.yaml).
     checkpointsEmpty: Ancora nessun checkpoint per questa directory di lavoro.
     checkpointsHeader: "Checkpoint (prima i più recenti):"
@@ -3019,6 +3059,8 @@ promptNotices:
     steerQueued: "steer in coda, arriva dopo la prossima chiamata a strumenti: \"{0}\""
     steerRejected: "steer rifiutato: nessun turno attivo, messo in coda per il prossimo turno"
     steerUsage: "uso: /steer <prompt>"
+    titleCleared: Titolo della sessione cancellato.
+    titleSet: "Titolo della sessione impostato: {0} (in coda mentre la sessione si inizializza)"
     undidOne: "annullato {0} messaggio: il messaggio rimosso è nel compositore"
     undidOther: "annullati {0} messaggi: il messaggio rimosso è nel compositore"
     undoNothing: niente da annullare
@@ -3032,9 +3074,10 @@ prompts:
   secretSendFailed: Impossibile inviare il segreto
   secretTitle: È richiesto un segreto
   sudoCommandUnavailable: Questo agente non ha indicato il comando. Annulla se non puoi verificarlo nella conversazione.
-  sudoDesc: Controlla il comando prima di inserire la tua password sudo. La password viene inviata all’agente che la esegue e viene salvata in cache per questa sessione.
+  sudoDesc: Controlla il comando prima di inserire la tua password sudo. Hermes la tiene in memoria e la passa a sudo, non al modello, per questo comando e per ogni altro comando sudo di questa sessione. L’output del comando arriva comunque al modello.
   sudoInstallDesc: Hermes ha bisogno della tua password sudo per installare i pacchetti di Bot Screen (TigerVNC + Xfce) sull’host del gateway. Viene inviata solo a quell’host.
   sudoPlaceholder: password sudo
+  sudoRequestClosed: Il comando non attende più la password. Eseguilo di nuovo.
   sudoSendFailed: Impossibile inviare la password sudo
   sudoTitle: Password di amministratore
   vaultCodeConfirm: Inserisci codice
@@ -3232,7 +3275,7 @@ settings:
     installed: Installato “{0}”.
     installing: Installazione…
     intro: Solo desktop. La modalità è la luminosità; il tema è la palette e la cornice della chat.
-    introSplashDesc: Il logotipo e la dicitura mostrati in una chat vuota.
+    introSplashDesc: Il logo e il prompt mostrati in una chat vuota.
     introSplashTitle: Schermata di benvenuto
     modelPricingDesc: Mostra i prezzi di input, output e lettura della cache per milione di token nel selettore dei modelli.
     modelPricingTitle: Prezzi dei modelli
@@ -3276,6 +3319,12 @@ settings:
     reactionsTitle: Reazioni ai messaggi
     reasoningCollapsedDesc: Mantiene disponibile il ragionamento in streaming senza espanderlo finché non lo apri.
     reasoningCollapsedTitle: Comprimi il ragionamento per impostazione predefinita
+    redesign:
+      embedsTitle: Anteprime dei link
+      introSplashTitle: Schermata di benvenuto
+      product: Semplice
+      toolViewDesc: Semplice nasconde i payload grezzi degli strumenti; Tecnico mostra input e output completi.
+      toolViewTitle: Chiamate agli strumenti
     removeTheme: Rimuovi tema
     resumeLastSessionDesc: Se attivato, l’app riapre la chat più recente all’avvio a freddo. Disattivalo per iniziare sempre con una chat nuova.
     resumeLastSessionTitle: Riapri l’ultima chat all’avvio
@@ -4642,6 +4691,9 @@ settings:
       credits:
         description: L’accesso ai crediti viene messo in pausa o ripristinato.
         label: Avvisi sui crediti
+      inbox:
+        description: Un’attività pianificata è terminata e il suo risultato è nella posta in arrivo.
+        label: Risultati delle attività pianificate
       input:
         description: Hermes ha fatto una domanda o ha bisogno di una password o di un segreto.
         label: Informazioni richieste
@@ -4755,6 +4807,8 @@ settings:
     connectAnother: Collega un altro provider
     connected: Connesso
     disconnect: Disconnetti
+    disconnectAccount: Disconnetti account
+    disconnectConfirm: Revoca l’accesso di Hermes al provider ed elimina le credenziali su questo dispositivo.
     disconnectInTerminal: Disconnetti (esegue il comando di rimozione nel terminale)
     failedRemove: Impossibile eliminare {0}
     haveApiKey: Hai una chiave API?
@@ -4763,6 +4817,7 @@ settings:
     localEndpoint:
       description: Collega Hermes a qualsiasi endpoint compatibile con OpenAI (Zyphra, vLLM, llama.cpp, Ollama, ecc.).
       title: Endpoint locale o personalizzato
+    manageConnections: Gestisci app collegate
     noKeysMatch: Nessun provider corrisponde alla tua ricerca.
     noProviderKeys: Nessuna chiave API di provider disponibile.
     otherProviders: Altri provider
@@ -4773,7 +4828,12 @@ settings:
     removeTerminalRunning: Disconnessione di {0} in esecuzione nel terminale…
     removedMessage: "{0} è stato eliminato."
     removedTitle: Account eliminato
+    revokeFailedMessage: L’accesso locale per {0} è stato rimosso, ma la revoca remota non è riuscita.
+    revokeFailedMessageWithUrl: L’accesso locale per {0} è stato rimosso, ma la revoca remota non è riuscita. Revoca l’accesso su {1}.
+    revokeFailedTitle: Credenziali locali rimosse, revoca remota non riuscita
     searchKeys: Cerca provider…
+    signOutConfirm: Gli altri dispositivi connessi a questo account restano collegati.
+    signOutLocal: Esci da questo dispositivo
   quickEntry:
     active: La scorciatoia è attiva.
     enabledDesc: Richiama un piccolo composer da qualsiasi punto con una scorciatoia globale e invia un prompt senza aprire Hermes.
@@ -5152,19 +5212,27 @@ shell:
     smartDescription: Valuta automaticamente le azioni e chiedi solo quando necessario
     title: Modalità di approvazione
   gatewayMenu:
+    checkAgain: Verifica di nuovo
     checkingInference: Verifica dell’inferenza
     connected: Connesso
     connecting: Connessione in corso
     connection: "Connessione: {0}"
+    connectionLabel: Connessione
     disconnected: Disconnesso
     gateway: Gateway
+    inferenceLabel: Inferenza
     inferenceNotReady: Inferenza non pronta
     inferenceReady: Inferenza pronta
+    machineSettings: Gateway
+    machineStatus: "Stato di {0}: {1}"
     messagingPlatforms: Piattaforme di messaggistica
     offline: Senza connessione
     openSystem: Apri pannello di sistema
     recentActivity: Attività recente
     reconnectGateway: Riconnetti il gateway
+    restartBody: Le attività in esecuzione su questo gateway si fermano. Il gateway torna disponibile dopo pochi secondi e si riconnette da solo.
+    restartTitle: Riavviare il gateway?
+    switchToMachine: Passa a questo gateway
     viewAllLogs: Vedi tutti i log →
   modelMenu:
     addFavorite: Aggiungi ai preferiti
@@ -5292,6 +5360,10 @@ shell:
     openStarmap: Apri grafo della memoria
     openWebhooks: Apri webhooks
     planUsageTitle: "{0} di utilizzo del piano usati · si azzera tra {1} · apri Fatturazione"
+    promptCacheCold: Cache fredda
+    promptCacheColdTitle: "La cache del prompt è fredda: il prossimo messaggio rielabora l’intero prompt al prezzo pieno"
+    promptCacheLive: Cache attiva
+    promptCacheLiveTitle: "La cache del prompt è attiva fino alle {0}: il prossimo messaggio la riusa, quindi costa meno e parte più in fretta"
     providerModelTitle: "{0} · {1}"
     releaseAvailable: La versione {0} è disponibile.
     resetStatusbar: Ripristina i valori predefiniti
@@ -5316,6 +5388,7 @@ shell:
     toggleContextUsage: Misuratore di contesto
     toggleFreeTier: Piano gratuito
     togglePlanUsage: Utilizzo del piano
+    togglePromptCache: Cache del prompt
     toggleRunningTimer: Timer di turno
     toggleSessionTimer: Timer di sessione
     toggleTerminal: Terminale
@@ -5396,6 +5469,7 @@ sidebar:
     artifacts: Artefatti
     capabilities: Funzionalità
     cron: Attività pianificate
+    inbox: Posta in arrivo
     messaging: Messaggistica
     new-session: Nuova sessione
   newSessionIn: Nuova sessione in {0}
@@ -5545,6 +5619,34 @@ sidebar:
     title: Il database delle sessioni è danneggiato
   terminal: Terminale
   toolCallCount: "{0} chiamate a strumenti"
+simplifiedAgents:
+  agents: Agenti
+  chatCount: "{0} chat"
+  chatCountAtLeast: "{0}+ chat"
+  chats: Chat
+  description: Usa la nuova navigazione, la barra laterale e il layout delle chat. Disattivala per tornare all’interfaccia classica.
+  feedbackPlaceholder: Scegli un motivo
+  feedbackReasons:
+    hard_to_navigate: Era più difficile da navigare
+    missing_chats: Non riuscivo a trovare le mie chat
+    missing_features: Mancava una funzione che mi serve
+    other: Altro
+    performance: Sembrava lenta o difettosa
+    prefer_classic: Preferisco l’interfaccia classica
+  feedbackThanks: Grazie per il feedback.
+  feedbackTitle: Perché torni alla classica? (facoltativo)
+  hideChats: Nascondi le chat
+  hidePanel: Nascondi il pannello
+  library: Libreria
+  noChats: Ancora nessuna chat
+  settings: Impostazioni agente
+  showAllChats: Mostra tutte ({0})
+  showChats: Mostra le chat
+  showFewerChats: Mostra meno
+  showMoreChats: Mostra di più
+  showPanel: Mostra il pannello
+  switchBackToClassic: Torna alla classica
+  title: Interfaccia ridisegnata
 skillDeepLink:
   destinationChanged: La destinazione è cambiata. Chiudi questa finestra e apri di nuovo il link di installazione.
   installComplete: “{0}” installata
@@ -5556,6 +5658,7 @@ skillDeepLink:
   source: Sorgente
   thisComputer: Questo computer
 skills:
+  agentScopeHint: Le modifiche valgono solo per questo agente. Le conversazioni esistenti mantengono i loro strumenti attuali.
   all: Tutto
   appliesToNewSessions: "{0} si applica alle nuove sessioni."
   archive: Archivia
@@ -5623,6 +5726,7 @@ skills:
     verdictDangerous: Pericoloso
     verdictSafe: Sicuro
     viewScan: Vedi analisi
+  inventoryScopeHint: Le installazioni valgono per l’agente e la macchina selezionati. Attivazione e override degli strumenti per agente stanno nelle impostazioni dell’agente. Gli account dei connettori ospitati sono condivisi dagli agenti che usano lo stesso account Nous.
   loading: Caricamento delle capacità...
   lock: Blocca
   lockHint: L'agente non può modificare questa skill mentre è bloccata. Puoi comunque modificarla tu.
@@ -5635,6 +5739,8 @@ skills:
   noToolsetsTitle: Nessun set di strumenti trovato
   officialCatalog: Disponibili per l’installazione
   officialPill: Ufficiale
+  openAgentSettings: Impostazioni del profilo
+  openToolLibrary: Esplora la libreria degli strumenti
   plugins:
     agentBlurb: "Ampliano l’agente del profilo selezionato: strumenti, hook, provider. Si applicano dopo il riavvio del gateway."
     agentTitle: Plugin dell’agente
@@ -5643,6 +5749,10 @@ skills:
     autoUpdateFailed: Impossibile cambiare l’aggiornamento automatico dei plugin
     autoUpdateTip: Applica automaticamente gli aggiornamenti dei plugin quando il gateway controlla (ogni {0} h). Il codice aggiornato si carica nelle nuove sessioni.
     catalogProvenance: Installato dal catalogo di Hermes al commit fissato {0}.
+    checkFailed: Impossibile cercare gli aggiornamenti
+    checkForUpdates: Cerca aggiornamenti
+    checkUnsupported: Questo backend non può cercare aggiornamenti dei plugin. Aggiorna Hermes per attivarli
+    checkingForUpdates: Verifica…
     deepLinkCatalogInvalidName: Nome del catalogo nel link mancante o non valido.
     deepLinkCatalogUnavailable: Impossibile caricare il catalogo dei plugin di Hermes. Controlla la tua connessione e riapri il link.
     deepLinkCatalogUnknown: “{0}” non è nel catalogo dei plugin di Hermes. Non è stato installato nulla.
@@ -5742,6 +5852,7 @@ skills:
     updateToPin: Aggiorna a {0}
     updated: "{0} è stato aggiornato al commit fissato attuale del catalogo. Riavvia il gateway per applicarlo."
     updatedGit: "{0} aggiornato all’ultimo commit."
+    updatesAvailable: "{0} aggiornamenti di plugin disponibili"
     updatingAll: Aggiornamento…
   provenance:
     agent: Appreso
@@ -5749,8 +5860,10 @@ skills:
     hub: Hub
   refresh: Aggiorna skills
   refreshing: Aggiornamento skills
+  remotePluginHint: Apri questo profilo sul suo gateway per gestirne i plugin. L’installazione dei plugin usa il gateway collegato.
   searchSkills: Cerca skills...
   searchToolsets: Cerca set di strumenti...
+  showAllToolsets: Mostra tutti ({0})
   skillArchivedMessage: Puoi ripristinarla con hermes curator restore.
   skillArchivedTitle: Skill archiviata
   skillDisabled: Skill disattivata
@@ -5765,6 +5878,7 @@ skills:
   tabSkills: Skills
   tabToolsets: Set di strumenti
   toggleToolset: Attiva/disattiva set di strumenti {0} attivato
+  toolSecretsHint: Chiavi API, endpoint e provider usati da questo agente. Gli accessi ai provider possono essere condivisi tra agenti; gli account dei connettori ospitati sono condivisi dagli agenti che usano lo stesso account Nous.
   toolsetDisabled: Set disattivato
   toolsetEnabled: Set attivato
   toolsetsEnabled: "{0}/{1} set attivati"
@@ -6262,6 +6376,7 @@ zones:
   pluginDisabledBody: Riattivalo in Capacità → Plugin per recuperare il pannello.
   reload: Ricarica
   reset: Ripristina
+  resizePanes: Ridimensiona i pannelli
   restore: Ripristina
   saveApply: Salva e applica
   saveCurrentAs: Salva il layout attuale come modello
