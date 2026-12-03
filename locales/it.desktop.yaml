@@ -1929,6 +1929,15 @@ firstRun:
     quick: Tour rapido
     skip: Salta, costruiamo qualcosa
   useName: Usa “{0}”
+freePlanLimit:
+  body: Il tuo utilizzo gratuito si azzera alle {0}. I piani partono da 20 $ al mese, con utilizzo incluso su qualsiasi modello e Hermes nel cloud, che continua a lavorare anche a computer spento.
+  sendPrompt: Invia il prompt precedente
+  sendWhenResets: Invia quando si azzera
+  sendsAt: Invio alle {0}
+  status: Limite gratuito raggiunto · Si azzera alle {0}
+  title: Hai raggiunto il limite gratuito
+  viewPlans: Vedi i piani
+  welcomeBack: Eccoti di nuovo! Vuoi che invii il prompt precedente?
 freeTier:
   alreadySignedInBody: Questo Hermes ha già una sessione attiva su un account Nous.
   alreadySignedInHeading: Hai già effettuato l’accesso.
@@ -3234,6 +3243,9 @@ settings:
       stableConfirmBody: "Hermes passerà all’ultima release pubblicata, che può essere più vecchia del codice che usi ora. I dati scritti da codice più recente potrebbero non essere leggibili correttamente: fai prima un backup."
       stableConfirmTitle: Passare alle release stabili?
       title: Canale di aggiornamento
+    prestageDesc: Scarica e prepara gli aggiornamenti dell’app mentre Hermes è in esecuzione, così il riavvio richiede pochi secondi.
+    prestageFailed: Impossibile salvare l’impostazione degli aggiornamenti in background
+    prestageTitle: Prepara gli aggiornamenti in background
     updates: Aggiornamenti
   appearance:
     appActionsDesc: Dove vengono posizionati Impostazioni, Layout e HUD nella barra del titolo. A destra lascia spazio per le schede a sinistra.
@@ -5588,13 +5600,33 @@ sidebar:
     openInTerminal: Apri nel terminale
     ownedByProfile: "Profilo: {0}"
     pin: Fissa
+    popoverDelegatingAdvanced: "{0} subagenti in esecuzione"
+    popoverDelegatingSimple: Sta finendo · mancano {0} attività
+    popoverWorkingAdvanced: Scrive la risposta · {0} subagenti in esecuzione
+    popoverWorkingSimple: Scrive la risposta · {0} attività in corso
     rename: Rinomina
     renameDesc: Lascialo vuoto per cancellarlo.
     renameFailed: Impossibile rinominare
     renameTitle: Rinomina sessione
     renamed: Rinominata
+    rollupNeedsYou: "{0} ti aspettano"
+    rollupRunning: "{0} in corso"
+    rollupWorking: "{0} al lavoro"
     sessionActions: Azioni sessione
     sessionRunning: Sessione in esecuzione
+    srAllTasksDoneAdvanced: tutti i subagenti hanno finito
+    srAllTasksDoneSimple: tutte le attività completate
+    srDelegatingAdvanced: risposta pronta, {0} subagenti ancora in esecuzione
+    srDelegatingSimple: risposta pronta, {0} attività ancora in corso
+    statusBackgroundAdvanced: Attività in background
+    statusBackgroundSimple: In corso
+    statusDelegatingAdvanced: "{0} subagenti"
+    statusDelegatingSimple: "{0} in corso"
+    statusNeedsInput: Serve una risposta
+    statusNeedsYou: Ti aspetta
+    statusWorking: Al lavoro
+    taskStatusDone: Completata
+    taskStatusRunning: In corso
     todoProgress: Attività completate
     unarchive: Annulla archiviazione
     unpin: Sfissa
@@ -6232,6 +6264,7 @@ updates:
   portLabel: Porta {0}
   releaseAvailable: La versione {0} è disponibile.
   releaseNotes: Note di versione
+  restartToUpdate: Riavvia per aggiornare
   seeWhatsNew: Vedi le novità
   stages:
     done: Aggiornamento completato
@@ -6251,8 +6284,10 @@ updates:
   tryAgain: Riprova
   unsupportedMessage: Questa versione di Hermes non può essere aggiornata dall’app.
   updateNow: Aggiorna ora
+  updatePreparingBackground: Preparazione dell’aggiornamento in background…
   updateReady: C’è un aggiornamento pronto ({0} modifiche incluse).
   updateReadyUnknown: C’è un nuovo aggiornamento pronto.
+  updateStagedReady: "Aggiornamento pronto: riavvia per applicarlo"
   version: Versione {0}
   versionDetailsBackend: Backend connesso
   versionDetailsBody: Questa installazione è gestita al di fuori dell’app. Aggiornala allo stesso modo in cui l’hai installata.
