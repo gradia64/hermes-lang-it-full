@@ -458,6 +458,7 @@ assistant:
     scrollToBottom: Scorri verso il basso
     sendEdited: Invia modifica
     showEarlier: Mostra messaggi precedenti
+    showNewer: Mostra messaggi più recenti
     stop: Interrompi
     stopReading: Interrompi lettura
     thinking: Sta pensando
@@ -1378,15 +1379,12 @@ connectorsPage:
     url: URL
     valuePlaceholder: valore
   card:
-    alsoLocal: Si esegue anche su questo dispositivo
     fact:
       tools: "{0} strumenti"
       toolsOff: "{0} strumenti disattivati"
       toolsOn: "{0} strumenti attivati"
       toolsSomeOn: "{0} strumenti, {1} attivati"
-    hostedTwin: Versione gestita disponibile
     inCatalog: Nel catalogo di Hermes
-    kindCatalog: MCP · Catalogo
     kindCustom: MCP · Personalizzato
     kindManaged: Gestito
     kindPlugin: MCP · Plugin {0}
@@ -1416,7 +1414,6 @@ connectorsPage:
     verb:
       authenticate: Autentica
       connect: Connetti
-      install: Installa
       openLogs: Apri i log
       reconnect: Connetti di nuovo
       stopWaiting: Smetti di attendere
@@ -1427,7 +1424,6 @@ connectorsPage:
     advanced: Avanzato
     advancedHint: la voce di mcp.json e i log
     appSwitch: Hermes può usare {0}
-    bothOn: Entrambi sono attivati, quindi Hermes vede ogni strumento di {0} due volte.
     connectEnded: L’accesso non è stato completato.
     connectOpenAgain: Apri di nuovo il collegamento
     disconnect: Disconnetti
@@ -1446,11 +1442,7 @@ connectorsPage:
     rulesReadOnly: Le regole non si possono cambiare al momento.
     rulesSignIn: Accedi per cambiare ciò che Hermes può fare qui.
     tokensPerCall: token per chiamata
-    turnOffLocal: Disattiva il server locale
     usesPerMonth: usi in 30 giorni
-    wayHosted: Gestito
-    wayNotConnected: Non è ancora connesso. Accedi a {0} dal tuo browser.
-    waysTitle: Dove viene eseguito {0}
   filterCategory: Categoria
   group:
     available: Disponibili
@@ -1506,7 +1498,6 @@ connectorsPage:
     needsAuthBody: L’accesso resta su questo computer. Nulla ne esce.
     needsAuthTitle: Accedi a {0} per leggere i suoi strumenti.
     noMatch: Nessuno strumento corrisponde a questi filtri.
-    notInstalledBody: Installalo su questo dispositivo per vedere gli strumenti che include.
     offBody: Attivalo con l’interruttore qui sopra per leggere gli strumenti che include.
     offTitle: "{0} è disattivato."
     quickEverythingOn: Tutto attivato
@@ -4204,6 +4195,8 @@ settings:
       modeLanDetail: I dispositivi sul tuo Wi-Fi aprono {0}. Usalo solo su una rete di cui ti fidi.
       modePublic: Il mio URL
       modePublicDetail: Un indirizzo HTTPS che già gestisci, come Tailscale Serve o un tunnel, che inoltra a http://127.0.0.1:{0}.
+      multiAccount: L’accesso tramite {0} può far entrare più di un account. Chiunque acceda agisce come te, con le stesse chat, la stessa memoria, lo stesso agente e lo stesso terminale. Dai a ogni persona un proprio profilo o una propria istanza di Hermes.
+      multiAccountDocs: Un solo proprietario per Hermes
       needsNous: Accedi prima al tuo account Nous sotto Provider.
       noLan: Questo computer non ha un indirizzo di rete raggiungibile da altri dispositivi.
       notRunningDetail: Avvialo per aprire Hermes da un altro dispositivo.
@@ -4392,9 +4385,6 @@ settings:
     authenticatedMessage: "{0}: {1} strumenti"
     authenticatedTitle: Autenticato
     capabilitySummary: "Abilitato: {0} strumenti, {1} prompts, {2} risorse"
-    catalogEnvRequired: Compila i valori obbligatori prima di installare.
-    catalogInstallFailed: Impossibile installare {0}
-    catalogLoading: Caricamento del catalogo MCP...
     costTokens: ~{0} tok/chiamata
     deepLinkConfirm: Aggiungi server
     deepLinkDescription: "Un link ha chiesto di aggiungere questo server MCP a Hermes. Controlla la configurazione esatta qui sotto: viene dal link, non da Hermes."
@@ -4459,7 +4449,7 @@ settings:
       label: Chiaro
     system:
       description: Segui l’aspetto del SO
-      label: Sistema
+      label: Automatico
   model:
     appliesDesc: Si applica alle nuove sessioni. Usa il selettore del modello nel composer per cambiare la chat attiva.
     applying: Applicazione...
