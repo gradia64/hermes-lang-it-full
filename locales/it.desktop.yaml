@@ -1384,7 +1384,7 @@ composer:
   voiceAccessNextNone: "Prossima chiamata: non ancora disponibile."
   voiceAccessNextPinned: "Prossima chiamata: non disponibile con questa scelta. Accedi, oppure scegli un’altra opzione qui sopra."
   voiceAccessNextSubscription: "Prossima chiamata: il tuo piano {0}, poi la chiave API se finisce"
-  voiceAccessNoSubscription: "Nessun abbonamento copre Gemini Live: serve una chiave API di Gemini."
+  voiceAccessNoSubscription: "{0} non prevede l’accesso con un account: usa la tua chiave API di {1}."
   voiceAccessNotSignedIn: "Accesso a {0}: non collegato"
   voiceAccessSignedIn: "Accesso a {0}: collegato"
   voiceAccessSubscriptionOnly: Solo abbonamento
@@ -1410,7 +1410,7 @@ composer:
   voiceEngineLive: GPT-Live (full-duplex, delega a Hermes)
   voiceEngineLiveNeedsKey: "GPT-Live: accedi o aggiungi una chiave API di OpenAI"
   voiceEngineLiveShort: GPT-Live
-  voiceEngineNotInNous: Le voci dal vivo usano il tuo account OpenAI, xAI o Google, non l’abbonamento Nous. Voce in testo + voce di Hermes funziona con Nous.
+  voiceEngineNotInNous: Le voci dal vivo usano il tuo account OpenAI, xAI, Google o ElevenLabs, non l’abbonamento Nous. Voce in testo + voce di Hermes funziona con Nous.
   voiceEngineSignIn: Accedi con {0}
   voiceOptions: Opzioni vocali
   voiceSettings: Impostazioni vocali
@@ -4180,6 +4180,7 @@ settings:
       nonInteractiveLocalChanges: Quando Hermes si aggiorna dall’app senza prompt da terminale, conserva le modifiche locali del codice sorgente (stash) o scartale. Gli aggiornamenti da terminale chiedono sempre.
     voice:
       autoTts: Legge automaticamente ad alta voce le risposte dell’assistente.
+      clientDirect: Quando questa app è collegata a un backend Hermes remoto, chiama da sé i servizi di trascrizione e di sintesi vocale con le impostazioni e la chiave di quel backend, invece di far passare l’audio dal backend. Se è disattivato, tutto l’audio passa dal backend.
       conciseResponses: Chiede poche frasi brevi e pronunciabili (niente tabelle né blocchi di codice) quando la risposta verrà letta ad alta voce. Disattivalo per trattare la dettatura come un testo scritto.
       elevenlabsLive:
         instructions: Frasi aggiuntive per la persona della voce ElevenLabs (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
@@ -4270,6 +4271,9 @@ settings:
         modelId: Modello STT di ElevenLabs
         tagAudioEvents: Etichetta gli eventi audio
       enabled: Voce in testo
+      gemini:
+        mode: Modalità di trascrizione di Gemini
+        model: Modello di trascrizione di Gemini
       groq:
         model: Modello STT di Groq
       language: Lingua parlata
@@ -4343,6 +4347,7 @@ settings:
       nonInteractiveLocalChanges: Modifiche locali durante l’aggiornamento dall’app
     voice:
       autoTts: Leggi le risposte ad alta voce
+      clientDirect: Chiama direttamente i servizi vocali
       conciseResponses: Risposte parlate brevi
       elevenlabsLive:
         instructions: Persona di ElevenLabs Realtime
