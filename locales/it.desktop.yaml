@@ -134,6 +134,14 @@ assistant:
     deny: Nega
     denyReason: Motivo del rifiuto
     denyReasonPlaceholder: Spiega a Hermes il motivo (facoltativo)
+    device:
+      allowOnce: Consenti una volta
+      allowSession: Consenti per questa chat
+      badge: Il tuo computer
+      badgeHint: È stato eseguito sul tuo computer, non dove gira l’agente.
+      deny: Nega
+      sendFailed: Impossibile inviare la tua risposta
+      title: Eseguire sul tuo computer?
     gatewayDisconnected: Hermes non è connesso in questo momento. Il comando continua ad attendere la tua risposta (finché non scade il tempo di approvazione). Riconnettiti e inviala di nuovo.
     jumpToApproval: Approvazione necessaria
     moreOptions: Altre opzioni di approvazione
@@ -208,6 +216,9 @@ assistant:
     authorizeAction: Autorizza
     authorizeTitle: Autorizza server MCP
     authorized: "{0} autorizzato"
+    disableAction: Disattiva
+    disableTitle: Disattiva i server MCP
+    disabled: "{0} disattivato"
     enableAction: Attiva
     enableTitle: Attiva server MCP
     enabled: "{0} attivato"
@@ -220,10 +231,17 @@ assistant:
     launchCommand: "Esegue: {0}"
     launchCwd: "Directory di lavoro: {0}"
     launchEnv: "Env: {0}"
+    launchPrevious: "Prima: {0}"
     launchRemote: "Si connette a: {0}"
     reloadFailed: "Server salvato, ma il ricaricamento degli strumenti MCP non è riuscito: verranno caricati nella prossima sessione"
+    removeAction: Rimuovi
+    removeTitle: Rimuovi i server MCP
+    removed: "{0} rimosso"
     sendFailed: Impossibile inviare la risposta di configurazione MCP
     toolCount: "{0} strumenti"
+    updateAction: Aggiorna
+    updateTitle: Aggiorna i server MCP
+    updated: "{0} aggiornato"
   themePicker:
     accent: Colore d’accento
     basic: Base
@@ -239,6 +257,7 @@ assistant:
     attachingFile: Allegamento file…
     branchNewChat: Ramifica in una nuova chat
     contentRefusedNotice: "Questo messaggio è stato rifiutato dal filtro di sicurezza del modello: prova una query diversa."
+    continuingWithModel: Continuo con {0}
     copy: Copia
     copyFullResponse: Copia la risposta completa
     dismissError: Ignora errore
@@ -250,6 +269,7 @@ assistant:
         title: "{0} ha rifiutato la tua chiave API"
       oauth:
         title: La tua sessione di {0} è scaduta
+    errorChooseCompressionModel: Scegli il modello di compressione
     errorChooseModel: Scegli un modello
     errorChooseModelLink: Scegli un altro modello
     errorCodes:
@@ -283,6 +303,9 @@ assistant:
       cron_session_read_only:
         body: Esegue solo quell’attività, quindi il tuo messaggio non è stato eseguito. Avvia una nuova chat per inviarlo.
         title: Questa chat appartiene a un’attività pianificata
+      data_policy_denied:
+        body: Questa chat contiene un risultato di un’app collegata. {1} su {0} può addestrarsi sui tuoi dati, quindi Hermes non l’ha inviata. Scegli un modello che non lo fa, oppure inizia una nuova chat.
+        title: Questa chat richiede un modello che non si addestra sui tuoi dati
       disk_full:
         body: Hermes non è riuscito a salvare questa conversazione. Libera spazio e riprova.
         title: Disco pieno
@@ -305,7 +328,7 @@ assistant:
         body: Reinvia il messaggio tra un minuto.
         title: Il modello gratuito ha problemi
       free_tier_rate_limited:
-        body: Si rinnova a breve. Accedi con un account Nous per una franchigia maggiore; è gratis.
+        body: Accedi o registrati a Nous Portal per continuare, oppure collega un altro provider.
         title: Hai esaurito la franchigia gratuita
       free_tier_refused:
         body: Accedere con un account Nous è gratis.
@@ -376,8 +399,12 @@ assistant:
         title: La cartella di questa chat non c’è più
     errorCompressConversation: Comprimi conversazione
     errorCompressFailed: Impossibile comprimere la conversazione
+    errorConnectProvider: Usa un altro provider
     errorContinue: Continua
     errorCopyRaw: Copia errore
+    errorDataPolicyFreeModel:
+      body: Questa chat contiene un risultato di un’app collegata e i modelli gratuiti possono addestrarsi sui tuoi dati. Passa a un piano superiore per usare un modello che non lo fa, oppure inizia una nuova chat senza quel risultato.
+      title: I modelli gratuiti non possono leggere questa chat
     errorDetails: Dettagli
     errorDetailsCopy: Copia dettagli
     errorGenericProvider: Il servizio di IA
@@ -420,7 +447,7 @@ assistant:
     errorSendDiagnostics: Invia diagnostica
     errorSetupGuideLink: Guida di configurazione
     errorSignInAgain: Accedi di nuovo a {0}
-    errorSignInFreeTier: Accedi con un account Nous
+    errorSignInFreeTier: Accedi o registrati a Nous Portal
     errorStartNewChatLink: Avvia una nuova chat
     errorStartNewSession: Avvia una nuova sessione
     errorSwitchModelFailed: Impossibile cambiare modello
@@ -428,15 +455,21 @@ assistant:
     errorSwitchToModel: Passa a {0} ({1})
     errorToastTitle: Hermes non è riuscito a completare la risposta
     errorUpdateApiKey: Aggiorna chiave API
+    errorUpgradePlan: Passa a un piano superiore
     errorUseCredits: Attiva Continua con i crediti
     errorUseCreditsFailed: Impossibile attivare Continua con i crediti
     expandMessage: Espandi messaggio
+    failedTurnRetry:
+      action: Inviala di nuovo
+      after: " se vuoi ancora che la porti a termine."
+      before: "La tua richiesta non è stata elaborata. "
     filesChanged: "{0} file modificati"
     goForward: Avanti
     loadingLocalModel: Caricamento di {0} in memoria
     loadingResponse: Hermes sta caricando una risposta
     loadingSession: Caricamento sessione
     moreActions: Altre azioni
+    pinPrompts: Fissa i prompt
     preparingAudio: Preparazione audio...
     processingPrompt: Elaborazione del prompt
     react: Reagisci
@@ -455,10 +488,14 @@ assistant:
     restoreTitle: Ripristinare questo checkpoint?
     resumeWhenBackgroundDone: Riprenderà al termine delle {0} attività in background.
     reviewChanges: Rivedi
+    reviewGroup: "{0} revisioni di auto-miglioramento"
+    reviewingToolOutput: Esame dell’output degli strumenti
+    saidAloud: Detto ad alta voce
     scrollToBottom: Scorri verso il basso
     sendEdited: Invia modifica
     showEarlier: Mostra messaggi precedenti
     showNewer: Mostra messaggi più recenti
+    stillThinking: Sto ancora ragionando
     stop: Interrompi
     stopReading: Interrompi lettura
     thinking: Sta pensando
@@ -467,7 +504,16 @@ assistant:
     thoughtFor: Ha riflettuto per {0}
     today: Oggi, {0}
     turnDuration: Questo turno ha richiesto {0}
+    unpinPrompts: Sblocca i prompt
+    waitingFirstToken: In attesa di {0} · primo token
+    waitingForModel: In attesa di {0}
+    waitingForResponse: In attesa della risposta
+    waitingSlowModel: In attesa di {0} · più lento del solito
+    waitingSlowResponse: Più lento del solito
+    worked: Ha lavorato
+    workedFor: Ha lavorato per {0}
     yesterday: Ieri, {0}
+    youSaid: "Hai detto:"
   tool:
     actions:
       failedToOpen: Impossibile aprire
@@ -494,17 +540,24 @@ assistant:
     failedCalls: "{0} chiamate a strumenti non riuscite"
     failedMany: "{0} passi non sono riusciti"
     failedOne: 1 passo non è riuscito
+    loadFullOutputFailed: Impossibile caricare l’output completo
+    loadingFullOutput: Caricamento…
     memoryWriteNoted: Scrittura in memoria annotata
+    notRecordedCalls: Altre {0} chiamate a strumenti non registrate
     outputAlt: Output dello strumento
     prefixes:
       browser: Browser
       web: Web
+    previewSummary: Anteprima ({0} in totale)
+    previewSummaryUnknown: Anteprima
     rawResponse: Risposta grezza
     recoveredMany: Recuperato dopo {0} passi non riusciti
     recoveredOne: Recuperato dopo 1 passo non riuscito
     renderingImage: Rendering dell’immagine
     resultInterrupted: Interrotto
     resultUnavailable: Risultato non disponibile
+    retryLoadFullOutput: Riprova
+    showAllOutput: Mostra tutto
     skillActivity:
       listFailed: Impossibile elencare le skill
       listed: Skill elencate
@@ -653,6 +706,7 @@ boot:
     signInAgain: Accedi di nuovo
   failure:
     back: Indietro
+    browserSignInIncompleteMessage: L’accesso nel browser non è stato completato.
     bundledReinstallHint: "Questa installazione integrata non può ripararsi dall’interno dell’app: reinstalla l’app per ripristinarne il backend."
     cloudDownCheckPortal: Vedi lo stato nel Portal
     cloudDownDescription: "L’agente nel cloud gestito da Nous a cui si connette questo gateway restituisce un errore del server. Non è possibile riavviarlo da qui: controllane lo stato, passa al gateway locale o chiedi aiuto."
@@ -686,6 +740,8 @@ boot:
     useLocalGateway: Usa il gateway locale
     webappDescription: Esegui hermes webapp su questo computer per autenticare questo browser.
     webappTitle: Accedi a Hermes
+  loadingDesktopHeadline: Caricamento dell’app desktop…
+  loadingSubtitle: Si apre qui appena il tuo agente è pronto. Può volerci qualche istante.
   ready: Hermes Desktop è pronto
   steps:
     connectingGateway: Connessione al gateway desktop live
@@ -714,6 +770,7 @@ boot:
     titleUnverified: Hermes non può confermare che l’ultimo aggiornamento sia terminato
     unverified: L’assistente di aggiornamento non è riuscito a verificare chi possiede l’installazione di Hermes in questo momento. Hermes continua a controllare.
   webapp:
+    loadingHeadline: Caricamento dell’app web…
     ready: Hermes è pronto
     steps:
       startingConnection: Avvio della connessione
@@ -739,6 +796,7 @@ catalog:
   cardView: Vista schede
   category: Categoria
   clearFilters: Cancella i filtri
+  clearSearch: Cancella la ricerca
   commands: Comandi
   destinationChanged: La destinazione è cambiata. Chiudi questa finestra e apri di nuovo il link di installazione.
   developer:
@@ -755,6 +813,7 @@ catalog:
   exploreSkills: Esplora le skill
   featured: In evidenza
   filters: Filtri
+  filtersActive: Filtri ({0} attivi)
   hooks: Hook
   install: Installa
   installComplete: “{0}” installato
@@ -775,24 +834,29 @@ catalog:
   mostUsed: Più usati
   newest: Più recenti
   nextSlide: Successivo in evidenza
+  noCategoryMatches: Nessuna categoria corrisponde a “{0}”.
   noResults: Nessuna corrispondenza
   pinned: Commit verificato
   platforms: Piattaforme
   previousSlide: Precedente in evidenza
   recentlyUpdated: Aggiornati di recente
   related: Simili a questo
+  relevance: Pertinenza
   repository: Repository
   requires: Richiede
   results: "{0} risultati"
   retry: Riprova
   screenshots: Screenshot
+  searchCategories: Cerca nelle categorie
   searchPlugins: Cerca plugin
   searchSkills: Cerca skill
   seeAll: Vedi tutti
+  showAllCategories: Mostra tutte ({0})
   skillsFor: Skill per {0}.
   slideOf: "{0} di {1}"
   snapshotHint: Dal catalogo di Hermes. Esplorare non contatta mai i repository sorgente.
   sortBy: Ordina per
+  sortedBy: "Ordina: {0}"
   source: Fonte
   tags: Tag
   thisComputer: Questo computer
@@ -833,17 +897,25 @@ catalog:
         label: Sfoglia, lavora e automatizza
     toolCount: "{0} strumenti"
   tryAnother: Prova un’altra ricerca o cancella i filtri.
+  updateAllCount: Aggiorna tutti ({0})
   updateAvailable: Aggiornabile
   updatedDate: Aggiornato
   updatesAvailable: Aggiornamenti · {0}
+  updatesFilter: Aggiornamenti {0}
   version: Versione
+chatAgentChip:
+  hideAgentName: Nascondi il nome dell’agente
+  showAgentName: Mostra il nome dell’agente
 commandCenter:
   actionDone: completato
   actionFailed: non riuscito
   actionRunning: in esecuzione
   actionStartedWaiting: Azione avviata, in attesa dello stato...
   actions: "{0} azioni"
+  activeChats: Chat attive
   actualCost: reale {0}
+  agentLabel: Agente
+  allAgents: Tutti gli agenti
   appearance: Aspetto
   archivedChats: Chat archiviate
   back: Indietro
@@ -908,12 +980,14 @@ commandCenter:
   logFile: File di log
   logLevel: Livello
   logSearchPlaceholder: Cerca nei log…
+  logs: Log
   maintenance:
     actionFailed: Impossibile avviare {0}
     actionStarted: "{0} avviato; segui il log…"
     backup: Crea backup
     backupDesc: Comprimi configurazione, memorie, skills e sessioni in un file ZIP
     bytes: "{0}"
+    copyId: Copia ID
     copyLink: Copia link
     curator: Curatore delle skills
     curatorActive: Attivo
@@ -923,15 +997,21 @@ commandCenter:
     curatorNeverRan: Non è mai stato eseguito
     curatorPaused: In pausa
     debugShare: Condividi dati di debug
-    debugShareConfirm: Caricare il rapporto di debug su un paste pubblico?
-    debugShareConfirmDesc: "Carica un riepilogo su un servizio di paste pubblico: versioni di Hermes, Python e del sistema operativo, nomi delle piattaforme e dei toolset connessi, nomi delle chiavi di configurazione (senza valori) e conteggi di avvisi ed errori. Non contiene righe di log né testo dei messaggi. I paste si eliminano automaticamente dopo 6 ore; se paste.rs non è raggiungibile, il ripiego su dpaste.com li mantiene pubblici per 1 giorno e non è possibile eliminarli prima."
-    debugShareDesc: Carica un riepilogo (versioni, chiavi di configurazione, conteggi di errori; nessun testo di log) e ottieni un link condivisibile (eliminato automaticamente dopo 6 h)
+    debugShareBackendTooOld: "Non inviato: lo Hermes a cui è collegata questa app è troppo vecchio per la condivisione privata del debug. Aggiorna Hermes dove è in esecuzione, poi riprova."
+    debugShareConfirm: Inviare in privato il rapporto di debug al team di Nous?
+    debugShareConfirmDesc: Carica un pacchetto di debug su uno spazio interno di Nous, non su un paste pubblico. Contiene informazioni di sistema (versioni di sistema operativo, Python e Hermes, provider, quali chiavi API sono configurate ma mai le chiavi stesse) e i log completi di agente, servizio Hermes e desktop (fino a 512 KB ciascuno, più i log degli aggiornamenti se presenti), che probabilmente contengono testo delle conversazioni, output degli strumenti e percorsi di file. I segreti vengono oscurati prima del caricamento. Possono vederlo solo lo staff di Nous e i moderatori Discord autorizzati, e si elimina da solo dopo 14 giorni.
+    debugShareDesc: Invia in privato al team di Nous un pacchetto di debug con i log completi (non un paste pubblico; si elimina da solo dopo 14 giorni)
     debugShareFailed: Impossibile condividere i dati di debug
-    debugShareLinks: Link da condividere
-    debugShareRunning: Caricamento del rapporto di debug…
+    debugShareReference: ID di riferimento
+    debugShareRunning: Invio a Nous…
+    debugShareSend: Invia a Nous
+    debugShareSent: Inviato in privato al team di Nous
+    debugShareSentDesc: Solo lo staff di Nous può aprire questo link. Condividilo, o condividi l’ID di riferimento, nella tua richiesta di supporto. Il pacchetto si elimina da solo dopo 14 giorni.
+    debugShareViewLink: Link per lo staff
     doctor: Esegui diagnostica
     doctorDesc: Verifica lo stato dell’installazione, della configurazione e dei provider
     empty: vuoto
+    idCopied: ID di riferimento copiato
     linkCopied: Link copiato
     memoryData: Dati di memoria
     memoryFile: Memoria dell’agente (MEMORY.md)
@@ -995,6 +1075,7 @@ commandCenter:
     turnOff: Disattiva
     turnOn: Attiva
   pinSession: Fissa sessione
+  portalBilling: Fatturazione e crediti si gestiscono nel Portal
   projects: Progetti
   providerNavigate: Naviga
   providerSessions: Sessioni
@@ -1031,11 +1112,15 @@ commandCenter:
   statCost: Costo stim.
   statSessions: Sessioni
   statTokens: Token ingresso/uscita
+  status: Stato
+  thisDevice: Questo dispositivo
   toggleBrowser: Alterna browser
   topModels: Modelli principali
   topSkills: Skills principali
+  troubleshooting: Risoluzione dei problemi
   unpinSession: Sfissa sessione
   updateHermes: Aggiorna Hermes
+  versionLabel: Versione
 common:
   apply: Applica
   back: Indietro
@@ -1078,13 +1163,20 @@ common:
   tryHint: Prova “{0}”
   update: Aggiorna
 composer:
+  addFilesOrLinks: Aggiungi file o link
+  announceListening: "{0} sta ascoltando"
+  announceTalking: "{0} sta parlando"
   attach: Allega
   attachLabel: Allega
+  attachTipAdvanced: "@ per i file, / per i comandi"
+  attachTipSimple: Trascina i file o incolla ({0})
   attachUrlDesc: Hermes scaricherà la pagina e la includerà come contesto per questo turno.
   attachUrlTitle: Allega una URL
   attachmentOnly: Turno con solo allegato
   attachments: "{0} allegati"
   browseAllSessions: Sfoglia tutte le sessioni…
+  cancelDictation: Annulla dettatura
+  changeModel: Cambia modello
   commandDescs:
     /agents: Mostra gli agenti attivi e le attività in corso
     /approvals: Mostra o imposta la modalità persistente di approvazione dei comandi pericolosi
@@ -1151,7 +1243,11 @@ composer:
     /yolo: "Attiva o disattiva YOLO: approva automaticamente i comandi pericolosi"
   commonCommands: Comandi comuni
   couldNotPreview: Impossibile mostrare l’anteprima di {0}
+  dictate: Detta
   dictating: Dettatura in corso
+  dictationAdded: Dettatura aggiunta al messaggio
+  dictationCanceled: Dettatura annullata
+  dictationStarted: Dettatura avviata
   dropFiles: Rilascia i file per allegarli
   dropSession: Rilascia per collegare questa chat
   editingInComposer: Modifica nella casella di composizione
@@ -1159,9 +1255,15 @@ composer:
   emptyTurn: Turno vuoto
   endConversation: Termina la conversazione vocale
   endShort: Termina
+  fileAdded: "{0} aggiunto"
   files: File…
+  filesAndPhotos: File e foto
   folder: Cartella…
   helpFooter: apre il pannello completo · backspace scarta
+  hermesListening: "{0} sta ascoltando…"
+  hermesMuted: "{0} è in muto"
+  hermesTalking: "{0} sta parlando…"
+  hermesWorking: Hermes sta lavorando
   hiddenQueued: Nota di configurazione
   hotkeyDescs:
     composer:
@@ -1176,12 +1278,15 @@ composer:
       openPanel: tutte le scorciatoie da tastiera
   hotkeys: Scorciatoie
   images: Immagini…
+  link: Link
   listening: In ascolto
   lookupLoading: Ricerca…
   lookupNoMatches: Nessuna corrispondenza.
   lookupOr: o
   lookupTry: Prova
   message: Messaggio
+  messageHermes: Scrivi a Hermes
+  moreOptions: Altre opzioni
   muteMic: Silenzia il microfono
   muted: Silenziato
   noMatchingThemes: Nessun tema corrispondente.
@@ -1213,6 +1318,7 @@ composer:
   queueStuckBody: Un turno in coda non è stato inviato. È ancora in coda; riprova.
   queueStuckTitle: Messaggio in coda non inviato
   queued: "{0} in coda"
+  queuedForRun: In coda · viene inviato al termine di questa esecuzione
   queuedPaused: "{0} in coda (in pausa)"
   queuedTerminalSelectionExpiredBody: Questa selezione del terminale in coda non è più disponibile. Riseleziona le righe (Ctrl/Cmd+L) e rimetti il messaggio in coda.
   readingAloud: Lettura ad alta voce
@@ -1222,6 +1328,7 @@ composer:
   restoredDraftNotice: Il tuo messaggio non inviato è stato ripristinato
   restoredDraftUndo: Annulla
   send: Invia
+  sessionControls: Controlli della sessione
   snippets:
     codeReview:
       description: Analizza la modifica corrente alla ricerca di regressioni, casi limite tralasciati e test mancanti.
@@ -1243,6 +1350,8 @@ composer:
   startVoice: Avvia la conversazione vocale
   steer: Guida l’esecuzione corrente
   stop: Ferma
+  stopAndSend: Interrompi e invia
+  stopAnnouncement: Interrotto
   stopDictation: Ferma il dettato
   stopListening: Smetti di ascoltare e invia
   stopShort: Ferma
@@ -1250,6 +1359,7 @@ composer:
   switchProfileFailed: Impossibile passare a {0}
   switchingProfile: Passaggio a {0}…
   switchingProfileSlow: Connessione ancora in corso. I messaggi che invii ora restano in attesa e verranno inviati a questo agente.
+  talkToHermes: Parla con Hermes
   terminalSelectionMissingBody: "Riseleziona le righe del terminale (Ctrl/Cmd+L) prima di inviare: questa chip non ha testo originale."
   terminalSelectionMissingTitle: Selezione del terminale non disponibile
   themeSuggestions: Suggerimenti per il tema del desktop
@@ -1264,19 +1374,55 @@ composer:
   url: URL…
   urlHintPre: "Includi l’URL completa, ad es. "
   urlPlaceholder: https://example.com/post
+  voiceAccessAddKey: Aggiungi chiave API
+  voiceAccessApiKeyOnly: Solo chiave API di {0}
+  voiceAccessAuto: Prima l’abbonamento, poi la chiave API
+  voiceAccessDescription: Le voci dal vivo usano l’accesso del tuo abbonamento o una tua chiave API. Con entrambi, si parte dall’abbonamento e la chiave API subentra quando la franchigia vocale del piano finisce.
+  voiceAccessKeyAdded: "Chiave API di {0}: aggiunta"
+  voiceAccessKeyMissing: "Chiave API di {0}: non aggiunta"
+  voiceAccessNextApiKey: "Prossima chiamata: la tua chiave API di {0} (a pagamento al minuto)"
+  voiceAccessNextNone: "Prossima chiamata: non ancora disponibile."
+  voiceAccessNextPinned: "Prossima chiamata: non disponibile con questa scelta. Accedi, oppure scegli un’altra opzione qui sopra."
+  voiceAccessNextSubscription: "Prossima chiamata: il tuo piano {0}, poi la chiave API se finisce"
+  voiceAccessNoSubscription: "Nessun abbonamento copre Gemini Live: serve una chiave API di Gemini."
+  voiceAccessNotSignedIn: "Accesso a {0}: non collegato"
+  voiceAccessSignedIn: "Accesso a {0}: collegato"
+  voiceAccessSubscriptionOnly: Solo abbonamento
+  voiceAccessUse: "{0} usa"
   voiceControls: Voce
+  voiceConversationEnded: Conversazione vocale terminata
   voiceDictation: Dettato vocale
   voiceEngine: Motore della chat vocale
+  voiceEngineAuto: Automatico (la migliore voce dal vivo con una chiave)
+  voiceEngineAutoPicked: "Automatico: {0}"
   voiceEngineChained: Voce in testo + voce di Hermes
   voiceEngineChainedShort: voce in testo
   voiceEngineChangeFailed: Non è stato possibile cambiare il motore della chat vocale
+  voiceEngineElevenLabsLive: ElevenLabs Realtime (full-duplex, delega a Hermes)
+  voiceEngineElevenLabsLiveNeedsKey: "ElevenLabs Realtime: aggiungi una chiave API di ElevenLabs"
+  voiceEngineElevenLabsLiveShort: ElevenLabs
+  voiceEngineGeminiLive: Gemini Live (full-duplex, delega a Hermes)
+  voiceEngineGeminiLiveNeedsKey: "Gemini Live: aggiungi una chiave API di Gemini"
+  voiceEngineGeminiLiveShort: Gemini Live
+  voiceEngineGrokLive: Grok Voice (full-duplex, delega a Hermes)
+  voiceEngineGrokLiveNeedsKey: "Grok Voice: accedi o aggiungi una chiave API di xAI"
+  voiceEngineGrokLiveShort: Grok Voice
   voiceEngineLive: GPT-Live (full-duplex, delega a Hermes)
-  voiceEngineLiveNeedsKey: Richiede una chiave API di OpenAI
+  voiceEngineLiveNeedsKey: "GPT-Live: accedi o aggiungi una chiave API di OpenAI"
   voiceEngineLiveShort: GPT-Live
+  voiceEngineNotInNous: Le voci dal vivo usano il tuo account OpenAI, xAI o Google, non l’abbonamento Nous. Voce in testo + voce di Hermes funziona con Nous.
+  voiceEngineSignIn: Accedi con {0}
+  voiceOptions: Opzioni vocali
+  voiceSettings: Impostazioni vocali
   wakeWord: Parola di attivazione "{0}"
+  wakeWordHint: Di’ «{0}» per iniziare
+  wakeWordLabel: Parola di attivazione
   wakeWordListening: "Parola di attivazione: \"{0}\" (in ascolto)"
+  wakeWordNotSaved: "La parola di attivazione è attiva per ora ma non è stata salvata: {0}"
   wakeWordOff: "Parola di attivazione: \"{0}\" (disattivata)"
   wakeWordPausedVoice: "Parola di attivazione: \"{0}\" (in pausa durante la chat vocale)"
+  wakeWordPhraseTaken: "{0} è impostata anche per {1}; apre {2}"
+  wakeWordUnspellable: Il modello di attivazione non riconosce {0}; scegli una frase in lettere semplici
   willSendTo: Invio a {0}
 connectorOffer:
   body: Accedi con un account Nous gratuito per mantenere su tuo account le app che hai collegato, come Gmail o Slack.
@@ -1735,6 +1881,9 @@ desktop:
   attachImages: Allega immagini
   audioReadFailed: Impossibile leggere l’audio registrato
   branchFailed: Impossibile creare il branch
+  branchHistoryMissing: Questo turno non è più nella cronologia salvata della chat, quindi non c’è nulla da cui creare un branch.
+  branchHistoryTooLarge: Questa chat è troppo grande per essere caricata per intero, quindi non si può creare un branch da un turno più vecchio. Crea il branch da un turno più recente.
+  branchHistoryUnreadable: Non è stato possibile leggere la cronologia salvata della chat, quindi il branch di questo turno non è stato creato. Riprova.
   branchNeedsChat: Avvia o riprendi una chat prima di creare un branch.
   branchNoText: Questo messaggio non ha testo da cui creare un branch.
   branchStopCurrent: Interrompi il turno corrente prima di creare un branch da questa chat.
@@ -1776,6 +1925,7 @@ desktop:
   modelSwitchKeepLabel: Mantieni il modello attuale
   modelSwitchStaleNotice: "La selezione è cambiata: la modifica del modello non è stata applicata."
   newChatsProfile: Le nuove chat useranno il profilo {0}.
+  nextImage: Immagine successiva
   noClipboardImage: Nessuna immagine trovata negli appunti
   noProfileNamed: "Non c’è nessun profilo chiamato \"{0}\". Disponibili: {1}"
   nothingToBranch: Non c’è niente da ramificare
@@ -1784,6 +1934,7 @@ desktop:
   pastedContent: Contenuto incollato
   poolSlotTimeoutBody: Ci sono troppi bot in esecuzione contemporaneamente per il limite di questo computer. Aumenta il limite in Impostazioni → Avanzato oppure attendi che uno termini e riprova.
   poolSlotTimeoutOpenSettings: Apri impostazioni avanzate
+  previousImage: Immagine precedente
   profileStatus: "Profilo: {0}. Usa /profile <nome> o il selettore di \"Nuova sessione\" per avviare una chat in un altro profilo."
   promptFailed: Prompt non riuscito
   providerCredentialRequired: Aggiungi una credenziale del provider prima di inviare il tuo primo messaggio.
@@ -1811,7 +1962,9 @@ desktop:
   skillCommandsAvailable: "{0} comandi skill disponibili."
   slashCommandIgnoredBody: I comandi slash non possono essere combinati con gli allegati. Rimuovi l’allegato oppure invia il comando separatamente.
   slashCommandIgnoredTitle: Comando non inviato
+  steerAttachmentsIgnoredBody: Steer non può portare allegati; usa /queue oppure invialo dopo il turno.
   stopFailed: Impossibile interrompere
+  stopRetry: Riprova
   sttDisabled: La trascrizione vocale è disabilitata nella configurazione.
   unarchiveFailed: Impossibile annullare l’archiviazione
   unknownProfile: Profilo sconosciuto
@@ -1988,10 +2141,37 @@ freeTier:
   tryAgain: Riprova
   unreachableBody: Hermes non è riuscito a raggiungere il servizio di Nous per completare l’avvio della tua sessione. Controlla la tua connessione a internet e riprova. La tua sessione resta qui.
   waiting: In attesa dell’accesso…
+gatewayAutostart:
+  applyFailed: Impossibile attivare l’esecuzione in background. Puoi cambiarlo più tardi nelle Impostazioni.
+  changeLater: Puoi cambiarlo quando vuoi in Impostazioni → Gateway.
+  infoLabel: Informazioni sull’esecuzione di Hermes in background
+  loadFailed: Impossibile leggere l’impostazione dell’esecuzione in background
+  saveFailed: Impossibile cambiare l’impostazione dell’esecuzione in background
+  sectionTitle: Avvio
+  status:
+    activeGeneric: Attivo · servizio di accesso installato
+    activeLaunchd: Attivo · LaunchAgent di macOS
+    activeSystemd: Attivo · servizio utente systemd
+    activeWindows: Attivo · avvio all’accesso di Windows
+    updating: Aggiornamento…
+  title: Esegui Hermes in background all’accesso
+  tooltip: Le routine e le connessioni al telefono funzionano senza aprire l’app. Se è disattivato, apri Hermes dopo l’accesso per usarle.
+  unavailable:
+    aliasUnavailable: Attiva l’alias di esecuzione dell’app Hermes in Impostazioni di Windows > App > Impostazioni app avanzate > Alias di esecuzione app, poi riprova.
+    container: Non disponibile quando Hermes è eseguito in un container.
+    managed: È gestito dalla configurazione del sistema, quindi Hermes non può cambiarlo qui.
+    unsupported: Questo computer non può eseguire Hermes in background all’accesso.
 gatewayGroupOpen:
   lookupFailed: Impossibile cercare questo gruppo sul gateway. Riprova.
   missing: Questo gruppo del gateway non esiste più.
   opening: Apertura del gruppo del gateway…
+githubPrLink:
+  branch: Branch
+  privateRepo: Repository privato
+  stateClosed: Chiusa
+  stateDraft: Bozza
+  stateMerged: Unita
+  stateOpen: Aperta
 inbox:
   emptyDesc: Quando un’attività pianificata termina, il suo risultato arriva qui.
   emptyTitle: Ancora nessun risultato
@@ -2080,6 +2260,11 @@ install:
   useLocalTitle: Usa Hermes su questo computer
   viewDocs: Vedi la documentazione di installazione
 interfaceMode:
+  actions:
+    currentlyAdvanced: "Ora: Avanzata"
+    currentlySimple: "Ora: Semplice"
+    switchToAdvanced: Passa alla modalità Avanzata
+    switchToSimple: Passa alla modalità Semplice
   advanced:
     description: Per sviluppatori. Terminale, file, diff, barra di stato e layout, come li configuri.
     label: Avanzato
@@ -2242,6 +2427,20 @@ language:
   saving: Salvataggio lingua…
   searchPlaceholder: Cerca lingue…
   switchTo: Cambia lingua
+linearIssueLink:
+  assignee: Assegnatario
+  labels: Etichette
+  priority: Priorità
+  priorityHigh: Alta
+  priorityLow: Bassa
+  priorityMedium: Media
+  priorityUrgent: Urgente
+  stateBacklog: Backlog
+  stateCanceled: Annullato
+  stateCompleted: Fatto
+  stateStarted: In corso
+  stateTriage: Da smistare
+  stateUnstarted: Da fare
 messaging:
   addListEntry: Aggiungi un altro
   advanced: Avanzate ({0})
@@ -2266,11 +2465,17 @@ messaging:
     notInstalled: Non installato
     runCommand: "Installalo da un terminale:"
     sectionTitle: Disponibili per l’installazione
+  clearConfirmDesc: "{0} perde questo valore salvato. Incollalo di nuovo per ripristinarlo."
+  clearConfirmTitle: Cancellare {0}?
   clearField: Svuota {0}
+  clearSearch: Cancella ricerca
   connectingLive: Il gateway in esecuzione si sta connettendo con le nuove credenziali.
   credentialsSet: Credenziali definite
   disableAria: Disattiva {0}
   disabled: Disattivato
+  emptyBody: Prova un’altra ricerca o un altro filtro.
+  emptyQuery: Nessuna piattaforma corrisponde a «{0}».
+  emptyTitle: Nessuna piattaforma di messaggistica trovata
   enableAria: Attiva {0}
   enabled: Attivato
   failedApprove: Impossibile approvare {0}
@@ -2369,6 +2574,8 @@ messaging:
       label: Attiva bridge di WhatsApp
     WHATSAPP_MODE:
       label: Modalità del bridge
+  filter: Filtra
+  filterShow: Mostra
   gatewayStopped: Gateway di messaggistica arrestato
   getCredentials: Ottieni credenziali
   hintGatewayStopped: Avvia il gateway dalla barra di stato per connetterti.
@@ -2377,7 +2584,9 @@ messaging:
   listEntryPlaceholder: Inserisci un ID
   loadFailed: Impossibile caricare le piattaforme di messaggistica
   loading: Caricamento piattaforme di messaggistica...
+  manage: Gestisci
   needsSetup: Richiede configurazione
+  noChanges: Nessuna modifica da salvare
   noTokenNeeded: Questa piattaforma non ha bisogno di un token qui. Usa la guida alla configurazione qui sopra e attivala qui sotto.
   openDocs: Apri la documentazione
   openLogs: Apri i log
@@ -2411,6 +2620,8 @@ messaging:
     stepSend: "2. Invia al bot questo messaggio dall’account che vuoi collegare:"
     title: Team Gateway
     unlink: Scollega
+    unlinkConfirmDesc: "{0} non potrà più scrivere a Hermes su {1} finché non verrà collegato di nuovo."
+    unlinkConfirmTitle: Scollegare questo account?
     unlinkFailed: Impossibile scollegare quell’account
     waiting: In attesa che il bot veda il tuo messaggio. Il codice funziona una sola volta.
   removeListEntry: Rimuovi
@@ -2434,6 +2645,10 @@ messaging:
   saved: Salvato
   saving: Salvataggio...
   search: Cerca messaggistica...
+  sections:
+    notSetUp: Da configurare
+    setUp: Configurate
+  setUp: Configura
   setupSaved: Configurazione di {0} salvata
   setupUpdated: La configurazione di {0} è stata aggiornata.
   sharedListenerUrl: Servito sul listener del gateway condiviso su
@@ -2480,8 +2695,10 @@ messaging:
     title: Scegli come collegare il tuo bot di Telegram
     userIdPlaceholder: ID utente di Telegram
     waiting: In attesa di Telegram…
+  turnOn: Attiva {0}
   unknown: Sconosciuto
   unsavedChanges: Modifiche non salvate
+  waitingChip: "{0} in attesa"
   waitingSince: "{0}m fa"
 modelAssignment:
   confirmAction: Conferma
@@ -2495,6 +2712,7 @@ modelPicker:
   current: "attuale:"
   customModel: Modello personalizzato
   customModelPlaceholder: Scrivi un ID modello, ad es. openai/gpt-5
+  customModelUse: Usa “{0}” come modello personalizzato su {1}
   downloading: Download in corso
   free: Gratis
   freeTier: Piano gratuito
@@ -2557,6 +2775,9 @@ notifications:
   backendOutOfDateTitle: Backend non aggiornato
   clearAll: Cancella tutto
   compressDeferredDone: Compressione del contesto completata
+  configIssues:
+    message: Hermes ha trovato {0} problemi in config.yaml. Queste impostazioni potrebbero essere ignorate finché non vengono corrette.
+    title: Problemi in config.yaml
   copyDetail: Copia dettagli
   copyDetailFailed: Impossibile copiare i dettagli della notifica
   desktopOutOfDateMessage: Questa app di Hermes è più vecchia del backend a cui è connessa e potrebbe non funzionare correttamente. Aggiorna l’app per allineare le versioni.
@@ -2568,9 +2789,11 @@ notifications:
     diskFull: "Disco pieno: libera spazio e riprova."
     elevenLabsNeedsKey: L’input vocale richiede una chiave ElevenLabs. Aggiungine una in Impostazioni → Chiavi.
     elevenLabsRejectedKey: ElevenLabs non ha accettato la tua chiave API. Aggiornala in Impostazioni → Chiavi e riprova.
+    errorPage: Il server ha restituito un errore ({0}). Riprova.
     gatewayAuthFailed: Questo Hermes non accetta più il tuo accesso salvato. Apri Gateways ed effettua di nuovo l’accesso (o incolla un nuovo token di accesso) e riprova.
     methodNotAllowed: Il servizio in background di Hermes non è sincronizzato con l’app, probabilmente dopo un aggiornamento. Riavvialo per risolvere.
     microphonePermission: Il permesso del microfono è stato negato.
+    noSttProvider: Nessun servizio di trascrizione vocale è pronto per questo agente. Scegline uno in Impostazioni → Voce.
     openaiRejectedApiKey: OpenAI non ha accettato la tua chiave API. Aggiornala in Impostazioni → Chiavi e riprova.
     openaiTtsNeedsKey: La voce richiede una chiave OpenAI. Aggiungine una in Impostazioni → Chiavi.
     restartHermesFailed: Impossibile riavviare Hermes
@@ -2622,14 +2845,24 @@ notifications:
   updateReadyMessageUnknown: È disponibile un nuovo aggiornamento.
   updateReadyTitle: Aggiornamento pronto
   voice:
+    ackCode: Ci sto lavorando.
+    ackDefault: Un momento.
+    ackSteer: Ricevuto, lo aggiungo.
+    ackWeb: Controllo subito.
+    authFallbackQuota: La franchigia vocale di {1} è esaurita, quindi questa chiamata {0} usa la tua chiave API di {2} (a pagamento al minuto).
+    authFallbackRefused: Il tuo piano {1} ha rifiutato {0}, quindi questa chiamata usa la tua chiave API di {2} (a pagamento al minuto).
+    autoFallback: "{0} non si è avviato con il tuo account {1}, quindi Automatico usa {2} per questa chiamata."
     configureSpeechToText: Configura la conversione da voce a testo per usare la modalità vocale.
     couldNotStartSession: Impossibile avviare la sessione vocale
+    fullAnswerInChat: La risposta completa è nella chat.
+    liveCallAgain: Richiama
     liveDelegationFailed: Impossibile passare la richiesta a Hermes
     liveEnded: Sessione vocale live terminata
     liveEndedClosed: Il servizio ha chiuso la sessione vocale live.
     liveEndedConnectionLost: La sessione vocale live ha perso la connessione.
+    liveEndedSessionLimit: La chiamata vocale dal vivo ha raggiunto il limite di 10 minuti del servizio.
     liveError: Voce live
-    liveUnavailable: "La chat vocale GPT-Live non è disponibile: {0}. Verrà usata la conversione da voce a testo al suo posto."
+    liveUnavailable: "La chat vocale dal vivo non è disponibile: {0}. Uso la trascrizione vocale."
     microphoneAccessDenied: Accesso al microfono negato.
     microphoneConstraintsUnsupported: Questo dispositivo non supporta i vincoli del microfono.
     microphoneFailed: Errore del microfono
@@ -2641,12 +2874,27 @@ notifications:
     noMicrophone: Nessun microfono trovato.
     noSpeechDetected: Nessuna voce rilevata
     playbackFailed: Riproduzione vocale non riuscita
+    progressCode: Ci sto ancora lavorando, sto sistemando i dettagli.
+    progressCodeLater: Sto ancora lavorando, sto mettendo tutto insieme.
+    progressDefault: Ci sto ancora lavorando.
+    progressDefaultLater: Ci sto ancora lavorando, questa richiede un po’ di tempo.
+    progressRead: Sto ancora cercando, sto leggendo i dettagli.
+    progressReadLater: Sto ancora leggendo, sto tirando fuori quello che conta.
+    progressSearch: Sto ancora cercando, sto guardando le fonti.
+    progressSearchLater: Sto ancora cercando, sto confrontando quello che ho trovato.
+    promptApproval: Hermes vuole {0}. Deve procedere? Rispondi sì o no.
+    promptChoices: "Le tue opzioni: {0}."
     recordingFailed: Registrazione vocale non riuscita
     sayStopToEnd: Di "{0}" per terminare la chat vocale.
+    speechFailed: "Impossibile leggere ad alta voce le risposte: {0} non ha funzionato. Le risposte restano nella chat; controlla Impostazioni > Voce."
+    speechKeyRejected: "Impossibile leggere ad alta voce le risposte: {0} ha rifiutato la chiave. Correggila in Impostazioni > Voce."
+    speechProviderUnknown: il servizio vocale
+    subscriptionRefused: "{0} non si è avviato con il tuo piano {1}: la franchigia vocale è esaurita o la voce non è inclusa. Passa {0} alla tua chiave API di {2} per continuare a parlare."
     transcriptionFailed: Trascrizione vocale non riuscita
     transcriptionUnavailable: La trascrizione vocale non è ancora disponibile.
     tryRecordingAgain: Prova a registrare di nuovo.
     unavailable: Voce non disponibile
+    useApiKey: Usa la chiave API di {0}
 onboarding:
   apiKeyOptions:
     fireworks:
@@ -2731,6 +2979,14 @@ onboarding:
   useApiKeyInstead: Usa una chiave API
   verifyingCode: Verifica del tuo codice con {0}...
   waitingAuthorize: In attesa della tua autorizzazione...
+pageDescriptions:
+  agent: Cosa può fare questo agente, cosa sa e quando lavora da solo.
+  behavior: Come i tuoi agenti ti parlano e cosa mostrano in una chat.
+  library: Immagini, file e link che i tuoi agenti hanno creato o salvato, tutti in un unico posto.
+  mainModel: Il modello con cui iniziano le nuove chat, i modelli di riserva se fallisce e quanto ragiona.
+  projectsDiscovery: Dove lavorano i tuoi agenti su questo computer e in quali cartelle Hermes cerca i progetti.
+  providers: I servizi di IA su cui funzionano i tuoi agenti. Accedi con un account o aggiungi una chiave.
+  toolsKeys: Chiavi che permettono ai tuoi agenti di usare strumenti esterni, come la ricerca web o la voce.
 preview:
   binaryBody: Visualizzare l’anteprima di {0} può mostrare testo illeggibile.
   binaryTitle: Sembra un file binario
@@ -2995,6 +3251,7 @@ profiles:
   switchToConnection: Passa a {0}
   switchToProfile: Passa a {0}
   title: Profili
+  unfinishedDelete: Eliminazione non completata
   unsavedChanges: Modifiche non salvate
 promptNotices:
   compactedTurnUnavailable: Quel messaggio è stato riassunto durante la compressione della chat, quindi non può più essere ripristinato o modificato.
@@ -3148,6 +3405,8 @@ rightSidebar:
   terminalGatewayNoShellBody: Questo gateway non ha accesso alla shell, quindi questo terminale non può riaprirsi. Chiudi questa scheda.
   terminalGatewayRemoved: Gateway rimosso
   terminalGatewayRemovedBody: Il gateway su cui girava questo terminale è stato rimosso, quindi non può riaprirsi. Chiudi questa scheda.
+  terminalGatewayTooOldBody: Lo Hermes di questo gateway è troppo vecchio per i terminali remoti. Aggiorna Hermes lì, poi apri un nuovo terminale.
+  terminalGatewayUnresolvedBody: Desktop non è riuscito a caricare i gateway salvati, quindi questo terminale non si può ancora aprire. Si apre appena vengono caricati.
   terminalHide: Nascondi terminale
   terminalNew: Nuovo terminale
   terminalNewOn: Nuovo terminale su…
@@ -3217,18 +3476,26 @@ sessionImport:
 settings:
   about:
     channel:
+      aboutCanary: Informazioni su Canary
       allChanges: Vedi tutte le modifiche
+      backendTitle: Canale di aggiornamento del backend
       branch: "Branch: {0}"
       change: Cambia
-      description: Le installazioni stabili ricevono solo release pubblicate. Con l’opzione «ogni commit» segui il branch main man mano che le modifiche arrivano.
+      description: Stable installa solo le release pubblicate. Canary segue le build di anteprima notturne. Ogni commit segue il branch main man mano che arrivano le modifiche.
       detailsLabel: Canale
+      downloadCanary: Scarica Canary
+      downloadStable: Scarica Stable
       failed: Impossibile cambiare il canale di aggiornamento
-      heldBody: Questa build è più recente della release stabile {0}. Le tue sessioni usano già un runtime del gateway che {0} non può aprire, quindi Hermes resta su questa build finché non esce una release stabile più recente.
+      heldBody: Questa build è più recente della release {0}. Le tue sessioni usano già un runtime del gateway che {0} non può aprire, quindi Hermes resta su questa build finché non esce una release più recente.
       latestRelease: Sei sull’ultima release stabile ({0}).
       main: Ogni commit
+      packagedCanaryDescription: Questo pacchetto segue le build di anteprima notturne Canary. Installa Stable in parallelo se vuoi anche le release pubblicate.
+      packagedChannelDescription: Questo pacchetto è compilato per il canale {0}. Installa Stable in parallelo se vuoi anche le release pubblicate.
+      packagedStableDescription: Questo pacchetto segue le release Stable. Installa Canary in parallelo per provare le build di anteprima notturne senza sostituire questa app.
+      packagedStoreDescription: Gli aggiornamenti di questa build Stable li gestisce Microsoft Store. Canary è un’installazione separata, in parallelo, per provare le build di anteprima notturne.
       rollbackAction: Torna a {0}
-      rollbackBody: Questa build è più recente della release stabile {0}. Installarla riporta Hermes a quella release.
-      rollbackTitle: Torna alla release stabile {0}
+      rollbackBody: Questa build è più recente della release {0}. Installandola Hermes torna a quella release.
+      rollbackTitle: Torna alla release {0}
       stable: Release stabili
       stableConfirm: Passa alla stabile
       stableConfirmBody: "Hermes passerà all’ultima release pubblicata, che può essere più vecchia del codice che usi ora. I dati scritti da codice più recente potrebbero non essere leggibili correttamente: fai prima un backup."
@@ -3424,6 +3691,7 @@ settings:
     replace: Sostituisci {0}
     replacesTitle: Sostituiti sull’agente cloud
     retry: Riprova
+    routinesPaused: "{0} attività pianificate sono arrivate in pausa su {1}, quindi ognuna viene ancora eseguita solo qui. Quando vuoi, spostale dalla pagina Attività pianificate: in pausa qui, riprese lì."
     signIn: Accedi
     signInHelp: Usa l’account Nous a cui appartengono i tuoi agenti cloud.
     signInTitle: Accedi a Hermes Cloud
@@ -3435,6 +3703,7 @@ settings:
     transferCommand: Trasferisci su Hermes Cloud
     transferHelp: Sostituisce un agente Hermes Cloud con questo. Nulla cambia su questo computer.
     transferTitle: Trasferisci su Hermes Cloud
+    unavailableHere: "Non disponibile per questo agente: le sue impostazioni sono in una configurazione remota anziché in un file di impostazioni sulla sua macchina, e backup e trasferimento copiano quel file."
     undo: Annulla
     undoNote: Prima viene fatto un backup di {0}, così puoi annullare.
     undoing: Annullamento…
@@ -3467,6 +3736,7 @@ settings:
       buyButton: Acquista
       customAmount: Importo crediti personalizzato
       openPortal: Apri il portale
+      portalAction: Acquista crediti
       processing: Elaborazione… verifica della liquidazione
       retry: Riprova
       title: Acquista crediti ora
@@ -3615,6 +3885,8 @@ settings:
       paymentMethod:
         addAction: Aggiungi metodo di pagamento
         description: Gestisci la carta usata per le ricariche e i rinnovi dell’abbonamento.
+        manageAction: Gestisci
+        managePaymentMethodAction: Gestisci il metodo di pagamento
         provenance:
           autoRefill: carta di ricarica automatica
           customerDefault: predefinita del cliente
@@ -3690,6 +3962,7 @@ settings:
     attachmentSizeTitle: Dimensione massima di anteprima / caricamento immagini
     attachmentSizeUnit: MB
     autosaveFailed: Salvataggio automatico non riuscito
+    builtinEngine: Integrato
     builtinOnly: Solo integrate
     commaSeparated: valori separati da virgole
     desktopReadAloudDesc: "Legge ad alta voce ogni risposta completata nel Desktop. È lo stesso interruttore del pulsante del compositore: si applica a tutte le finestre aperte e spegnerlo interrompe la risposta a metà frase. “Leggi le risposte ad alta voce” qui sotto vale per la messaggistica e la CLI."
@@ -3723,7 +3996,7 @@ settings:
   connections:
     addConnection: Aggiungi connessione
     cancel: Annulla
-    cloudAddHint: "Suggerimento: accedendo a Hermes Cloud qui sopra, i tuoi agenti vengono rilevati automaticamente; usa questo modulo solo per registrare manualmente l’URL di un’istanza nota."
+    cloudAddHint: "Suggerimento: accedendo a Hermes Cloud qui sopra le tue macchine vengono aggiunte automaticamente; usa questo modulo solo per registrare a mano l’URL di una macchina che conosci."
     currentPill: Attuale
     duplicateLocal: Questa app gestisce già una connessione locale; può essercene solo una.
     duplicateSsh: Esiste già una connessione a questo host SSH (“{0}”).
@@ -3738,7 +4011,7 @@ settings:
     headersTitle: Intestazioni aggiuntive del gateway
     intro: Gestisci questo dispositivo e ogni gateway di Hermes raggiungibile tramite connessioni remote, SSH o Cloud.
     kindCloud: Hermes Cloud
-    kindCloudDesc: Un’istanza ospitata rilevata tramite il tuo account Hermes Cloud.
+    kindCloudDesc: Una macchina Hermes Cloud, salvata automaticamente quando accedi.
     kindLocal: Locale
     kindLocalDesc: L’ambiente di esecuzione di Hermes gestito da questa app.
     kindRemote: Gateway remoto
@@ -3772,10 +4045,13 @@ settings:
     testOk: Raggiungibile
     title: Gateway registrati
     updateAll: Aggiorna tutte le istanze
+    updateAllConfirmDesc: Hermes si aggiorna e si riavvia su ciascuna di queste. I turni in esecuzione si fermano finché non torna disponibile.
+    updateAllConfirmTitle: Aggiornare Hermes ovunque?
     updateAllDone: Aggiornamenti inviati
     updateAllFailed: Invio degli aggiornamenti non riuscito
     updateAllRunning: Aggiornamento di tutte le istanze…
     updateSkippedCloud: Gestito da Hermes Cloud
+    updateSkippedTargetChanged: "Non aggiornato: ora punta a un indirizzo diverso da quello che hai confermato"
     urlTitle: URL del gateway
   credentials:
     couldNotSave: Impossibile salvare la credenziale.
@@ -3878,6 +4154,7 @@ settings:
       elevenlabs:
         languageCode: Codice lingua ISO-639-3 opzionale. Se in bianco, ElevenLabs lo rileva automaticamente.
       enabled: Attiva la trascrizione vocale locale o basata su provider.
+      language: La lingua che parli, inviata a ogni servizio di trascrizione come suggerimento (en, it, …). Lascia vuoto per il rilevamento automatico.
       streaming: Mostra il testo mentre parli (OpenAI, xAI, ElevenLabs). In caso di qualsiasi errore torna alla registrazione.
     terminal:
       cwd: Cartella di progetto predefinita per strumenti e terminale.
@@ -3903,9 +4180,26 @@ settings:
       nonInteractiveLocalChanges: Quando Hermes si aggiorna dall’app senza prompt da terminale, conserva le modifiche locali del codice sorgente (stash) o scartale. Gli aggiornamenti da terminale chiedono sempre.
     voice:
       autoTts: Legge automaticamente ad alta voce le risposte dell’assistente.
+      conciseResponses: Chiede poche frasi brevi e pronunciabili (niente tabelle né blocchi di codice) quando la risposta verrà letta ad alta voce. Disattivalo per trattare la dettatura come un testo scritto.
+      elevenlabsLive:
+        instructions: Frasi aggiuntive per la persona della voce ElevenLabs (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
+        model: "Modello di ElevenLabs Realtime: Mini è il più veloce ed economico, Max ragiona prima di rispondere."
+        voice: Voce per la modalità ElevenLabs Realtime (il nome di una voce ElevenLabs Realtime).
+      geminiLive:
+        googleSearch: Permette a Gemini Live di rispondere alle domande di attualità con la propria Ricerca Google invece di chiedere a Hermes.
+        instructions: Frasi aggiuntive per la persona della voce Gemini Live (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
+        model: Modello audio nativo di Gemini Live usato per la chat vocale full-duplex.
+        turnDetection: Sensibilità del rilevamento dell’attività vocale per i turni di Gemini Live.
+        voice: Voce per la modalità Gemini Live.
       gptLive:
         instructions: Frasi aggiuntive per la personalità della voce live (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
         voice: Voce della modalità GPT-Live. Sono accettati ID voce personalizzati.
+      greeting: La voce dal vivo dice un breve saluto (“Ciao, cosa posso fare?”) appena la chiamata si collega.
+      grokLive:
+        instructions: Frasi aggiuntive per la persona di Grok Voice (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
+        model: Modello vocale in tempo reale di xAI usato per la chat vocale full-duplex.
+        voice: Voce per la modalità Grok Voice.
+      instructions: Come Hermes deve parlare con te in ogni conversazione vocale, con parole tue (lingua, livello di dettaglio, pronuncia). Vengono inviate a ogni turno parlato e aggiunte alla persona di ogni voce dal vivo; i messaggi scritti non le vedono.
       voiceChatMode: "chained: voce in testo → Hermes → testo in voce con i provider qui sotto. gpt-live: un modello vocale full-duplex di OpenAI (gpt-live-1) ascolta e parla, e passa ogni richiesta reale a Hermes; il modello che hai selezionato risponde con tutti gli strumenti. Richiede una chiave API di OpenAI; il layer vocale costa 0,05 US$ al minuto."
   fieldLabels:
     agent:
@@ -3978,6 +4272,7 @@ settings:
       enabled: Voce in testo
       groq:
         model: Modello STT di Groq
+      language: Lingua parlata
       local:
         language: Lingua della trascrizione
         model: Modello locale di trascrizione
@@ -4048,9 +4343,26 @@ settings:
       nonInteractiveLocalChanges: Modifiche locali durante l’aggiornamento dall’app
     voice:
       autoTts: Leggi le risposte ad alta voce
+      conciseResponses: Risposte parlate brevi
+      elevenlabsLive:
+        instructions: Persona di ElevenLabs Realtime
+        model: Modello di ElevenLabs Realtime
+        voice: Voce di ElevenLabs Realtime
+      geminiLive:
+        googleSearch: Ricerca Google di Gemini Live
+        instructions: Persona di Gemini Live
+        model: Modello di Gemini Live
+        turnDetection: Rilevamento dei turni di Gemini Live
+        voice: Voce di Gemini Live
       gptLive:
         instructions: Personalità di GPT-Live
         voice: Voce di GPT-Live
+      greeting: Saluto alla connessione
+      grokLive:
+        instructions: Persona di Grok Voice
+        model: Modello di Grok Voice
+        voice: Voce di Grok Voice
+      instructions: Istruzioni per la voce
       maxRecordingSeconds: Durazione massima della registrazione
       voiceChatMode: Modalità chat vocale
   gateway:
@@ -4060,40 +4372,16 @@ settings:
     authSignedInOauth: Questo gateway usa OAuth. Accesso già effettuato; la sessione si aggiorna automaticamente.
     authSignedInPassword: Questo gateway usa nome utente e password. Accesso già effettuato; la sessione si aggiorna automaticamente.
     authTitle: Autenticazione
-    cloudActive: Attivo in questa finestra
-    cloudAgentProvisioning: Preparazione…
-    cloudAgentsTitle: I tuoi agenti
-    cloudConnect: Connetti
+    cloudBrowserPendingDesc: Nel browser predefinito è aperta una pagina di accesso a Hermes Cloud.
+    cloudBrowserPendingTitle: Completa l’accesso nel browser
+    cloudCancelSignIn: Annulla l’accesso
     cloudConnectFailed: Impossibile connettersi a quell’agente
-    cloudConnectedPill: Connesso
-    cloudConnectedTitle: Connesso
-    cloudConnectedTo: Connesso a {0}.
-    cloudConnecting: Connessione…
+    cloudCopySignInLink: Copia il link di accesso
     cloudDesc: Accedi una sola volta a Hermes Cloud e scegli uno degli agenti del tuo account; non devi incollare nessun URL.
-    cloudDiscoverFailed: Impossibile caricare i tuoi agenti di Hermes Cloud
-    cloudLoadingAgents: Caricamento dei tuoi agenti…
-    cloudNeedsSignIn: Accedi a Hermes Cloud per individuare gli agenti del tuo account.
-    cloudNoAgents:
-      after: ", poi aggiorna."
-      before: "Non sono stati trovati agenti in questo account. Creane uno nel "
-      linkText: Portale di Nous
-    cloudOrgChange: Cambia organizzazione
-    cloudOrgPickerTitle: Scegli un’organizzazione
-    cloudOrgRole: "Ruolo: {0}"
-    cloudOrgSelect: Seleziona
-    cloudRefresh: Aggiorna
-    cloudSavedDesc: Usa un gateway salvato senza modificare quello predefinito. Accedi qui sotto per aggiungere istanze. Gestisci i nomi e l’accesso nell’elenco delle connessioni salvate.
-    cloudSavedTitle: Gateway di Cloud salvati
-    cloudSignIn: Accedi a Hermes Cloud
     cloudSignInFailed: Accesso a Hermes Cloud non riuscito
-    cloudSignInTitle: Hermes Cloud
-    cloudSignedIn: Accesso effettuato a Hermes Cloud
-    cloudSignedInDesc: Accesso effettuato. Scegli un agente qui sotto; la sessione si aggiorna automaticamente.
-    cloudSignedOutMessage: La sessione Hermes Cloud è stata eliminata.
-    cloudSignedOutTitle: Disconnessione da Hermes Cloud
-    cloudStatusLabel: "Stato: {0}"
+    cloudSignInLinkCopied: Link di accesso copiato
+    cloudSignInLinkCopiedMessage: Incollalo nel browser per continuare l’accesso.
     cloudTitle: Hermes Cloud
-    cloudUseSaved: Usa gateway
     connectedTo: Connesso a {0} · Hermes {1}
     diagnostics: Diagnostica
     diagnosticsDesc: Mostra desktop.log nel tuo gestore di file; utile quando il gateway non si avvia.
@@ -4187,6 +4475,19 @@ settings:
     tokenTitle: Token di sessione
     unavailableDesc: Le impostazioni di connessione si possono modificare solo dall’app Hermes Desktop sul computer su cui è in esecuzione.
     unavailableTitle: Impostazioni del gateway non disponibili
+    userDevice:
+      computerUseOff: Uso del computer non disponibile
+      computerUseOn: Uso del computer disponibile
+      description: Permetti agli agenti remoti e Cloud di eseguire comandi, modificare file e usare app su questo computer. Le approvazioni dei comandi restano valide.
+      failed: Impossibile cambiare questa impostazione
+      modes:
+        always: Consenti sempre
+        ask: Chiedi ogni volta
+        "off": Disattivata
+      noGitBash: Per eseguire comandi qui serve Git for Windows. Installalo da git-scm.com, poi riavvia Hermes.
+      section: Questo computer
+      status: "{0} · {1}"
+      title: Esecuzione remota
     webAccess:
       failed: Impossibile cambiare l'accesso web
       intro: Apri Hermes su questo computer dal telefono o da un altro computer, con accesso tramite il tuo account Nous. Chiunque acceda può eseguire comandi su questo computer.
@@ -4244,8 +4545,16 @@ settings:
     unsupportedSession: Questa sessione desktop non supporta la pressione globale di tasti modificatori. Linux richiede X11; Wayland non è supportato.
   importConfig: Importa configurazione
   keys:
+    add: Aggiungi
+    addCustomKey: Aggiungi una chiave personalizzata
+    customHint: Variabili d’ambiente in .env che Hermes non definisce da sé. Usale per skill, script, server MCP o strumenti tuoi.
+    customKeyExists: Esiste già una variabile con questo nome.
+    customKeyName: Nome della variabile
+    customKeyNamePlaceholder: es. MIO_SERVIZIO_API_KEY
+    customTitle: Chiavi personalizzate
     empty: Non c’è ancora niente configurato in questa categoria.
     failedLoad: Impossibile caricare le chiavi API
+    invalidKeyName: Usa solo lettere, numeri e trattini bassi (il nome deve iniziare con una lettera o un trattino basso).
     loading: Caricamento delle chiavi API e delle credenziali...
   localModels:
     activateDoneToast: Le nuove chat usano {0}.
@@ -4463,7 +4772,7 @@ settings:
     defaultsFailed: Impossibile salvare i valori predefiniti del modello
     defaultsLabel: Valori predefiniti
     fallbackAdd: Aggiungi fallback
-    fallbackEmpty: Nessun modello di fallback; viene usato il modello predefinito a meno che non fallisca.
+    fallbackEmpty: Nessun modello di fallback; viene usato il modello principale a meno che non fallisca.
     followTask: Segui {0}
     inheritMainEffort: eredita · sforzo del modello principale
     inheritsFrom: eredita {0}
@@ -4479,6 +4788,8 @@ settings:
     moaDescription: "Configura preset con nome che appaiono come modelli del provider Mixture of Agents. L’aggregatore è il modello che agisce: esegue ogni passaggio del ciclo di strumenti, e quasi tutto il costo dell’esecuzione viene fatturato al suo provider. Per impostazione predefinita, i riferimenti consigliano solo una volta per turno dell’utente."
     moaEnabled: Attivato
     moaNewPresetPlaceholder: nuovo preset
+    moaNotConnected: Non connesso
+    moaOpenProviders: Apri Provider
     moaPreset: Preset
     moaReferenceHint: consiglia una volta per turno per impostazione predefinita
     moaReferenceTitle: Riferimento {0}
@@ -4529,6 +4840,10 @@ settings:
         blockedPill: Non in esecuzione
         blockedUnavailable: I subagenti non si avvieranno finché {0} non potrà girare qui. Il suo plugin segnala che non può.
         blockedUnregistered: I subagenti non si avvieranno finché non viene installato e attivato un plugin che fornisce “{0}”.
+        contextExtended: Esteso ({0})
+        contextHint: Una finestra di contesto più ampia solo per questa route; usa più del tuo piano a ogni turno.
+        contextLabel: Contesto
+        contextStandard: Standard
         createRoute: Aggiungi route
         daybreakHint: Accesso fidato OpenAI con guardrail ridotti, solo per questa route.
         daybreakLabel: Daybreak
@@ -4654,6 +4969,7 @@ settings:
     billing: Fatturazione
     gateway: Gateway
     keybinds: Scorciatoie da tastiera
+    keysCustom: Personalizzate
     keysSettings: Impostazioni
     keysTools: Strumenti
     mcp: MCP
@@ -4665,6 +4981,8 @@ settings:
     providerLocalModels: Modelli locali
     providers: Provider
     sessions: Sessioni
+    system: Sistema
+    usage: Utilizzo
     vault: Password e accessi
   notifications:
     browserPermission:
@@ -4724,6 +5042,32 @@ settings:
     testTitle: Hermes
     testUnsupported: Questo sistema non supporta le notifiche native.
     title: Notifiche
+  personalities:
+    cancel: Annulla
+    create: Crea
+    createTitle: Nuova personalità
+    custom: Personalizzata…
+    delete: Elimina
+    deleteDescription: Se è selezionata, le nuove chat tornano a non avere alcuna personalità.
+    deleteTitle: Eliminare la personalità {0}?
+    deleteUnsupported: "Questo agente non può eliminare personalità da qui: il suo Hermes è più vecchio, oppure la sua configurazione è gestita da un package manager. Rimuovi la voce dove è conservata la configurazione."
+    description: Descrizione
+    descriptionPlaceholder: Una breve nota mostrata negli elenchi di personalità
+    dialogDescription: Salvata nell’agente a cui si applicano queste impostazioni. Le nuove chat la usano finché è selezionata.
+    edit: Modifica
+    editTitle: Modifica {0}
+    errors:
+      nameInvalid: "Usa una sola parola: lettere, numeri, - o _."
+      nameRequired: Inserisci un nome.
+      nameTaken: Esiste già una personalità con questo nome.
+      promptRequired: Inserisci un prompt di sistema.
+    name: Nome
+    nameHint: "Una sola parola: lettere, numeri, - o _. Attivala in qualsiasi chat con /personality."
+    namePlaceholder: es. poeta
+    optional: opzionale
+    save: Salva
+    systemPrompt: Prompt di sistema
+    systemPromptPlaceholder: Descrivi come Hermes dovrebbe parlare e comportarsi.
   pluginPages:
     agentSettings: Impostazioni dell’agente
     blurb: Opzioni aggiunte dai plugin installati. Ogni plugin ha una propria pagina e alcuni aggiungono sottopagine.
@@ -4779,6 +5123,7 @@ settings:
       reviewRepository: Esamina il repository
       reviewedByNous: Verificato da Nous.
       reviewedPin: Pin verificato {0}
+      runInBackground: Esegui in background
       securityIntro: Installa solo da fonti attendibili; controlla il repository qui sotto se vuoi vedere cosa verrà aggiunto.
       selectComponent: Seleziona almeno un componente da installare.
       serverNotConnected: "Il server MCP {0} non è connesso: {1}"
@@ -4867,8 +5212,15 @@ settings:
     statusTitle: Stato della scorciatoia di acquisizione
     unavailable: La scorciatoia di acquisizione non è disponibile. Riprova o disattivala.
   search:
+    advancedPlaceholder: Cerca nelle impostazioni avanzate…
+    agentPrefix: Agente
+    appearancePlaceholder: Cerca nell’aspetto…
+    menuLabel: Cerca nelle impostazioni
+    menuPlaceholder: Cerca nelle impostazioni…
+    noResults: Nessuna impostazione corrisponde a «{0}»
     pill: Cerca
     placeholder: Cerca in tutte le impostazioni…
+    searchAll: Cerca in tutte le impostazioni
   searchPlaceholder:
     about: Informazioni su Hermes Desktop
     config: Cerca configurazione...
@@ -4989,6 +5341,8 @@ settings:
       signinsImported: Il browser integrato ha effettuato l’accesso con {0} cookie dal tuo profilo del browser.
       signinsImportedTitle: Accessi del browser integrato
       signinsRemote: Questo backend è in esecuzione su un’altra macchina, quindi il suo profilo del browser non viene importato nel browser integrato.
+      unavailable: "Non disponibile: la macchina che esegue Hermes non ha Chrome, Edge, Brave o Chromium come browser predefinito, quindi non c’è un profilo da copiare. Gli agenti cloud non ne hanno mai uno."
+      unavailableNoProfile: "Non ancora disponibile: il browser predefinito sulla macchina che esegue Hermes non è mai stato aperto, quindi non ha un profilo da copiare. Aprilo una volta per crearne uno, poi torna qui."
     failedLoad: Impossibile caricare la configurazione degli strumenti
     failedRemove: Impossibile rimuovere {0}
     failedReveal: Impossibile mostrare {0}
@@ -5020,6 +5374,9 @@ settings:
     nousAuthSignIn: Accedi
     nousAuthTryAgain: Riprova
     nousIncluded: "Incluso con un abbonamento Nous: accedi con il tuo account Nous per attivarlo."
+    oauthAuthDoneMessage: Accesso completato. Questo backend è pronto all’uso.
+    oauthAuthDoneTitle: "{0} connesso"
+    oauthAuthFailed: L’accesso a {0} non è stato completato
     postSetupCompleteMessage: "{0} installato."
     postSetupCompleteTitle: Installazione completata
     postSetupErrorMessage: La configurazione di {0} non è terminata. Apri i log per vedere perché ed esegui di nuovo la configurazione.
@@ -5121,6 +5478,11 @@ settings:
     deleteConfirm: Elimina
     deleteDescription: Verrà rimosso “{0}”. Questa azione non può essere annullata.
     deleteTitle: Eliminare questo elemento?
+    editAction: Modifica elemento salvato
+    editConfirm: Salva le modifiche
+    editDescription: I segreti salvati non vengono più mostrati. Lascia vuoto un campo segreto per mantenere il valore salvato.
+    editTitle: Modifica elemento salvato
+    editUnsupported: Questa versione di Hermes non può ancora modificare gli elementi salvati. Aggiorna Hermes, oppure elimina l’elemento e aggiungilo di nuovo.
     empty: Non c’è ancora niente salvato
     emptyDesc: Non serve aggiungere nulla qui. Chiedi all’agente di accedere a un sito e ti chiederà i dati una sola volta, in quel momento. Usa Aggiungi se preferisci inserirli in anticipo.
     expMonthField: Mese di scad.
@@ -5132,6 +5494,7 @@ settings:
       email: Email
       phone: Telefono
       username: Nome utente
+    keepSecretPlaceholder: Lascia vuoto per mantenerlo
     kindField: Tipo
     kinds:
       address: Indirizzo
@@ -5152,6 +5515,7 @@ settings:
     otpPlaceholder: Segreto Base32 o link otpauth://
     passwordField: Password
     postalField: CAP
+    saving: Salvataggio…
     sources:
       blurb: I gestori di password installati vengono rilevati automaticamente. L’agente ti chiede di sbloccarne uno la prima volta che ha bisogno di un accesso da esso (una volta per sessione); in memoria viene salvato solo un token di sessione, e l’agente non vede mai la tua password principale né alcun accesso.
       disabledDesc: Rilevato, ma disattivato per Hermes.
@@ -5174,13 +5538,14 @@ settings:
     stateField: Provincia / regione
     title: Password e accessi
     twoFactorBadge: 2FA automatica
+    updated: Elemento salvato aggiornato
 sharedMetrics:
   collectedActivity: Attività, durata delle sessioni, risultati e classi di errore
   collectedMachine: "Dati generali del computer: intervallo di RAM, tipo di GPU, età e canale della versione di Hermes, aggiornamenti in sospeso, se si usa un server di modelli locale"
   collectedMilestones: Conteggi di configurazione raggruppati
   collectedModels: Percorsi dei modelli e totali di token
-  collectedNames: Nomi di strumenti, comandi ed elementi del catalogo integrato
-  collectedReliability: Risultati e durata degli aggiornamenti, errori, velocità di avvio e di risposta, stato delle piattaforme di messaggistica
+  collectedNames: "Funzioni: strumenti integrati, comandi e aree dell’app usati, impostazioni cambiate o disattivate"
+  collectedReliability: "Stato dell’app: arresti anomali, velocità di avvio e di risposta, aggiornamenti, connessioni di messaggistica, quanti gateway di ogni tipo colleghi, come accedono e si avviano, e se la connessione funziona"
   collectedUsage: "Come si usa Hermes: precisione ed efficienza dell’agente (modifiche riuscite, cicli, recuperi, token e chiamate a strumenti per attività, interruzioni di cache), tempo attivo per superficie e modalità Desktop, quali aree, azioni e impostazioni dell’app vengono usate, chiuse subito o disattivate, e risultati della configurazione dei provider"
   consentBody: Le metriche condivise contengono solo contatori limitati. Mai prompt, file, percorsi né testi di errore. La raccolta è locale. Inviarle a Nous è un consenso separato.
   consentTitle: Ci aiuti a migliorare Hermes?
@@ -5213,14 +5578,20 @@ shell:
     smart: Intelligente
     smartDescription: Valuta automaticamente le azioni e chiedi solo quando necessario
     title: Modalità di approvazione
+    unread: Sconosciuta
+    unreadDescription: Questo agente ora non è connesso, quindi la sua modalità di approvazione non si può ancora leggere.
   gatewayMenu:
+    address: Indirizzo
     checkAgain: Verifica di nuovo
     checkingInference: Verifica dell’inferenza
+    collapseAgentsFor: Comprimi gli agenti di {0}
     connected: Connesso
     connecting: Connessione in corso
     connection: "Connessione: {0}"
     connectionLabel: Connessione
+    deviceActions: "Dettagli e azioni del dispositivo: {0}"
     disconnected: Disconnesso
+    expandAgentsFor: Espandi gli agenti di {0}
     gateway: Gateway
     inferenceLabel: Inferenza
     inferenceNotReady: Inferenza non pronta
@@ -5229,15 +5600,22 @@ shell:
     machineStatus: "Stato di {0}: {1}"
     messagingPlatforms: Piattaforme di messaggistica
     offline: Senza connessione
+    openInSettings: Apri nelle impostazioni
     openSystem: Apri pannello di sistema
+    ordering: Ordinamento
     recentActivity: Attività recente
+    reconnectDevice: Riconnetti questo dispositivo
     reconnectGateway: Riconnetti il gateway
     restartBody: Le attività in esecuzione su questo gateway si fermano. Il gateway torna disponibile dopo pochi secondi e si riconnette da solo.
     restartTitle: Riavviare il gateway?
     switchToMachine: Passa a questo gateway
+    troubleshootConnection: Risolvi i problemi di connessione
+    viewActivity: Visualizza attività
     viewAllLogs: Vedi tutti i log →
   modelMenu:
     addFavorite: Aggiungi ai preferiti
+    allowanceRemaining: "{0}% rimanente"
+    allowanceUsed: "{0}% usato"
     cacheRead: lettura cache
     editModels: Modifica modelli…
     fast: Rapido
@@ -5254,6 +5632,7 @@ shell:
       title: Esecuzione locale · gratuito, privato
     modelLimitedTip: Questo modello ha raggiunto il suo limite e si azzera alle {0}. Gli altri modelli qui continuano a funzionare.
     modelResets: si azzera alle {0}
+    modelShares: Quota di utilizzo per modello
     noModels: Nessun modello trovato
     pickDeferred: "{0} si applica dal prossimo messaggio"
     poolAccount: Account {0}
@@ -5267,11 +5646,13 @@ shell:
     search: Cerca modelli
     usageLeft: Rimane {0} % · si azzera {1}
     usageTip: "{0} è vicino al limite di utilizzo."
+    usageUnavailable: Utilizzo momentaneamente non disponibile
     usageWindow: "{0}: rimane {1} %, si azzera {2}"
   modelOptions:
     daybreak: Daybreak
     daybreakFailed: Aggiornamento Daybreak fallito
     effort: Sforzo
+    extendedContext: Contesto {0}
     fast: Veloce
     fastFailed: Impossibile aggiornare la modalità veloce
     high: Alto
@@ -5354,6 +5735,7 @@ shell:
     modelNone: nessuno
     modelPinned: fissato da te; le nuove chat lo usano al posto di quello predefinito delle Impostazioni
     modelTitle: "Modello · {0}: {1}"
+    moreProjects: Altri progetti
     noModel: senza modello
     openAgents: Apri agenti
     openCommandCenter: Apri Centro comandi
@@ -5427,10 +5809,12 @@ sidebar:
     expandAll: Espandi tutto
     filters: Filtri
     grouping: Raggruppamento
+    hideMessagingChats: Nascondi le chat di messaggistica
     idle: Inattivo
     inboxStyle: Stile posta in arrivo
     manual: Manuale
     merged: Unita
+    messagingChatsHidden: Chat di messaggistica nascoste
     needsInput: Richiede risposta
     noPR: Senza PR
     open: Aperta
@@ -5442,6 +5826,7 @@ sidebar:
     pullRequest: Pull request
     resetToDefaults: Ripristina valori predefiniti
     show: Mostra
+    source: Origine
     status: Stato
     tokens: Token
     unread: Non letti
@@ -5463,6 +5848,7 @@ sidebar:
   groupTitleUngrouped: Raggruppa per workspace
   loadCount: Carica altri {0}
   loadMore: Carica altri
+  loadOlder: Carica i meno recenti
   loading: Caricamento…
   logs: Log
   markAllRead: Segna tutto come letto
@@ -5521,6 +5907,7 @@ sidebar:
     menu: Azioni
     menuAddFolder: Aggiungi cartella
     menuAppearance: Aspetto
+    menuClearActive: Togli progetto attivo
     menuDelete: Elimina
     menuRename: Rinomina
     menuSetActive: Imposta come attivo
@@ -5566,9 +5953,11 @@ sidebar:
     ageHour: h
     ageMin: m
     ageNow: adesso
+    alreadyOpen: Già aperta
     archive: Archivia
     backgroundRunning: Attività in background in esecuzione
     branchFrom: Branch
+    branchTag: branch {0}
     copyId: Copia ID
     copyIdFailed: Impossibile copiare l’ID di sessione
     deleteDesc: “{0}” verrà eliminato in modo permanente. Impossibile annullare.
@@ -5586,6 +5975,7 @@ sidebar:
     needsInput: Richiede la tua risposta
     newWindow: Nuova finestra
     openInNewTab: Apri in una nuova scheda
+    openInNewTabAlreadyOpen: Apri in una nuova scheda, non disponibile, già aperta
     openInSplit: Apri in vista divisa
     openInTerminal: Apri nel terminale
     ownedByProfile: "Profilo: {0}"
@@ -5646,6 +6036,7 @@ simplifiedAgents:
   chatCount: "{0} chat"
   chatCountAtLeast: "{0}+ chat"
   chats: Chat
+  clearSearchToCollapse: Cancella la ricerca per comprimere le chat
   description: Usa la nuova navigazione, la barra laterale e il layout delle chat. Disattivala per tornare all’interfaccia classica.
   feedbackPlaceholder: Scegli un motivo
   feedbackReasons:
@@ -5769,7 +6160,9 @@ skills:
     alreadyInstalled: "{0} è già installato in questo profilo."
     autoUpdate: Aggiornamento automatico
     autoUpdateFailed: Impossibile cambiare l’aggiornamento automatico dei plugin
+    autoUpdateHint: Si aggiorna automaticamente all’avvio
     autoUpdateTip: Applica automaticamente gli aggiornamenti dei plugin quando il gateway controlla (ogni {0} h). Il codice aggiornato si carica nelle nuove sessioni.
+    capabilitiesTitle: Funzioni dell’host
     catalogProvenance: Installato dal catalogo di Hermes al commit fissato {0}.
     checkFailed: Impossibile cercare gli aggiornamenti
     checkForUpdates: Cerca aggiornamenti
@@ -5780,8 +6173,12 @@ skills:
     deepLinkCatalogUnknown: “{0}” non è nel catalogo dei plugin di Hermes. Non è stato installato nulla.
     deepLinkErrorTitle: Link di installazione del plugin rifiutato
     defaultProfile: Hermes (predefinito)
+    desktopHalfAdoptFailed: Impossibile cambiare la copia di {0} nell’app
+    desktopHalfInApp: Ora l’app usa {0} {1}
+    desktopHalfMismatch: "{0} ha la {1} · l’app usa la {2}"
     desktopHalfPending: copia in corso…
     desktopHalfPendingTip: Questo pacchetto include una metà desktop che non è ancora stata copiata nell’app. Usa Ripeti scansione o riavvia l’app.
+    desktopHalfRefused: "L’app ha mantenuto la sua copia di {0}: la nuova parte desktop del pacchetto è stata rifiutata ({1})"
     desktopHalfRemote: non disponibile (backend remoto)
     desktopHalfRemoteTip: La metà desktop di questo pacchetto si trova sul disco del backend remoto, che questa app non può leggere. Per usarla qui, esegui Installa da Git con l’URL del repository del pacchetto e la destinazione Desktop selezionata; così clona la metà desktop su questo computer.
     empty: Nessun plugin dell’agente installato per questo profilo.
@@ -5810,9 +6207,13 @@ skills:
     kindDesktop: Desktop
     legacyBackend: "Questo backend è precedente agli interruttori dei plugin per chiave: aggiorna Hermes per gestirli qui."
     loadFailed: Impossibile caricare i plugin dell’agente
+    localFilesSection: File locali
     pageBlurb: Un plugin può estendere questa app, l’agente o entrambi; ogni metà ha il proprio interruttore.
+    pinInspectionFailed: "Impossibile esaminare il commit {0}: {1}"
+    pinInspectionMismatch: Il commit {0} non è stato esaminato. Ripeti la revisione prima di installare.
     pinnedBadge: fissato @ {0}
     pinnedProvenance: Fissato al commit {0}. Gli aggiornamenti vengono rifiutati finché non viene reinstallato con un nuovo commit fissato.
+    pluginOptions: Opzioni del plugin
     portableBadge: portatile
     previewScriptAccessLabel: Script della pagina
     previewScriptAccessNone: Chiede prima di eseguire script su una pagina
@@ -5825,6 +6226,12 @@ skills:
     previewScriptRevoke: Revoca accesso a {0}
     previewScriptRevokeUnsaved: Impossibile salvare la modifica, quindi dura solo fino al riavvio di Hermes. {0} è bloccato su {1} per ora.
     previewScriptRevoked: "{0} non può più eseguire script su {1}."
+    reloadLocalPlugins: Ricarica i plugin locali
+    reloadLocalPluginsHint: Rilegge dal disco le modifiche manuali
+    restartRequired: Riavvio necessario
+    restartRequiredBanner: "{0} plugin richiedono un riavvio di Hermes per avere effetto: {1}."
+    restartRequiredTip: Riavvia Hermes perché questo plugin abbia effetto.
+    restartRequiredToast: "{0} è attivo. Riavvia Hermes perché abbia effetto."
     serverStates:
       app_not_running: l’app non è in esecuzione
       connected: connesso
@@ -5875,7 +6282,9 @@ skills:
     updated: "{0} è stato aggiornato al commit fissato attuale del catalogo. Riavvia il gateway per applicarlo."
     updatedGit: "{0} aggiornato all’ultimo commit."
     updatesAvailable: "{0} aggiornamenti di plugin disponibili"
+    updatesSection: Aggiornamenti
     updatingAll: Aggiornamento…
+    useDesktopHalfInApp: Usa la {0} nell’app
   provenance:
     agent: Appreso
     bundled: Integrato
@@ -5938,12 +6347,14 @@ starmap:
 statusStack:
   agents: Agenti
   background: "{0} in background"
+  backgroundTask: Attività in background
   coding:
     agentShip: Chiedi a Hermes di aprire una PR
     agentShipPrompt: Rivedi le modifiche correnti, esegui un commit con un messaggio convenzionale chiaro, fai push del branch e apri una pull request.
     agentShipUnavailable: La chat a cui appartengono queste modifiche non è sullo schermo.
     ahead: "{0} avanti"
     behind: "{0} indietro"
+    branchInFolder: "{0}, in uso in {1}"
     branchOffFrom: Nuovo branch da {0}
     changed: "{0} cambiamentoi"
     clean: Pulito
@@ -5955,6 +6366,7 @@ statusStack:
     detached: staccata
     generateCommitMessage: Genera messaggio di commit
     ghMissing: Installa GitHub CLI (gh) e accedi per aprire una PR
+    mainLane: Questa chat
     newBranch: Nuovo branch
     noBranch: Nessun branch
     noChanges: Nessuna modifica
@@ -5963,6 +6375,8 @@ statusStack:
     openChanges: Apri modifiche
     openFile: Apri file
     openPr: Apri PR
+    pinnedTo: Fissato a {0}
+    pinnedToOtherChat: Fissato a un’altra chat
     readOnlyScope: "Vista di sola lettura: stage, revert e commit si applicano alle modifiche non committate"
     revert: Ripristina
     revertAll: Ripristina tutto
@@ -5972,6 +6386,8 @@ statusStack:
     scopeBranch: Branch
     scopeLastTurn: Ultimo turno
     scopeUncommitted: Non committato
+    sessionBranches: "{0} branch"
+    sessionBranchesTitle: Branch su cui sta lavorando questa chat
     stage: Esegui staging
     stageAll: Esegui staging di tutto
     staged: In staging
@@ -6076,6 +6492,7 @@ statusStack:
   goalActive: Obiettivo attivo
   goalBlocked: Obiettivo bloccato
   goalDone: Obiettivo completato
+  goalNeedsYou: Obiettivo in attesa di te
   goalPaused: Obiettivo in pausa
   goalWaiting: Obiettivo in attesa
   hideStack: Nascondi lo stack di stato
@@ -6083,7 +6500,9 @@ statusStack:
   running: In esecuzione
   showStack: Mostra lo stack di stato
   stop: Ferma
+  subagent: Subagente
   subagents: "{0} subagenti"
+  tasksRunning: "{0} attività in corso"
   todos: Attività {0}/{1}
 tips:
   close: Non mostrare più questo consiglio
@@ -6234,6 +6653,8 @@ updates:
   lastChecked: Ultima verifica {0}
   latestBody: Stai usando la versione più recente.
   latestBodyBackend: Il backend sta eseguendo la versione più recente.
+  latestBodyBackendAhead: Il backend è più avanti dell’ultima release ({0}).
+  latestBodyBackendTrack: Il backend esegue l’ultima versione ({0}).
   localPreview: Anteprima locale
   manualBody: "Hai installato Hermes dalla riga di comando, quindi anche gli aggiornamenti si eseguono lì. Incolla questo nel tuo terminale:"
   manualBodyBackend: "Il backend di Hermes è gestito al di fuori di questa app. Esegui questo sul server che lo ospita:"
@@ -6301,6 +6722,34 @@ updates:
   versionDetailsUncommittedChanges: modifiche non committate
   versionDetailsVersion: Versione
   versionUnavailable: Versione non disponibile
+  wait:
+    cancelUnavailable: L’aggiornamento ha già iniziato ad applicarsi e non può più essere annullato.
+    cancelUpdate: Annulla aggiornamento
+    cancelling: Annullamento…
+    continueInBackground: Continua in background
+    forceAction: Interrompi il lavoro attivo e aggiorna ora
+    forceConfirmAction: Interrompi e aggiorna ora
+    forceConfirmBody: Interrompe {0} attività in esecuzione, così il backend può riavviarsi subito.
+    forceConfirmTitle: Interrompere il lavoro attivo e aggiornare ora?
+    forcing: Interruzione del lavoro attivo…
+    keepWaiting: Continua ad attendere
+    kindChat: Chat attiva
+    kindProcess: Comando in background
+    kindRoutine: Attività pianificata
+    kindSubagent: Subagente
+    kindWork: Attività in corso
+    openChat: Apri la chat
+    pillHint: in attesa
+    pillTooltip: "Aggiornamento del backend in attesa di {0} attività in corso: fai clic per vedere"
+    preflightBody: Il lavoro in corso non viene mai interrotto. Avviando ora l’aggiornamento, si attende che queste attività finiscano prima di riavviare.
+    preflightErrorHeading: Impossibile verificare le attività in corso
+    preflightHeading: "{0} attività in corso"
+    retryCheck: Ripeti il controllo
+    updateWhenIdle: Aggiorna quando è inattivo
+    waitingBody: Il lavoro in corso non viene mai interrotto. L’aggiornamento riprenderà automaticamente quando queste attività saranno finite.
+    waitingCountdown: "Finestra di attesa: mancano {0}"
+    waitingForAnswer: Serve la tua risposta
+    waitingTitle: In attesa che il lavoro in corso finisca
 webhooks:
   all: (tutti)
   copy: Copia
