@@ -135,13 +135,8 @@ assistant:
     denyReason: Motivo del rifiuto
     denyReasonPlaceholder: Spiega a Hermes il motivo (facoltativo)
     device:
-      allowOnce: Consenti una volta
-      allowSession: Consenti per questa chat
       badge: Il tuo computer
       badgeHint: È stato eseguito sul tuo computer, non dove gira l’agente.
-      deny: Nega
-      sendFailed: Impossibile inviare la tua risposta
-      title: Eseguire sul tuo computer?
     gatewayDisconnected: Hermes non è connesso in questo momento. Il comando continua ad attendere la tua risposta (finché non scade il tempo di approvazione). Riconnettiti e inviala di nuovo.
     jumpToApproval: Approvazione necessaria
     moreOptions: Altre opzioni di approvazione
@@ -1370,6 +1365,7 @@ composer:
   tipPre: "Suggerimento: scrivi "
   transcribing: Trascrivendo
   transcribingDictation: Trascrivendo il dettato
+  turnOffDictation: Disattiva la dettatura
   unmuteMic: Attiva il microfono
   url: URL…
   urlHintPre: "Includi l’URL completa, ad es. "
@@ -1377,17 +1373,27 @@ composer:
   voiceAccessAddKey: Aggiungi chiave API
   voiceAccessApiKeyOnly: Solo chiave API di {0}
   voiceAccessAuto: Prima l’abbonamento, poi la chiave API
-  voiceAccessDescription: Le voci dal vivo usano l’accesso del tuo abbonamento o una tua chiave API. Con entrambi, si parte dall’abbonamento e la chiave API subentra quando la franchigia vocale del piano finisce.
+  voiceAccessAutoNous: Prima l’abbonamento, poi la chiave API, poi Nous
+  voiceAccessDescription: "Le voci dal vivo usano l’accesso del tuo abbonamento, una tua chiave API o (per GPT-Live) il tuo account Nous. In modalità Automatico si parte dal tuo accesso, poi la chiave API, poi i crediti Nous: ognuno entra in gioco quando il precedente non può gestire la chiamata."
   voiceAccessKeyAdded: "Chiave API di {0}: aggiunta"
   voiceAccessKeyMissing: "Chiave API di {0}: non aggiunta"
   voiceAccessNextApiKey: "Prossima chiamata: la tua chiave API di {0} (a pagamento al minuto)"
+  voiceAccessNextChain: "Prossima chiamata: {0}, ognuno usato quando il precedente non può gestire la chiamata"
   voiceAccessNextNone: "Prossima chiamata: non ancora disponibile."
+  voiceAccessNextNous: "Prossima chiamata: i tuoi crediti Nous (a pagamento al secondo)"
   voiceAccessNextPinned: "Prossima chiamata: non disponibile con questa scelta. Accedi, oppure scegli un’altra opzione qui sopra."
-  voiceAccessNextSubscription: "Prossima chiamata: il tuo piano {0}, poi la chiave API se finisce"
+  voiceAccessNextSubscription: "Prossima chiamata: il tuo piano {0}"
   voiceAccessNoSubscription: "{0} non prevede l’accesso con un account: usa la tua chiave API di {1}."
   voiceAccessNotSignedIn: "Accesso a {0}: non collegato"
+  voiceAccessNous: "Crediti Nous: disponibili (account Nous a pagamento)"
+  voiceAccessNousOnly: Solo crediti Nous
+  voiceAccessNousRefresh: "Crediti Nous: l’accesso a Nous si rinnova quando parte una chiamata"
   voiceAccessSignedIn: "Accesso a {0}: collegato"
+  voiceAccessStepApiKey: la tua chiave API di {0}
+  voiceAccessStepNous: i tuoi crediti Nous
+  voiceAccessStepPlan: il tuo piano {0}
   voiceAccessSubscriptionOnly: Solo abbonamento
+  voiceAccessThen: "{0}, poi {1}"
   voiceAccessUse: "{0} usa"
   voiceControls: Voce
   voiceConversationEnded: Conversazione vocale terminata
@@ -1408,9 +1414,9 @@ composer:
   voiceEngineGrokLiveNeedsKey: "Grok Voice: accedi o aggiungi una chiave API di xAI"
   voiceEngineGrokLiveShort: Grok Voice
   voiceEngineLive: GPT-Live (full-duplex, delega a Hermes)
-  voiceEngineLiveNeedsKey: "GPT-Live: accedi o aggiungi una chiave API di OpenAI"
+  voiceEngineLiveNeedsKey: "GPT-Live: accedi a Nous o a ChatGPT, oppure aggiungi una chiave API di OpenAI"
   voiceEngineLiveShort: GPT-Live
-  voiceEngineNotInNous: Le voci dal vivo usano il tuo account OpenAI, xAI, Google o ElevenLabs, non l’abbonamento Nous. Voce in testo + voce di Hermes funziona con Nous.
+  voiceEngineNotInNous: GPT-Live usa il tuo account Nous (accesso a pagamento), l’accesso a ChatGPT o una chiave OpenAI; le altre voci dal vivo usano il tuo account xAI, Google o ElevenLabs. Voce in testo + voce di Hermes funziona con Nous.
   voiceEngineSignIn: Accedi con {0}
   voiceOptions: Opzioni vocali
   voiceSettings: Impostazioni vocali
@@ -2836,7 +2842,6 @@ notifications:
     turnErrorTitle: Il turno non è riuscito
   region: Notifiche
   seeWhatsNew: Vedi le novità
-  sharedProfileWarning: Un’altra installazione di Hermes sta usando questo profilo. Le due installazioni condividono impostazioni e dati, quindi le modifiche possono confliggere. Puoi continuare, oppure chiudere l’altra installazione prima di apportare modifiche.
   show: Mostra
   updateDesktopApp: Aggiorna app
   updateHermes: Aggiorna Hermes
@@ -2851,6 +2856,7 @@ notifications:
     ackWeb: Controllo subito.
     authFallbackQuota: La franchigia vocale di {1} è esaurita, quindi questa chiamata {0} usa la tua chiave API di {2} (a pagamento al minuto).
     authFallbackRefused: Il tuo piano {1} ha rifiutato {0}, quindi questa chiamata usa la tua chiave API di {2} (a pagamento al minuto).
+    authFallbackToNous: La tua chiave API di {2} non ha potuto gestire questa chiamata {0}, quindi usa i tuoi crediti Nous (a pagamento al secondo).
     autoFallback: "{0} non si è avviato con il tuo account {1}, quindi Automatico usa {2} per questa chiamata."
     configureSpeechToText: Configura la conversione da voce a testo per usare la modalità vocale.
     couldNotStartSession: Impossibile avviare la sessione vocale
@@ -2889,6 +2895,7 @@ notifications:
     speechFailed: "Impossibile leggere ad alta voce le risposte: {0} non ha funzionato. Le risposte restano nella chat; controlla Impostazioni > Voce."
     speechKeyRejected: "Impossibile leggere ad alta voce le risposte: {0} ha rifiutato la chiave. Correggila in Impostazioni > Voce."
     speechProviderUnknown: il servizio vocale
+    speechUnavailable: "Impossibile leggere ad alta voce le risposte: per questo agente non è configurata nessuna voce. Le risposte restano nella chat."
     subscriptionRefused: "{0} non si è avviato con il tuo piano {1}: la franchigia vocale è esaurita o la voce non è inclusa. Passa {0} alla tua chiave API di {2} per continuare a parlare."
     transcriptionFailed: Trascrizione vocale non riuscita
     transcriptionUnavailable: La trascrizione vocale non è ancora disponibile.
@@ -2919,6 +2926,31 @@ onboarding:
   backToSignIn: Torna all’accesso
   change: Cambia
   chooseLater: Sceglierò un provider più tardi
+  cliSignIn:
+    accountAdded: Aggiunto un altro account {0}. Hermes passa all’account successivo quando uno raggiunge il limite del piano.
+    accountAddedTitle: Account aggiunto
+    accountsIntro: Hermes usa un account alla volta e passa al successivo quando raggiunge il limite del piano.
+    accountsTitle: Account
+    addAccount: Aggiungi un altro account {0}
+    codeLabel: Codice della pagina di accesso
+    codePlaceholder: Incolla il codice
+    intro: Il browser apre la pagina di accesso. Approva lì e Hermes completa il resto.
+    opened: La pagina di accesso è aperta nel browser. Approva lì e qui si completa da solo. Se la pagina mostra invece un codice, incollalo qui sotto.
+    remove: Rimuovi {0}
+    removeDetail: Hermes smette di usare questo account e dimentica il suo accesso su questo computer. L’account in sé non cambia.
+    reopen: Riapri la pagina di accesso
+    rowSubtitle: Accedi dal browser
+    runYourself: Preferisci il terminale? Esegui tu il comando
+    signInAgain: Accedi di nuovo
+    signedInAgain: Nuovo accesso all’account {0} effettuato.
+    signedInAgainTitle: Accesso effettuato
+    startButton: Apri la pagina di accesso
+    starting: Apertura della pagina di accesso…
+    stateActive: In uso
+    stateRateLimited: Limite del piano raggiunto · torna disponibile alle {0}
+    stateReady: Pronto
+    stateSignedOut: Disconnesso
+    waiting: In attesa che tu completi l’accesso nel browser…
   collapse: Comprimi
   connected: Connesso
   connectedPicking: "{0} connesso. Scelta del modello predefinito in corso..."
@@ -4049,9 +4081,13 @@ settings:
     updateAllConfirmTitle: Aggiornare Hermes ovunque?
     updateAllDone: Aggiornamenti inviati
     updateAllFailed: Invio degli aggiornamenti non riuscito
+    updateAllNothing: Tutte le istanze sono aggiornate.
     updateAllRunning: Aggiornamento di tutte le istanze…
+    updateAllUnknown: Impossibile controllare, quindi resta com’è
+    updateAvailableShort: Aggiornamento disponibile
     updateSkippedCloud: Gestito da Hermes Cloud
     updateSkippedTargetChanged: "Non aggiornato: ora punta a un indirizzo diverso da quello che hai confermato"
+    updateUpToDate: Aggiornato
     urlTitle: URL del gateway
   credentials:
     couldNotSave: Impossibile salvare la credenziale.
@@ -4483,13 +4519,10 @@ settings:
     userDevice:
       computerUseOff: Uso del computer non disponibile
       computerUseOn: Uso del computer disponibile
-      description: Permetti agli agenti remoti e Cloud di eseguire comandi, modificare file e usare app su questo computer. Le approvazioni dei comandi restano valide.
+      description: Permetti agli agenti remoti e Cloud di eseguire comandi, modificare file e usare app su questo computer, con le stesse approvazioni dei comandi che valgono altrove.
       failed: Impossibile cambiare questa impostazione
-      modes:
-        always: Consenti sempre
-        ask: Chiedi ogni volta
-        "off": Disattivata
       noGitBash: Per eseguire comandi qui serve Git for Windows. Installalo da git-scm.com, poi riavvia Hermes.
+      overviewDescription: Esegui comandi, modifica file e usa app su questo computer
       section: Questo computer
       status: "{0} · {1}"
       title: Esecuzione remota
@@ -5851,6 +5884,7 @@ sidebar:
   groupAriaUngrouped: Raggruppa le sessioni per workspace
   groupTitleGrouped: Annulla raggruppamento sessioni
   groupTitleUngrouped: Raggruppa per workspace
+  hidePinnedDetails: Nascondi profilo e gateway
   loadCount: Carica altri {0}
   loadMore: Carica altri
   loadOlder: Carica i meno recenti
@@ -5898,6 +5932,7 @@ sidebar:
     createFailed: Impossibile creare il progetto
     createTitle: Nuovo progetto
     createdInPreviousContext: Il progetto è stato creato nella connessione o nel profilo precedente. Torna lì; IDEA.md non è stato scritto.
+    defaultIcon: Icona predefinita
     deleteConfirm: Questo elimina il progetto salvato in Hermes. I file, i repository git e i worktree restano intatti.
     enter: Apri {0}
     foldersLabel: Cartelle
@@ -5909,6 +5944,13 @@ sidebar:
     ideaLabel: Idea
     ideaPlaceholder: Di cosa si occupa questo progetto? (salvato in IDEA.md)
     ideaShuffle: Modelli casuali
+    lowDiskBody: "Un nuovo worktree richiede {1} liberi su questo disco e ne restano solo {0}. Libera spazio con `hermes worktree prune --emergency`, oppure imposta `worktree_min_free_gb: 0` in config.yaml per disattivare questo controllo."
+    lowDiskCreateAnyway: Crea comunque
+    lowDiskCreating: Creazione…
+    lowDiskFree: Libero
+    lowDiskNeeded: Necessario
+    lowDiskRepo: Repository
+    lowDiskTitle: Spazio su disco insufficiente per un nuovo worktree
     menu: Azioni
     menuAddFolder: Aggiungi cartella
     menuAppearance: Aspetto
@@ -5951,6 +5993,7 @@ sidebar:
     worktreeProjectNone: Nessun progetto con cartella
     worktreeProjectPlaceholder: Cerca progetti…
     worktreeStaleBackend: "Aggiorna il backend di Hermes per creare worktrees tramite questa connessione remota: è precedente all’API git worktree."
+  resizePinned: Ridimensiona Fissati (doppio clic per ripristinare)
   results: Risultati
   review: Revisione
   row:
@@ -6024,6 +6067,7 @@ sidebar:
   sessions: Sessioni
   shiftClickHint: Shift-clic su una chat per fissarla
   showMoreIn: Mostra altri {0} in {1}
+  showPinnedDetails: Mostra profilo e gateway
   showProjects: Mostra progetti
   showSessions: Mostra sessioni
   statusDivider:
@@ -6423,6 +6467,7 @@ statusStack:
     continuationBusy: "Obiettivo ripreso: la sessione è occupata; ferma prima la risposta corrente (pulsante Stop o Esc) per continuare"
     continuationFailed: Impossibile inviare la continuazione dell’obiettivo
     continuationQueued: "Obiettivo ripreso: la continuazione resta in coda fino al termine del turno corrente"
+    continueGoal: Continua per altri {0} turni
     contractBoundaries: Limiti
     contractConstraints: Vincoli
     contractOutcome: Risultato
@@ -6435,6 +6480,7 @@ statusStack:
     criteriaHeader: Criteri · {0}
     criterionLabel: Criterio
     dismissError: Scarta l’errore
+    dismissGoal: Ignora l’obiettivo
     dismissLoop: Scarta il loop
     dueWaitingForIdle: da eseguire, in attesa che l’agente sia libero
     gateAttempts: "{0}/{1} tentativi"
@@ -6445,6 +6491,8 @@ statusStack:
     goalActiveTurns: Turno {0}/{1}
     goalDetailsTitle: Dettagli dell’obiettivo
     goalDoneTurns: "{0} turni"
+    goalIdleDays: inattivo da {0} g
+    goalIdleHours: inattivo da {0} h
     goalTurn: Turno {0}
     heartbeatActions: Azioni del heartbeat
     heartbeatActive: Heartbeat attivo
