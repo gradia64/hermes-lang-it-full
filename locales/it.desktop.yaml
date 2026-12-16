@@ -434,7 +434,10 @@ assistant:
     errorOpenModelSettings: Apri impostazioni modello
     errorOpenProviderSettings: Apri impostazioni {0}
     errorOpenSetupGuide: Apri guida di configurazione
+    errorRateLimitQuotaResetBody: Il limite di utilizzo di {0} si è azzerato. Riprova per inviarlo di nuovo.
+    errorRateLimitQuotaTitle: Limite di utilizzo di {0} raggiunto
     errorRateLimitResetBody: Hai raggiunto il limite di richieste di {0}. Si reimposta alle {1}.
+    errorResolvedNote: "{0} · Risolto, una risposta successiva è andata a buon fine."
     errorRetry: Riprova
     errorRetryAtResetShort: Riprova alle {0}
     errorRetryScheduled: Nuovo tentativo alle {0}, tra {1}
@@ -1971,6 +1974,7 @@ desktop:
   steerAttachmentsIgnoredBody: Steer non può portare allegati; usa /queue oppure invialo dopo il turno.
   stopFailed: Impossibile interrompere
   stopRetry: Riprova
+  sttCheckFailed: Impossibile verificare se la trascrizione vocale è attiva per questo agente. Riprova.
   sttDisabled: La trascrizione vocale è disabilitata nella configurazione.
   unarchiveFailed: Impossibile annullare l’archiviazione
   unknownProfile: Profilo sconosciuto
@@ -3049,7 +3053,7 @@ preview:
   edit: Modifica
   editing: In modifica
   hide: Nascondi
-  largeBody: "{0} pesa {1}. Hermes mostrerà solo i primi 512 KB."
+  largeBody: "{0} pesa {1}. Il caricamento di file grandi può richiedere un momento."
   largeTitle: Questo file è grande
   linkHint: ⌘/Ctrl-clic per accedere al pannello anteprima
   loading: Caricamento anteprima
@@ -3068,12 +3072,41 @@ preview:
   popOut: Sgancia
   previewAnyway: Mostra comunque l’anteprima
   renderedPreview: ANTEPRIMA
+  reportExport:
+    button: Esporta
+    checking: Controllo dei formati che questo computer può esportare…
+    doneMessage: "{0} in {1}"
+    doneTitle: Report esportato
+    exportAction: Esporta {0} formati
+    exporting: Esportazione…
+    failedTitle: Esportazione non riuscita
+    formats:
+      docx: Word (.docx)
+      md: Markdown (.md)
+      pdf: PDF (.pdf)
+    openCopy: Apri copia
+    openPdf: Apri PDF
+    preflightFailed: Impossibile verificare quali formati sono disponibili
+    reasons:
+      documents_env_missing: Serve l’ambiente per i documenti. Chiedi a Hermes di configurarlo.
+      libreoffice_missing: LibreOffice non è installato
+      needs_word: Serve l’esportazione in Word, che non è disponibile
+      not_written: L’esportazione non ha prodotto questo formato
+      python_docx_missing: python-docx non è installato
+      remote_workspace: Questo file si trova in uno spazio di lavoro SSH; l’esportazione avviene sul computer che esegue Hermes
+    showInFolder: Mostra nella cartella
+    skipped: "Non esportati: {0}"
+    snapshotNote: Esporta il testo mostrato qui in una cartella accanto al file.
+    tip: Esporta questo report in Markdown, Word o PDF
+    title: Esporta questa versione
+    unsupported: Questo backend non può esportare report. Aggiorna Hermes per attivare la funzione.
+    unverified: "Link o citazioni non sono stati conservati in: {0}"
   saveFailed: "Impossibile salvare: {0}"
   saveScopeChanged: Torna alla connessione e al profilo originali per salvare questa bozza.
   source: SORGENTE
   sourceLineTitle: Clic per selezionare · Maiusc-clic per estendere · trascina nel compositore
   tab: Anteprima
-  truncated: Vengono mostrati i primi 512 KB.
+  truncated: Anteprima troncata al limite di dimensione.
   unavailable: Anteprima non disponibile
   unknownSize: dimensione sconosciuta
   unpin: Sblocca dal workspace
@@ -3556,6 +3589,8 @@ settings:
     colorModeDesc: Scegli una modalità fissa o lascia che Hermes segua la configurazione del sistema.
     composerPopoutDesc: Consente di trascinare il compositore fuori dalla posizione fissa. Se disattivato, resta ancorato in basso.
     composerPopoutTitle: Compositore flottante
+    edgeHoverRevealDesc: Portando il puntatore contro un bordo della finestra compare una barra laterale nascosta o il pannello dei file. Se disattivato, restano chiusi finché non usi il relativo pulsante o la scorciatoia.
+    edgeHoverRevealTitle: Mostra le barre laterali nascoste dal bordo
     embedsAlways: Sempre
     embedsAsk: Chiedi
     embedsDesc: Le anteprime avanzate vengono caricate da siti di terze parti (YouTube, X, …). Chiedi mostra un segnaposto finché non li consenti singolarmente; Sempre li carica automaticamente; Disattivato mantiene i link semplici.
@@ -3722,12 +3757,14 @@ settings:
     provisioning: Configurazione…
     replace: Sostituisci {0}
     replacesTitle: Sostituiti sull’agente cloud
+    restoreUnknown: Non siamo riusciti a verificare se il ripristino è terminato. L’agente resta riservato. Seleziona «Controlla di nuovo» per verificarne lo stato senza riavviare il ripristino.
     retry: Riprova
     routinesPaused: "{0} attività pianificate sono arrivate in pausa su {1}, quindi ognuna viene ancora eseguita solo qui. Quando vuoi, spostale dalla pagina Attività pianificate: in pausa qui, riprese lì."
     signIn: Accedi
     signInHelp: Usa l’account Nous a cui appartengono i tuoi agenti cloud.
     signInTitle: Accedi a Hermes Cloud
     signInWebappHelp: Accedi a Nous Portal da Impostazioni ▸ Provider, poi torna qui.
+    sourceChanged: L’indirizzo di origine è cambiato o non è stato possibile verificarlo. Ricomincia per confermare l’origine prima del trasferimento.
     startAgain: Ricomincia
     stepBackup: Backup di questo agente
     stepRestore: Ripristino su {0}
@@ -4731,7 +4768,7 @@ settings:
     authenticate: Autentica
     authenticatedMessage: "{0}: {1} strumenti"
     authenticatedTitle: Autenticato
-    capabilitySummary: "Abilitato: {0} strumenti, {1} prompts, {2} risorse"
+    capabilitySummary: "Abilitato: {0} strumenti, {1} prompt, {2} risorse"
     costTokens: ~{0} tok/chiamata
     deepLinkConfirm: Aggiungi server
     deepLinkDescription: "Un link ha chiesto di aggiungere questo server MCP a Hermes. Controlla la configurazione esatta qui sotto: viene dal link, non da Hermes."
@@ -5035,6 +5072,8 @@ settings:
     completionSoundDesc: Riproduce un suono quando termina il turno di un agente. Scegli un’impostazione predefinita e provala qui.
     completionSoundPreview: Anteprima
     completionSoundTitle: Suono di completamento
+    completionSoundVolumeDesc: Regola il volume del suono che segnala la fine di un turno.
+    completionSoundVolumeTitle: Volume del suono di completamento
     enableAll: Attiva notifiche
     enableAllDesc: Se disattivato, silenzia tutte le notifiche seguenti.
     focusedHint: Gli avvisi di completamento si attivano solo quando Hermes è in secondo piano.
@@ -5221,12 +5260,34 @@ settings:
     signOutLocal: Esci da questo dispositivo
   quickEntry:
     active: La scorciatoia è attiva.
+    ask: Chiedi a Hermes…
+    attachWindow: Finestra…
+    captureExpired: Questa acquisizione della finestra è scaduta.
+    currentChat: Chat corrente
+    disconnected: "Non connesso: apri Hermes per riconnetterti"
     enabledDesc: Richiama un piccolo composer da qualsiasi punto con una scorciatoia globale e invia un prompt senza aprire Hermes.
     enabledTitle: Ingresso rapido
     invalidShortcut: Non è una scorciatoia valida. Includi almeno un tasto modificatore.
+    newSession: Nuova chat
+    sendFailed: Impossibile inviare il prompt.
+    sendTo: Invia a
     shortcutDesc: Richiede almeno un modificatore, ad es. CommandOrControl+Shift+Spazio.
     shortcutTitle: Scorciatoia di ingresso rapido
     takenBy: "Un’altra app usa già questa scorciatoia: scegline una diversa."
+    targetSession: Chat di destinazione
+    unconfirmed: Consegna non confermata. Controlla la chat prima di inviare di nuovo. Premi Esc per chiudere.
+    windowCaptureFailed: La finestra è chiusa o non è stato possibile acquisirla. Non è stato allegato nulla.
+    windowExpired: L’elenco delle finestre non è aggiornato. Cerca di nuovo.
+    windowListFailed: Impossibile elencare le finestre aperte.
+    windowNone: Nessuna finestra aperta corrisponde.
+    windowOwnerUnavailable: Hermes non riesce a verificare a quale app appartengono queste finestre. Prova con una finestra di un’altra app.
+    windowPermission: Consenti a Hermes la registrazione dello schermo per acquisire la finestra di un’altra app.
+    windowReattach: L’immagine della finestra non è stata inviata. Allega di nuovo la finestra per includerla.
+    windowRemove: Rimuovi finestra
+    windowSearch: Cerca una finestra per nome
+    windowX11FrameUnavailable: Impossibile verificare le cornici delle finestre X11. Usa un window manager che dia a ogni finestra la sua cornice, oppure invia solo testo.
+    windowX11Unavailable: Impossibile elencare le finestre. Verifica che X11 o XWayland sia in esecuzione e che xprop e xwininfo siano installati.
+    wrongChat: Il prompt potrebbe essere arrivato in un’altra chat. Controlla prima di inviare di nuovo.
   resetConfirm: Ripristinare tutta la configurazione ai valori predefiniti di Hermes?
   resetFailed: Ripristino non riuscito
   resetToDefaults: Ripristina valori predefiniti
@@ -5519,6 +5580,7 @@ settings:
     editAction: Modifica elemento salvato
     editConfirm: Salva le modifiche
     editDescription: I segreti salvati non vengono più mostrati. Lascia vuoto un campo segreto per mantenere il valore salvato.
+    editOutdated: Questo elemento è cambiato. Chiudilo e riaprilo per modificare la versione più recente.
     editTitle: Modifica elemento salvato
     editUnsupported: Questa versione di Hermes non può ancora modificare gli elementi salvati. Aggiorna Hermes, oppure elimina l’elemento e aggiungilo di nuovo.
     empty: Non c’è ancora niente salvato
@@ -5581,7 +5643,7 @@ sharedMetrics:
   collectedActivity: Attività, durata delle sessioni, risultati e classi di errore
   collectedMachine: "Dati generali del computer: intervallo di RAM, tipo di GPU, età e canale della versione di Hermes, aggiornamenti in sospeso, se si usa un server di modelli locale"
   collectedMilestones: Conteggi di configurazione raggruppati
-  collectedModels: Percorsi dei modelli e totali di token
+  collectedModels: "Modelli, totali di token, percorsi Welcome o Portal, nuovi tentativi e fallback. Inoltre: cosa ha avviato le installazioni, attività interrotte e stato di invio delle metriche"
   collectedNames: "Funzioni: strumenti integrati, comandi e aree dell’app usati, impostazioni cambiate o disattivate"
   collectedReliability: "Stato dell’app: arresti anomali, velocità di avvio e di risposta, aggiornamenti, connessioni di messaggistica, quanti gateway di ogni tipo colleghi, come accedono e si avviano, e se la connessione funziona"
   collectedUsage: "Come si usa Hermes: precisione ed efficienza dell’agente (modifiche riuscite, cicli, recuperi, token e chiamate a strumenti per attività, interruzioni di cache), tempo attivo per superficie e modalità Desktop, quali aree, azioni e impostazioni dell’app vengono usate, chiuse subito o disattivate, e risultati della configurazione dei provider"
@@ -5622,6 +5684,7 @@ shell:
     address: Indirizzo
     checkAgain: Verifica di nuovo
     checkingInference: Verifica dell’inferenza
+    cloudMachine: Macchina Hermes Cloud
     collapseAgentsFor: Comprimi gli agenti di {0}
     connected: Connesso
     connecting: Connessione in corso
@@ -5682,6 +5745,7 @@ shell:
     refreshModels: Aggiorna modelli
     removeFavorite: Rimuovi dai preferiti
     search: Cerca modelli
+    usageLastKnown: "{0}% rimanente al {1}"
     usageLeft: Rimane {0} % · si azzera {1}
     usageTip: "{0} è vicino al limite di utilizzo."
     usageUnavailable: Utilizzo momentaneamente non disponibile
@@ -5700,6 +5764,7 @@ shell:
     minimal: Minimo
     noOptions: Nessuna opzione per questo modello
     options: Opzioni
+    persistent: Persistente
     sendsOnRoute: invia {0} su questa rotta
     thinking: Ragionamento
     ultra: Ultra
@@ -5729,6 +5794,15 @@ shell:
     connectionSshTooltip: SSH · {0}
     contextUsage: Uso del contesto
     contextUsagePanel:
+      allowance:
+        failed: Impossibile aggiornare l’utilizzo (prossimo tentativo {0})
+        freshChat: Tutte le chat di questo piano lo condividono. Una nuova chat libera contesto, non quota.
+        lastRead: Ultima lettura {0}, non in tempo reale.
+        resetsIn: si azzera tra {0}
+        throttled: Le letture dell’utilizzo sono limitate (prossimo tentativo {0})
+        title: Quota del piano
+        unavailable: L’utilizzo non è disponibile in questo momento
+        used: "{0} usato"
       categories:
         conversation: Conversazione
         mcp: MCP
