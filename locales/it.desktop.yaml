@@ -686,6 +686,15 @@ boot:
     permission: Hermes non è riuscito a scrivere nella propria cartella dati (problema di permessi).
     portInUse: Un altro programma sta usando la porta di rete di cui Hermes ha bisogno.
     timedOut: Il servizio in background di Hermes non ha risposto in tempo.
+  crashNotice:
+    getHelp: Chiedi aiuto
+    killedHint: "«killed» significa che qualcosa al di fuori della finestra l’ha terminata: spesso è il sistema che recupera memoria, ma può essere anche un altro programma."
+    nextSteps: Se succede di nuovo, apri i log o esegui hermes debug share --local in un terminale. Rivedi il report e togli i dati privati prima di condividerlo con l’assistenza. Questo avviso non invia nulla.
+    openLogs: Apri i log
+    rendererMessage: "La finestra si è chiusa in modo imprevisto (Chromium ha segnalato: {0}) e Hermes l’ha ricaricata. Le chat salvate prima restano."
+    rendererTitle: Hermes ha ricaricato la finestra
+    uncleanMessage: L’ultima volta Hermes si è fermato senza una chiusura normale, per esempio per un crash, una chiusura forzata, il sistema che l’ha terminato per poca memoria o lo spegnimento del computer. Le chat salvate prima restano; una risposta ancora in corso potrebbe essere incompleta.
+    uncleanTitle: L’ultima volta Hermes non si è chiuso normalmente
   desktopBootFailedWithMessage: "Avvio del desktop non riuscito: {0}"
   errors:
     backendStopped: Hermes ha smesso di funzionare in background
@@ -2374,6 +2383,7 @@ keybinds:
         "8": Vai alla sessione recente 8
         "9": Vai alla sessione recente 9
       togglePin: Fissa / sfissa la sessione corrente
+      undoArchive: Annulla archiviazione
     view:
       closeTab: Chiudi scheda
       closeTerminal: Chiudi terminale
@@ -2781,6 +2791,7 @@ notifications:
     openKeys: Apri Chiavi
     openMaintenance: Apri Manutenzione
     restartHermes: Riavvia Hermes
+    undoArchive: Annulla
   backendOutOfDateMessage: Il tuo backend Hermes è più vecchio di questa build desktop e potrebbe non funzionare correttamente. Aggiornalo per allinearli.
   backendOutOfDateTitle: Backend non aggiornato
   clearAll: Cancella tutto
@@ -2801,6 +2812,12 @@ notifications:
     elevenLabsRejectedKey: ElevenLabs non ha accettato la tua chiave API. Aggiornala in Impostazioni → Chiavi e riprova.
     errorPage: Il server ha restituito un errore ({0}). Riprova.
     gatewayAuthFailed: Questo Hermes non accetta più il tuo accesso salvato. Apri Gateways ed effettua di nuovo l’accesso (o incolla un nuovo token di accesso) e riprova.
+    gatewayConnectionChanged: Hermes si è riconnesso mentre l’operazione era in corso. Riprova.
+    gatewayDisconnected: "Connessione con Hermes persa. Si riconnette da solo: riprova tra un momento."
+    gatewayNoReply: "Hermes ci sta mettendo troppo a rispondere. Potrebbe essere occupato: riprova tra un momento."
+    gatewayNotConnected: Hermes non è ancora connesso. Riprova tra un momento.
+    gatewayRestarting: Hermes si sta riavviando. Riprova tra un momento.
+    gatewayUnreachable: Impossibile raggiungere Hermes. Verifica che sia in esecuzione e riprova.
     methodNotAllowed: Il servizio in background di Hermes non è sincronizzato con l’app, probabilmente dopo un aggiornamento. Riavvialo per risolvere.
     microphonePermission: Il permesso del microfono è stato negato.
     noSttProvider: Nessun servizio di trascrizione vocale è pronto per questo agente. Scegline uno in Impostazioni → Voce.
@@ -5745,6 +5762,9 @@ shell:
     refreshModels: Aggiorna modelli
     removeFavorite: Rimuovi dai preferiti
     search: Cerca modelli
+    sessionExpired: Sessione scaduta
+    sessionExpiredDetail: La sessione è scaduta. Riconnettiti per riprendere.
+    signInExpired: Accesso a {0} scaduto
     usageLastKnown: "{0}% rimanente al {1}"
     usageLeft: Rimane {0} % · si azzera {1}
     usageTip: "{0} è vicino al limite di utilizzo."
