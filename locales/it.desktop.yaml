@@ -135,8 +135,13 @@ assistant:
     denyReason: Motivo del rifiuto
     denyReasonPlaceholder: Spiega a Hermes il motivo (facoltativo)
     device:
+      allow: Permetti
+      askBody: Potrà eseguire comandi, modificare file e usare app qui, passando dalle solite approvazioni dei comandi. «Non permettere» disattiva questa possibilità per quell’agente; puoi riattivarla dalla sua pagina.
+      askFailed: Impossibile salvare la risposta
+      askTitle: Permetti a {0} su {1} di usare questo computer?
       badge: Il tuo computer
       badgeHint: È stato eseguito sul tuo computer, non dove gira l’agente.
+      deny: Non permettere
     gatewayDisconnected: Hermes non è connesso in questo momento. Il comando continua ad attendere la tua risposta (finché non scade il tempo di approvazione). Riconnettiti e inviala di nuovo.
     jumpToApproval: Approvazione necessaria
     moreOptions: Altre opzioni di approvazione
@@ -1382,6 +1387,7 @@ composer:
   url: URL…
   urlHintPre: "Includi l’URL completa, ad es. "
   urlPlaceholder: https://example.com/post
+  useSuggestion: Usa il suggerimento
   voiceAccessAddKey: Aggiungi chiave API
   voiceAccessApiKeyOnly: Solo chiave API di {0}
   voiceAccessAuto: Prima l’abbonamento, poi la chiave API
@@ -1978,9 +1984,8 @@ desktop:
   sessionUnavailable: Sessione non disponibile
   setProfileFailed: Impossibile impostare il profilo
   skillCommandsAvailable: "{0} comandi skill disponibili."
-  slashCommandIgnoredBody: I comandi slash non possono essere combinati con gli allegati. Rimuovi l’allegato oppure invia il comando separatamente.
-  slashCommandIgnoredTitle: Comando non inviato
-  steerAttachmentsIgnoredBody: Steer non può portare allegati; usa /queue oppure invialo dopo il turno.
+  slashCommandIgnoredBody: Questo comando non ha inviato i tuoi allegati. Sono ancora nel composer.
+  slashCommandIgnoredTitle: Allegati non inviati
   stopFailed: Impossibile interrompere
   stopRetry: Riprova
   sttCheckFailed: Impossibile verificare se la trascrizione vocale è attiva per questo agente. Riprova.
@@ -3604,6 +3609,8 @@ settings:
     chatTextScaleTitle: Dimensione del testo della chat
     colorMode: Modalità colore
     colorModeDesc: Scegli una modalità fissa o lascia che Hermes segua la configurazione del sistema.
+    composerAutopredictDesc: Mentre scrivi mostra in grigio i completamenti presi dai prompt precedenti e i suggerimenti per il prossimo messaggio.
+    composerAutopredictTitle: Suggerimenti automatici nel composer
     composerPopoutDesc: Consente di trascinare il compositore fuori dalla posizione fissa. Se disattivato, resta ancorato in basso.
     composerPopoutTitle: Compositore flottante
     edgeHoverRevealDesc: Portando il puntatore contro un bordo della finestra compare una barra laterale nascosta o il pannello dei file. Se disattivato, restano chiusi finché non usi il relativo pulsante o la scorciatoia.
@@ -4576,6 +4583,7 @@ settings:
       description: Permetti agli agenti remoti e Cloud di eseguire comandi, modificare file e usare app su questo computer, con le stesse approvazioni dei comandi che valgono altrove.
       failed: Impossibile cambiare questa impostazione
       noGitBash: Per eseguire comandi qui serve Git for Windows. Installalo da git-scm.com, poi riavvia Hermes.
+      notAsked: "Non ancora chiesto: Hermes lo chiede la prima volta che questo agente prova a usare questo computer."
       overviewDescription: Esegui comandi, modifica file e usa app su questo computer
       section: Questo computer
       status: "{0} · {1}"
