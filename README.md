@@ -5,14 +5,15 @@ hand-reviewed typed catalog maintained in
 [gradia64/hermes-agent](https://github.com/gradia64/hermes-agent/tree/gradia-desktop-it)
 (branch `gradia-desktop-it`).
 
-- `locales/it.desktop.yaml` — 5,082 of 5,085 desktop keys (the 3 the pack format
-  cannot carry — two composer placeholder rotations and `intro.custom` — fall
-  back to English). Includes the newest sections (`firstRun`, `themePicker`,
-  plugin `installModal` rework).
+- `locales/it.desktop.yaml`: 7,630 of 7,674 desktop keys, including the
+  redesigned shell's copy modules (`redesign.*`). The rest fall back to English:
+  leaves the pack format cannot carry (composer placeholder rotations,
+  `intro.custom`, array and object leaves), functions whose branches drop an
+  argument, and text identical to English.
 - Core (CLI/gateway) and TUI Italian are **already bundled with Hermes** and are
   intentionally not shipped here; this pack only fills the Desktop gap.
-- Functions (plurals, ETAs, conditional tips) ship as positional `{0}` templates
-  — a pack-format constraint; the fork's bundled locale renders them natively.
+- Functions (plurals, ETAs, conditional tips) ship as positional `{0}` templates,
+  a pack-format constraint; the fork's bundled locale renders them natively.
 
 ## Regenerating
 
