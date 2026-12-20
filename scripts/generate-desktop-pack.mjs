@@ -20,8 +20,10 @@ const yaml = require('js-yaml')
 // Bundle the TS catalog with the checkout's own toolchain. String-concat only:
 // the entry below cannot contain template literals (it is itself a template).
 const itPath = JSON.stringify(resolve(desktop, 'src/i18n/it.ts'))
+const redesignPath = JSON.stringify(resolve(desktop, 'src/i18n/redesign-copy-keys.ts'))
 const entry = [
   "import { itOverrides } from " + itPath,
+  "import { REDESIGN_COPY_MODULES } from " + redesignPath,
   "const flat = (obj, prefix = '') => {",
   "  const out = []",
   "  for (const [k, v] of Object.entries(obj)) {",
@@ -50,6 +52,25 @@ const entry = [
   "    leaves[path] = String(value)",
   "  }",
   "}",
+  "// The redesigned shell's copy modules: what the fork's Italian dictionary says differently",
+  "// from English, under redesign.<namespace>. Tuple slots are keys of their own (rows.0).",
+  "const leaf = (value) => {",
+  "  if (typeof value !== 'function') return String(value)",
+  "  const probes = Array.from({ length: Math.max(value.length, 1) }, (_, i) => '\\u00A7' + i + '\\u00A7')",
+  "  const out = value(...probes)",
+  "  // A branch that drops an argument (on/off, a missing amount) cannot become one template: English wins.",
+  "  if (typeof out !== 'string' || probes.slice(0, value.length).some(probe => !out.includes(probe))) return undefined",
+  "  return out.replace(/\\u00A7(\\d+)\\u00A7/g, (_, i) => '{' + i + '}')",
+  "}",
+  "const differs = (it, en, path) => {",
+  "  if (en && typeof en === 'object') {",
+  "    for (const key of Object.keys(en)) differs(it?.[key], en[key], path + '.' + key)",
+  "    return",
+  "  }",
+  "  const mine = leaf(it)",
+  "  if (mine !== undefined && mine !== leaf(en)) leaves[path] = mine",
+  "}",
+  "for (const module of REDESIGN_COPY_MODULES) differs(module('it'), module.english, 'redesign.' + module.namespace)",
   "console.log(JSON.stringify(leaves))"
 ].join('\n')
 const tmpIn = resolve('scripts/.gen-entry.mjs')
