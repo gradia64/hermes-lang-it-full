@@ -256,6 +256,7 @@ assistant:
   thread:
     attachingFile: Allegamento file…
     branchNewChat: Ramifica in una nuova chat
+    cancelReply: Annulla risposta
     contentRefusedNotice: "Questo messaggio è stato rifiutato dal filtro di sicurezza del modello: prova una query diversa."
     continuingWithModel: Continuo con {0}
     copy: Copia
@@ -480,6 +481,10 @@ assistant:
     readAloudFailed: Lettura ad alta voce non riuscita
     readAloudFullResponseHint: "Maiusc+clic: leggi la risposta completa"
     refresh: Aggiorna
+    reply: Rispondi
+    replyTargetAgent: Hermes
+    replyTargetUser: Tu
+    replyingTo: Risposta a {0}
     responseContinuing: Risposta in ripresa…
     responseStopped: Risposta interrotta
     restoreBody: Tutto ciò che viene dopo questo messaggio viene eliminato dalla conversazione e il messaggio viene eseguito di nuovo da qui.
@@ -1448,6 +1453,15 @@ composer:
   wakeWordPhraseTaken: "{0} è impostata anche per {1}; apre {2}"
   wakeWordUnspellable: Il modello di attivazione non riconosce {0}; scegli una frase in lettere semplici
   willSendTo: Invio a {0}
+  workerCheckAgain: Controlla di nuovo
+  workerCheckFailed: Impossibile controllare l’esecuzione precedente. Questa chat resta in pausa.
+  workerChecking: Controllo dell’esecuzione precedente
+  workerInspect: Vedi i progressi
+  workerLeavePaused: Lascia in pausa
+  workerNoProgress: Nessun progresso ancora salvato.
+  workerPaused: Chat in pausa. L’esecuzione precedente potrebbe essere ancora in corso.
+  workerReadFailed: Impossibile leggere i progressi salvati.
+  workerStillPaused: Ancora in pausa. L’esecuzione precedente potrebbe essere ancora in corso.
 connectorOffer:
   body: Accedi con un account Nous gratuito per mantenere su tuo account le app che hai collegato, come Gmail o Slack.
   heading: Mantieni le app connesse
@@ -1912,6 +1926,7 @@ desktop:
   branchNoText: Questo messaggio non ha testo da cui creare un branch.
   branchStopCurrent: Interrompi il turno corrente prima di creare un branch da questa chat.
   branchTitle: "Bozza: branch n. {0}"
+  chatUpdatesPaused: Aggiornamenti e invio in pausa
   clipboard: Appunti
   clipboardPasteFailed: Impossibile incollare dagli appunti
   createSessionFailed: Impossibile creare una nuova sessione
@@ -1941,6 +1956,7 @@ desktop:
   imagePreviewFailed: Anteprima dell’immagine non riuscita
   imageSaved: Immagine salvata
   imageWriteFailed: Impossibile scrivere l’immagine su disco.
+  machineUnreachable: "{0} non è raggiungibile"
   modelSwitchConfirmBody: Questa modifica del modello richiede conferma.
   modelSwitchConfirmLabel: Cambia comunque
   modelSwitchConfirmTitle: Passare a {0}?
@@ -1981,12 +1997,14 @@ desktop:
   sessionOpenFailed: Impossibile aprire questa sessione
   sessionOwnerConflictBody: Un’altra chat con lo stesso ID è già aperta. Chiudila prima, oppure apri questa chat in una nuova finestra.
   sessionOwnerConflictTitle: Impossibile aprire questa chat
+  sessionReconnectFailed: Impossibile riconnettersi a questa sessione
   sessionUnavailable: Sessione non disponibile
   setProfileFailed: Impossibile impostare il profilo
   skillCommandsAvailable: "{0} comandi skill disponibili."
   slashCommandIgnoredBody: Questo comando non ha inviato i tuoi allegati. Sono ancora nel composer.
   slashCommandIgnoredTitle: Allegati non inviati
   stopFailed: Impossibile interrompere
+  stopHoldNotStored: "Fermato, ma non è stato possibile salvare la pausa della coda: riavviando Hermes i messaggi in coda verrebbero eseguiti."
   stopRetry: Riprova
   sttCheckFailed: Impossibile verificare se la trascrizione vocale è attiva per questo agente. Riprova.
   sttDisabled: La trascrizione vocale è disabilitata nella configurazione.
@@ -2420,7 +2438,7 @@ keybinds:
       toggleHud: Mostra/Nascondi modalità HUD
       toggleProfileRail: Mostra o nascondi la barra dei profili
       toggleReview: Mostra/Nascondi pannello di revisione
-      toggleRightSidebar: Mostra/Nascondi esploratore di file
+      toggleRightSidebar: Mostra/Nascondi barra laterale destra
       toggleSidebar: Mostra/Nascondi barra laterale delle sessioni
       toggleSimpleMode: Attiva o disattiva la modalità semplice
       toggleStatusbar: Mostra/Nascondi barra di stato
@@ -4208,6 +4226,12 @@ redesign:
       profiles: Profili
       sessions: Sessioni
     formerlyLine: In precedenza {0}
+    mobileApp:
+      action: Scarica l’app
+      cloudAction: Trasferisci i tuoi agenti su Hermes Cloud
+      cloudDescription: "Chatta con i tuoi agenti dal telefono. Il tuo piano include Hermes Cloud: copia lì i tuoi agenti e saranno sempre attivi, pronti nell’app."
+      description: Chatta con i tuoi agenti dal telefono, su iOS e Android.
+      title: È arrivata l’app Hermes Mobile!
     newVersion:
       description: Si carica quando inizi una nuova chat. Niente di ciò che stai facendo va perso.
       eyebrow: Aggiornamento pronto
@@ -4844,7 +4868,7 @@ redesign:
       intro: Condividi statistiche d’uso così possiamo trovare bug e capire cosa funziona. Le tue chat e i tuoi file non vengono mai condivisi.
       notNow: Non ora
       seeShared: Vedi cosa viene condiviso
-      sending: Inviate una volta al giorno con un ID casuale. Disattivalo quando vuoi in Impostazioni.
+      sending: Include il layout del desktop, lo stile della barra laterale e la spaziatura, anche quelli predefiniti. Inviate una volta al giorno con un ID casuale. Disattivalo quando vuoi in Impostazioni.
       share: Condividi statistiche
       title: Aiuta a migliorare Hermes
     tray:
@@ -5170,7 +5194,10 @@ settings:
     vibeHeartsDesc: Cuori fluttuanti quando dici grazie, ti voglio bene, bel bot o invii un cuore. Indipendente dalle reazioni ai messaggi di sopra.
     vibeHeartsTitle: Cuori di vibe
   backup:
-    acknowledge: "Ho capito: questo sostituisce {0}"
+    agentsTitle: Agenti da copiare
+    allowAccess: Consenti l’accesso alle tue macchine Hermes Cloud
+    allowAccessHelp: Hai effettuato l’accesso a Nous Portal. Consenti una volta a questo Hermes di aprire le tue macchine Hermes Cloud e compariranno qui.
+    allowAccessTitle: Consenti l’accesso alle tue macchine Hermes Cloud
     backup: Backup
     backupCommand: Fai il backup di questo agente
     backupFailed: Il backup non è stato completato
@@ -5179,50 +5206,52 @@ settings:
     backupRunning: Backup in corso…
     backupSaved: Salvato.
     backupTitle: Fai il backup di questo agente
-    botNote: I bot di messaggistica (Telegram, Discord…) arrivano disattivati su {0}, così questo computer continua a rispondere. Quando vuoi, attivali lì dalla pagina Messaggistica.
+    botNote: "I bot di messaggistica (Telegram, Discord…) arrivano disattivati su {0} e le attività pianificate arrivano in pausa, così questo computer continua a rispondere. Gli accessi restano qui: lì andrà rifatto l’accesso."
     botsOff: "{0} sono arrivati disattivati su {1}. Quando vuoi, spostali dalla pagina Messaggistica: spenti qui, attivi lì."
     cancel: Annulla
-    chooseAgent: Scegli l’agente cloud da sostituire
-    confirmTitle: Sostituire {0} con questo agente?
-    doneHelp: "{0} ora è questo agente."
-    doneTitle: Trasferito
+    chooseAgent: Scegli la macchina cloud
+    collision: "{0} ha già un agente chiamato {1}. Scegli un nuovo nome per questo."
+    copyAgents: Copia {0} agenti su {1}
+    doneAgents: "{0} agenti ora sono su {1}, accanto a quelli già presenti."
+    doneTitle: Copiati
     down: Offline
+    duplicateName: Un altro agente qui ha già questo nome.
     errorTitle: Il trasferimento si è interrotto
-    gatewayDown: "I file sono arrivati, ma {0} non si è riavviato: i suoi bot e le sue attività pianificate non sono in esecuzione. Riavvialo dal portale Hermes Cloud, oppure esegui `hermes gateway start` su di esso."
-    intro: Salva questo agente in un file, oppure portalo su un agente Hermes Cloud.
-    keepsTitle: L’agente cloud conserva
-    newAgentHelp: Creane uno nel Nous Portal, poi torna qui.
-    newAgentTitle: Nuovo agente cloud
-    noAgentsHelp: Creane uno nel Nous Portal, poi torna qui.
-    noAgentsTitle: Ancora nessun agente cloud
+    intro: Salva questo agente in un file, oppure copia i tuoi agenti sulla tua macchina Hermes Cloud.
+    invalidName: Usa lettere minuscole, cifre, - e _ (non «default»).
+    machinesNotListed: Non è ancora stato possibile elencare le tue macchine cloud.
+    newAgentHelp: Creane una nel Nous Portal, poi torna qui.
+    newAgentTitle: Nuova macchina cloud
+    noAgentsHelp: Creane una nel Nous Portal, poi torna qui.
+    noAgentsTitle: Ancora nessuna macchina cloud
+    notAdded: "Non aggiunto: {0}. {1}"
     openAgent: Apri agente
     openPortal: Apri portale
     openProviders: Apri Provider
-    partialHelp: "{0} potrebbe essere sostituito solo in parte. Annulla lo riporta com’era prima del trasferimento."
+    partialHelp: Alcuni agenti potrebbero essere già su {0}. Annulla rimuove quelli aggiunti da questo trasferimento.
     pickOrg: Scegli un team
+    pitchTitle: Perché passare a Hermes Cloud?
     provisioning: Configurazione…
-    replace: Sostituisci {0}
-    replacesTitle: Sostituiti sull’agente cloud
-    restoreUnknown: Non siamo riusciti a verificare se il ripristino è terminato. L’agente resta riservato. Seleziona «Controlla di nuovo» per verificarne lo stato senza riavviare il ripristino.
+    renameLabel: Nuovo nome per {0}
     retry: Riprova
     routinesPaused: "{0} attività pianificate sono arrivate in pausa su {1}, quindi ognuna viene ancora eseguita solo qui. Quando vuoi, spostale dalla pagina Attività pianificate: in pausa qui, riprese lì."
     signIn: Accedi
     signInHelp: Usa l’account Nous a cui appartengono i tuoi agenti cloud.
     signInTitle: Accedi a Hermes Cloud
     signInWebappHelp: Accedi a Nous Portal da Impostazioni ▸ Provider, poi torna qui.
+    signInsAgain: "Rifai l’accesso a {0} su {1}: gli accessi non lasciano mai questo computer."
     sourceChanged: L’indirizzo di origine è cambiato o non è stato possibile verificarlo. Ricomincia per confermare l’origine prima del trasferimento.
     startAgain: Ricomincia
-    stepBackup: Backup di questo agente
-    stepRestore: Ripristino su {0}
+    stepBackup: Preparazione dei tuoi agenti
+    stepRestore: Aggiunta su {0}
     stepUpload: Caricamento
     transferCommand: Trasferisci su Hermes Cloud
-    transferHelp: Sostituisce un agente Hermes Cloud con questo. Nulla cambia su questo computer.
+    transferHelp: "Copia i tuoi agenti sulla tua macchina Hermes Cloud. Si aggiungono agli agenti già presenti: lì non viene sostituito nulla e nulla cambia su questo computer."
     transferTitle: Trasferisci su Hermes Cloud
     unavailableHere: "Non disponibile per questo agente: le sue impostazioni sono in una configurazione remota anziché in un file di impostazioni sulla sua macchina, e backup e trasferimento copiano quel file."
     undo: Annulla
-    undoNote: Prima viene fatto un backup di {0}, così puoi annullare.
     undoing: Annullamento…
-    undoneHelp: "{0} è tornato com’era."
+    undoneHelp: Gli agenti aggiunti a {0} da questo trasferimento sono stati rimossi. Nient’altro è cambiato lì.
     undoneTitle: Annullato
   billing:
     amountValidation:
@@ -7080,7 +7109,7 @@ settings:
       unlockDescription: "Inserisci la tua password principale. Viene consegnata al gestore di password di questo computer e poi scartata: non viene mai salvata, registrata nei log né mostrata all’agente."
       unlockTitle: Sblocca {0}
       unlocked: "{0} sbloccato per questa sessione."
-      unlockedDesc: Sbloccato per questa sessione. Si blocca automaticamente dopo 30 minuti di inattività o alla chiusura di Hermes.
+      unlockedDesc: Resta sbloccato finché non selezioni Blocca o Hermes smette di funzionare, così attività pianificate e chat mantengono l’accesso. Le sessioni interattive di 1Password possono scadere prima.
       unlocking: Sblocco…
     stateField: Provincia / regione
     title: Password e accessi
@@ -7091,7 +7120,7 @@ sharedMetrics:
   collectedMachine: "Dati generali del computer: intervallo di RAM, tipo di GPU, età e canale della versione di Hermes, aggiornamenti in sospeso, se si usa un server di modelli locale"
   collectedMilestones: Conteggi di configurazione raggruppati
   collectedModels: "Modelli, totali di token, percorsi Welcome o Portal, nuovi tentativi e fallback. Inoltre: cosa ha avviato le installazioni, attività interrotte e stato di invio delle metriche"
-  collectedNames: "Funzioni: strumenti integrati, comandi e aree dell’app usati, impostazioni cambiate o disattivate"
+  collectedNames: "Funzioni: strumenti integrati, comandi e aree dell’app usati, impostazioni cambiate o disattivate. Layout quotidiano: interfaccia classica o ridisegnata, stile salvato della barra laterale, densità dell’interfaccia e dell’elenco delle chat (anche quelle predefinite)"
   collectedReliability: "Stato dell’app: arresti anomali, velocità di avvio e di risposta, aggiornamenti, connessioni di messaggistica, quanti gateway di ogni tipo colleghi, come accedono e si avviano, e se la connessione funziona"
   collectedUsage: "Come si usa Hermes: precisione ed efficienza dell’agente (modifiche riuscite, cicli, recuperi, token e chiamate a strumenti per attività, interruzioni di cache), tempo attivo per superficie e modalità Desktop, quali aree, azioni e impostazioni dell’app vengono usate, chiuse subito o disattivate, e risultati della configurazione dei provider"
   consentBody: Le metriche condivise contengono solo contatori limitati. Mai prompt, file, percorsi né testi di errore. La raccolta è locale. Inviarle a Nous è un consenso separato.
@@ -7454,10 +7483,15 @@ sidebar:
     create: Crea
     createDesc: Assegna un nome a un workspace e aggiungi una o più cartelle.
     createFailed: Impossibile creare il progetto
+    createShareAgents: Condividi con gli agenti
+    createShareHint: "Facoltativo: anche gli agenti selezionati vedranno questo progetto."
     createTitle: Nuovo progetto
     createdInPreviousContext: Il progetto è stato creato nella connessione o nel profilo precedente. Torna lì; IDEA.md non è stato scritto.
     defaultIcon: Icona predefinita
     deleteConfirm: Questo elimina il progetto salvato in Hermes. I file, i repository git e i worktree restano intatti.
+    deleteForAllAgents: Elimina per tutti gli agenti
+    deleteSharedBody: Questo progetto è condiviso con più di un agente. Rimuovilo solo da questo agente, oppure eliminalo per tutti gli agenti.
+    deleteSharedTitle: Eliminare «{0}»?
     enter: Apri {0}
     foldersLabel: Cartelle
     forceRemove: Forza eliminazione
@@ -7497,6 +7531,7 @@ sidebar:
     noFolders: Ancora nessuna cartella aggiunta.
     primaryBadge: principale
     removeFolder: Elimina
+    removeFromAgent: Rimuovi da {0}
     removeFromSidebar: Nascondi dalla barra laterale
     removeWorktree: Elimina worktree
     removeWorktreeConfirm: Eliminalo da Git (la cartella del worktree viene eliminata; il branch viene conservato) o semplicemente nascondilo dalla barra laterale e lascia il worktree su disco.
@@ -7506,6 +7541,12 @@ sidebar:
     reorder: Riordina {0}
     reveal: Mostra nella cartella
     sectionLabel: Progetti
+    shareAgents: Condividi con gli agenti…
+    shareAgentsHint: Scegli quali agenti qui possono vedere questo progetto.
+    shareAgentsRequired: Lascia collegato almeno un agente.
+    shareAgentsSave: Salva
+    shareAgentsTitle: Condividi «{0}»
+    sharedWith: Condiviso con {0}
     showAllCount: Mostra tutte le {0} sessioni
     showAllSessions: Mostra tutte le sessioni
     staleBackend: "Aggiorna il backend di Hermes per creare progetti: il tuo backend è più vecchio di questa applicazione desktop (Impostazioni → Aggiornamenti → Backend)."
@@ -8000,6 +8041,7 @@ statusStack:
     controlUnavailable: "Controlli di sessione non disponibili: {0}"
     copyCriterion: Copia criterio {0}
     copyFailure: Impossibile copiare il criterio negli appunti
+    copyGoal: Copia obiettivo
     copySuccess: Criterio copiato negli appunti
     criteriaHeader: Criteri · {0}
     criterionLabel: Criterio
@@ -8007,6 +8049,7 @@ statusStack:
     dismissGoal: Ignora l’obiettivo
     dismissLoop: Scarta il loop
     dueWaitingForIdle: da eseguire, in attesa che l’agente sia libero
+    editGoal: Modifica obiettivo
     gateAttempts: "{0}/{1} tentativi"
     gateCommand: Comando
     gateLastExit: "Codice di uscita: {0}"
@@ -8056,6 +8099,7 @@ statusStack:
     resumeHeartbeat: Riprendi il heartbeat
     resumeLoop: Riprendi il loop
     resumeNow: Riprendi ora
+    stopGoal: Interrompi obiettivo
     stopLoop: Ferma il loop
     stopLoopConfirmBody: Sicuro di voler fermare questo loop?
     stopLoopConfirmTitle: Fermare il loop?
