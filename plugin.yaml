@@ -1,9 +1,9 @@
 name: hermes-lang-it-full
 version: 0.1.0
 description: >-
-  Italian (Italiano) language pack for Hermes Desktop — 5,082 of 5,085 keys on
-  main (the 3 the pack format rejects are array/object leaves), including the
-  newest sections (firstRun, themePicker, connector accounts, update channel).
+  Italian (Italiano) language pack for Hermes Desktop — 7,661 of 7,668 keys on
+  main (the 7 the pack format rejects are array/object leaves), including the
+  redesigned shell's copy (redesign.*) and the newest sections.
   Core, CLI and TUI keep the Italian catalogs already bundled with Hermes.
   Generated from a hand-reviewed typed catalog; functions ship as positional
   {0} templates. Text-only plugin: no code paths beyond a no-op register(),
