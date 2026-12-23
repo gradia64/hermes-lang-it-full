@@ -129,6 +129,35 @@ assistant:
     alwaysAllowMenu: Consenti sempre…
     alwaysDescription: Questo aggiunge il pattern “{0}” alla tua allowlist permanente (~/.hermes/config.yaml). Hermes non chiederà più conferma per comandi come questo, né in questa sessione né in quelle future.
     alwaysTitle: Consentire sempre questo comando?
+    boundary:
+      availability:
+        configured: Configurata, non ancora controllata
+        unavailable: Non disponibile
+        unknown: Sconosciuta
+        verified: Verificata ora
+      availabilityLabel: Disponibilità
+      device: Il tuo computer
+      files:
+        device: Tutto il tuo computer
+        host: L’intero host
+        unknown: Non indicato
+      filesLabel: File
+      filesMore: +{0} in più
+      filesNone: Nessuna cartella montata
+      hostAccess: accesso all’host attivo
+      hostLabel: Dove
+      network:
+        "off": Disattivata
+        "on": Attiva
+        unknown: Non indicata
+        unrestricted: Nessun limite della sandbox
+      networkLabel: Rete
+      source:
+        configured: configurato
+        unknown: sconosciuto
+        verified: verificato
+      toolHost: L’host degli strumenti dell’agente
+      unavailableNotice: Non disponibile in questo momento. Questo comando non verrà eseguito e Hermes non lo eseguirà altrove al suo posto.
     command: Comando
     commandDetails: Dettagli del comando
     deny: Nega
@@ -142,6 +171,18 @@ assistant:
       badge: Il tuo computer
       badgeHint: È stato eseguito sul tuo computer, non dove gira l’agente.
       deny: Non permettere
+    effect:
+      accountUnknown: l’account connesso (non noto finché non viene eseguita una chiamata a questa app)
+      actsAs: Agisce come
+      deletesIn: Elimina in
+      draftFor: Bozza per
+      draftNotSent: Salvato come bozza. Non viene inviato nulla.
+      notUndoable: Non si può annullare.
+      recipientsUnread: destinatari non letti da Hermes
+      sendsTo: Invia a
+      undoUnknown: Hermes non può stabilire se si può annullare.
+      undoable: Si può annullare.
+      unread: Non letto da Hermes
     gatewayDisconnected: Hermes non è connesso in questo momento. Il comando continua ad attendere la tua risposta (finché non scade il tempo di approvazione). Riconnettiti e inviala di nuovo.
     jumpToApproval: Approvazione necessaria
     moreOptions: Altre opzioni di approvazione
@@ -154,6 +195,14 @@ assistant:
     reconnect: Riconnetti
     reject: Rifiuta
     run: Esegui
+    runsOn:
+      agentHint: I file montati potrebbero subire modifiche.
+      device: Viene eseguito sul tuo computer
+      deviceHint: Tramite questa app, fuori dal computer o dalla sandbox in cui gira l’agente. Approva solo ciò che vuoi venga fatto su questo computer.
+      docker: Viene eseguito nel container Docker dell’agente
+      other: Viene eseguito nell’ambiente {0} dell’agente
+      sandbox: Viene eseguito nella sandbox cloud dell’agente
+      ssh: Viene eseguito sull’host SSH dell’agente
     sendFailed: Impossibile inviare la tua risposta
     timedOutSystemLine: "Tempo di approvazione scaduto: il comando non è stato eseguito. Chiedi a Hermes di riprovare o aumenta il limite in Impostazioni → Sicurezza → Tempo di approvazione."
   catalogInstall:
@@ -168,8 +217,8 @@ assistant:
     installed: Installato
     installing: Installazione…
     kind:
-      plugin: plugin
-      skill: skill
+      plugin: Plugin
+      skill: Skill
     missingEnv: Imposta {0} per completare la configurazione
     notEnabled: Installato ma non attivato
     notInstalled: Non installato
@@ -345,7 +394,7 @@ assistant:
         title: La chiave API di questa chat è cambiata
       local_runtime_unavailable:
         body: "Il server del modello locale non risponde ancora: potrebbe essere in avvio. Riprova tra un momento, oppure passa a un altro modello."
-        bodyNoRetry: Il server del modello locale è spento. Avvialo dall’app desktop di Hermes o con `hermes model` in un terminale, oppure passa a un altro modello.
+        bodyNoRetry: Nell’app desktop di Hermes scegli Installa runtime se manca, oppure Accendi se è già installato. Puoi anche eseguire `hermes model` in un terminale o cambiare modello.
         title: Impossibile raggiungere il server del modello locale
       loop_error:
         body: Qualcosa è andato storto nell’elaborazione della risposta. Riprova; se si ripete, invia una diagnostica dai dettagli.
@@ -518,6 +567,25 @@ assistant:
     waitingForResponse: In attesa della risposta
     waitingSlowModel: In attesa di {0} · più lento del solito
     waitingSlowResponse: Più lento del solito
+    work:
+      authorized: Autorizzato {0}
+      checkedConnections: Connessioni controllate
+      checking: Controllo in corso
+      complete: Completata
+      connected: Connesso {0}
+      couldNotConnect: Impossibile connettere {0}
+      disabled: Disattivato {0}
+      dispatched: Avviata
+      enabled: Attivato {0}
+      failed: Non riuscita
+      installed: Installato {0}
+      openTask: Apri {0} in una nuova finestra
+      reconnected: Riconnesso {0}
+      removed: Rimosso {0}
+      renamed: Rinominato {0}
+      skipped: Saltato {0}
+      tasksComplete: "{0} attività completate"
+      tasksFinished: "{0} attività su {1} completate"
     worked: Ha lavorato
     workedFor: Ha lavorato per {0}
     yesterday: Ieri, {0}
@@ -535,6 +603,9 @@ assistant:
       runningCode: Eseguendo codice
       searched: Ha cercato
       searching: Cercando
+    connectorOutcome:
+      unknown: Esito sconosciuto
+      unknownDetail: Non è arrivata risposta, quindi l’azione potrebbe essere già avvenuta nell’app. Se modifica qualcosa lì, controlla prima di riprovare.
     copyActivity: Copia attività
     copyCode: Copia codice
     copyCommand: Copia comando
@@ -856,6 +927,41 @@ catalog:
   pinned: Commit verificato
   platforms: Piattaforme
   previousSlide: Precedente in evidenza
+  provider:
+    actions:
+      install: installazione
+      uninstall: disinstallazione
+      update: aggiornamento
+    changed: Questa revisione non è più attuale. Chiudila e richiedine una nuova.
+    confirm: Conferma {0}
+    empty: Questa fonte non ha skill corrispondenti.
+    incomplete: La revisione è incompleta oppure le regole della fonte non consentono la conferma.
+    loading: Caricamento della fonte…
+    managed: Installata da questa fonte. Aggiornamenti e rimozione vengono prima rivisti; è la fonte a decidere come gestire le modifiche locali.
+    more: Carica altro da {0}
+    preview: Anteprima della skill
+    recover: Recupera l’operazione originale
+    review: Rivedi {0}
+    scanVerdict: Esito della scansione
+    setup: Sono solo indicazioni per la configurazione. Confermando non vengono eseguite.
+    signIn: Accedi dal plugin che fornisce questa fonte per sfogliarla.
+    status:
+      completed: Completata
+      failed: Operazione rifiutata
+      installed: Installata
+      not_installed: Non installata
+      pending: Operazione in corso
+      removed: Rimossa al di fuori di questa fonte
+      unavailable: Fonte non disponibile
+      unknown: Esito sconosciuto
+      unmanaged_local: Copia locale non gestita
+    unavailable: Questa fonte non è disponibile. Le tue skill locali non sono cambiate.
+    unknown: L’esito non è ancora noto. Recupera la conferma originale prima di avviare un’altra azione.
+    verdicts:
+      caution: attenzione
+      dangerous: pericolosa
+      safe: sicura
+      unknown: sconosciuto
   recentlyUpdated: Aggiornati di recente
   related: Simili a questo
   relevance: Pertinenza
@@ -1366,6 +1472,16 @@ composer:
   speakingResponse: Risposta vocale
   startVoice: Avvia la conversazione vocale
   steer: Guida l’esecuzione corrente
+  steerAnsweredBody: "La connessione è caduta, ma a Hermes risulta che l’agente ha ricevuto la correzione e ha risposto prima della fine del turno. Non è stata inviata di nuovo: controlla la risposta per vedere se ha avuto effetto."
+  steerAnsweredTitle: La correzione è arrivata all’agente
+  steerRanSeparatelyBody: "La connessione è caduta prima che Hermes inserisse la correzione nel turno in corso, quindi la coda l’ha eseguita come turno a sé. È stata consegnata e non viene inviata di nuovo: la risposta è nella chat."
+  steerRanSeparatelyFailedBody: "La connessione è caduta prima che Hermes inserisse la correzione nel turno in corso, quindi la coda l’ha eseguita come turno a sé, che è terminato con un errore. È stata consegnata e non viene inviata di nuovo: l’errore è nella chat."
+  steerRanSeparatelyFailedTitle: Inviata come messaggio a sé, ma non riuscita
+  steerRanSeparatelyTitle: Inviata come messaggio a sé
+  steerUnansweredBody: "La correzione è stata inviata, ma il turno è finito prima che l’agente rispondesse. Non è stata inviata di nuovo: controlla se ha avuto effetto prima di ripeterla."
+  steerUnansweredTitle: Correzione inviata, nessuna risposta
+  steerUnknownBody: "La connessione è caduta prima che Hermes confermasse la correzione, e non è possibile verificare se è arrivata. Non è stata inviata di nuovo: controlla la chat prima di ripeterla."
+  steerUnknownTitle: Impossibile confermare la correzione
   stop: Ferma
   stopAndSend: Interrompi e invia
   stopAnnouncement: Interrotto
@@ -1501,6 +1617,7 @@ connectors:
   setup: Configura {0}
   setupCancel: Annulla
   skip: Non ora
+  skipRemaining: Salta i rimanenti
   skipped: Ignorato
   timeout: Stiamo ancora aspettando l’autorizzazione.
   title: Connetti le tue app
@@ -1926,6 +2043,7 @@ desktop:
   branchNoText: Questo messaggio non ha testo da cui creare un branch.
   branchStopCurrent: Interrompi il turno corrente prima di creare un branch da questa chat.
   branchTitle: "Bozza: branch n. {0}"
+  chatReconnecting: Riconnessione a questa chat…
   chatUpdatesPaused: Aggiornamenti e invio in pausa
   clipboard: Appunti
   clipboardPasteFailed: Impossibile incollare dagli appunti
@@ -2849,6 +2967,7 @@ notifications:
     restartHermesFailed: Impossibile riavviare Hermes
     rpcOutOfSync: L’app e il backend sono su versioni diverse. Aggiorna entrambi.
     storageFailure: Hermes non è riuscito a salvare nella propria cartella dati. Apri Manutenzione per verificarla e ripararla.
+    tooLarge: Il messaggio di errore era troppo grande per essere mostrato.
   hide: Nascondi
   installMethodUnsupportedTitle: Metodo di installazione non supportato
   mcp:
@@ -3760,14 +3879,14 @@ redesign:
           "0": Leggi le risposte ad alta voce
           "1": Pronuncia automaticamente le risposte di questo agente.
     summaries:
-      browser: Profilo del browser e accesso alla rete privata
-      chat: Allegati e fuso orario
+      browser: Accesso alla rete privata e instradamento degli URL locali
+      chat: Altre opzioni della chat
       limits: Tentativi, timeout e limiti di output
       memory: Budget e messa a punto della compressione
-      model: Finestra di contesto, subagenti e configurazioni multi-modello
+      model: Subagenti e configurazioni multi-modello
       providers: Endpoint personalizzati e variabili d’ambiente
-      safety: Timeout, liste consentite e ripristino
-      tools: Chiavi API ed endpoint per i servizi che alcuni set di strumenti chiamano
+      safety: Timeout delle approvazioni, conferma del ricaricamento e URL privati
+      tools: Set di strumenti e obbligo di usare gli strumenti
       workspace: Rilevamento dei repository, ambiente shell e limiti dei file
   appearanceAdvanced:
     bubble:
@@ -3819,12 +3938,11 @@ redesign:
       "0": Schermata di benvenuto
       "1": Marchio e prompt su una chat vuota.
   appearanceOverview:
-    advancedDescription: Temi, scala, caratteri, dettagli della chat e layout della finestra
     artwork: Grafica di sfondo
     artworkDescription: Disegna un’immagine di sfondo dietro l’app. Off lascia lo sfondo semplice e la sua trama.
     artworkDisabledNote: L’immagine di sfondo è disponibile solo nel tema Portal predefinito.
     defaultBadge: Predefinito
-    intro: Scegli l’aspetto di Hermes. Le cose basilari sono qui sotto; tutto il resto è in Avanzate.
+    intro: Scegli l’aspetto di Hermes. Tutte le impostazioni dell’aspetto sono in questa pagina.
     languageDescription: Lingua dell’interfaccia. Le chat restano nella lingua in cui scrivi.
     reading: Lettura e visualizzazione
     size: Dimensione testo
@@ -4230,8 +4348,9 @@ redesign:
       action: Scarica l’app
       cloudAction: Trasferisci i tuoi agenti su Hermes Cloud
       cloudDescription: "Chatta con i tuoi agenti dal telefono. Il tuo piano include Hermes Cloud: copia lì i tuoi agenti e saranno sempre attivi, pronti nell’app."
-      description: Chatta con i tuoi agenti dal telefono, su iOS e Android.
-      title: È arrivata l’app Hermes Mobile!
+      description: Inquadra il codice con la fotocamera del telefono per scaricare l’app per iOS o Android.
+      qrLabel: Codice QR per scaricare l’app mobile di Hermes
+      title: Hermes sul tuo telefono
     newVersion:
       description: Si carica quando inizi una nuova chat. Niente di ciò che stai facendo va perso.
       eyebrow: Aggiornamento pronto
@@ -4261,14 +4380,18 @@ redesign:
       action: Apri
       description: "{0} · terminato "
     tray:
-      dismiss: Ignora
+      appUpdates: Aggiornamenti dell’app
+      closeTray: Chiudi il pannello
+      dismissNamed: "Ignora la notifica: {0}"
+      dismissNotification: Ignora la notifica
       empty: Niente di nuovo per ora.
-      footnote: Gli aggiornamenti restano qui finché non li cancelli.
-      heading: Notifiche e aggiornamenti
+      fromHermes: Da Hermes
       markAllRead: Segna tutto come letto
-      newBadge: Nuovo
+      notifications: "{0} notifiche"
       openIntroduction: Apri l’introduzione
+      opensInNewTab: si apre in una nuova scheda
       title: Notifiche
+      unread: Non letta
       unseen: Qualcosa di nuovo
     updateItem:
       action: Aggiorna
@@ -4585,7 +4708,6 @@ redesign:
       undo: Annulla
       view: Visualizza
       viewError: Visualizza errore
-    advanced: Avanzate
     agent: Agente
     agentChat: Chat con {0}
     agentLocked: Un agente non può essere cambiato dopo che una Routine è stata creata.
@@ -4804,7 +4926,7 @@ redesign:
       resetDesc: Riporta ogni impostazione ai valori predefiniti di Hermes. L’operazione non può essere annullata.
       title: Configurazione
     gateway:
-      advancedDesc: Aggiornamenti remoti, avvio e diagnostica
+      advancedDesc: Aggiornamenti remoti e diagnostica
       agents: "{0} agenti"
       connectionMode: Modalità di connessione
       manage: Gestisci
@@ -4824,8 +4946,6 @@ redesign:
       gateways: Dove girano i tuoi agenti e le macchine che Hermes può raggiungere. Gli agenti si trovano dalle macchine che colleghi.
       sessions: Cronologia delle chat e dove iniziano le nuove chat, per tutti gli agenti.
     keybinds:
-      all: Tutte le scorciatoie
-      allDesc: L’elenco completo e modificabile delle associazioni di tasti.
       bindings: Associazioni di tasti
       reset: Reimposta le scorciatoie predefinite
     messaging:
@@ -5742,6 +5862,7 @@ settings:
         voice: Voce per la modalità Gemini Live.
       gptLive:
         instructions: Frasi aggiuntive per la personalità della voce live (tono, ritmo, lingua). Hermes mantiene il proprio prompt di sistema.
+        model: Modello vocale dal vivo di OpenAI. Lascia vuoto per usare gpt-live-1.2 con i crediti Nous e gpt-live-1.1 con una chiave API di OpenAI; un accesso ChatGPT usa sempre il proprio modello. gpt-live-1 è deprecato.
         voice: Voce della modalità GPT-Live. Sono accettati ID voce personalizzati.
       greeting: La voce dal vivo dice un breve saluto (“Ciao, cosa posso fare?”) appena la chiamata si collega.
       grokLive:
@@ -5909,6 +6030,7 @@ settings:
         voice: Voce di Gemini Live
       gptLive:
         instructions: Personalità di GPT-Live
+        model: Modello GPT-Live
         voice: Voce di GPT-Live
       greeting: Saluto alla connessione
       grokLive:
@@ -5985,6 +6107,7 @@ settings:
     signInWith: Accedi con {0}
     signOut: Disconnetti
     signOutFailed: Disconnessione non riuscita
+    signOutUnconfirmed: Disconnesso su questo computer. La disconnessione remota non è stata confermata.
     signedIn: Accesso effettuato
     signedOutMessage: La sessione del gateway remoto è stata eliminata.
     signedOutTitle: Disconnessione effettuata
@@ -6015,6 +6138,7 @@ settings:
     sshPortDesc: Vuoto = 22 o la porta di ~/.ssh/config.
     sshPortTitle: Porta
     sshReachable: "Raggiungibile: {0} ({1}), Hermes trovato"
+    sshRetryPaused: Nuovo tentativo in pausa per {0} s.
     sshTestConnection: Prova SSH
     sshTitle: Connetti via SSH
     sshTrustHint: La prima chiave host presentata viene accettata e fissata; se cambia in seguito, la connessione viene rifiutata.
@@ -7611,8 +7735,6 @@ sidebar:
     srAllTasksDoneSimple: tutte le attività completate
     srDelegatingAdvanced: risposta pronta, {0} subagenti ancora in esecuzione
     srDelegatingSimple: risposta pronta, {0} attività ancora in corso
-    statusBackgroundAdvanced: Attività in background
-    statusBackgroundSimple: In corso
     statusDelegatingAdvanced: "{0} subagenti"
     statusDelegatingSimple: "{0} in corso"
     statusNeedsInput: Serve una risposta
@@ -8056,6 +8178,7 @@ statusStack:
     gateTimeout: timeout di {0} s
     goalActions: Azioni dell’obiettivo
     goalActiveTurns: Turno {0}/{1}
+    goalChangedReopen: Questo obiettivo è cambiato da quando l’hai aperto. Annulla e riaprilo per modificare quello attuale.
     goalDetailsTitle: Dettagli dell’obiettivo
     goalDoneTurns: "{0} turni"
     goalIdleDays: inattivo da {0} g
@@ -8443,6 +8566,7 @@ webhooks:
 zones:
   closeAll: Chiudi tutto
   closeOthers: Chiudi le altre
+  closePane: Chiudi il riquadro e mantieni le schede
   closeRunningBody: Questa chat sta ancora lavorando o attende la tua risposta. Chiudere la scheda la nasconde; la sessione conserva i progressi e può essere riaperta dalla barra laterale.
   closeRunningConfirm: Chiudi scheda
   closeRunningTitle: Chiudere la scheda in esecuzione?

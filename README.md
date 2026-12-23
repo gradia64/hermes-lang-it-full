@@ -5,7 +5,7 @@ hand-reviewed typed catalog maintained in
 [gradia64/hermes-agent](https://github.com/gradia64/hermes-agent/tree/gradia-desktop-it)
 (branch `gradia-desktop-it`).
 
-- `locales/it.desktop.yaml`: 7,673 of 7,716 desktop keys, including the
+- `locales/it.desktop.yaml`: 7,784 of 7,827 desktop keys, including the
   redesigned shell's copy modules (`redesign.*`). The rest fall back to English:
   leaves the pack format cannot carry (composer placeholder rotations,
   `intro.custom`, array and object leaves), functions whose branches drop an
