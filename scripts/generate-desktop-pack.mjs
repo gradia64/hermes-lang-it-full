@@ -83,6 +83,25 @@ execFileSync('npx', ['esbuild', tmpIn, '--bundle', '--format=esm', '--platform=n
   { cwd: desktop, stdio: 'inherit' })
 const leaves = JSON.parse(execFileSync('node', [tmpOut], { encoding: 'utf8' }))
 
+// Copy whose function picks a branch the pack cannot see (on/off, a missing amount) is skipped above.
+// These say less than the fork's Italian but hold for every branch, so the pack still reads in Italian.
+const BRANCH_FREE = {
+  'redesign.agentOverview.bulkDone': 'Elementi modificati: {0}',
+  'redesign.cloudMachines.disconnectConfirmDesc':
+    '“{0}” verrà disconnessa da questa app. Hermes non la riaggiungerà da solo e puoi riconnetterla qui quando vuoi. Il tuo account Nous resta connesso.',
+  'redesign.cloudMachines.disconnectHandSavedDesc':
+    '“{0}” verrà rimossa da questa app. Il tuo account Nous resta connesso.',
+  'redesign.cloudMachines.errors.insufficient_balance':
+    'Il saldo è troppo basso per avviare una macchina. Aggiungi crediti su Nous Portal, poi riprova.',
+  'redesign.library.range': '{0}–{1} di {2}'
+}
+for (const [path, value] of Object.entries(BRANCH_FREE)) {
+  if (path in leaves) throw new Error(path + ' is generated now: drop it from BRANCH_FREE')
+  leaves[path] = value
+}
+const broken = Object.keys(leaves).filter(path => /\bNaN\b|\bundefined\b|\[object /.test(leaves[path]))
+if (broken.length) throw new Error('probe text leaked into: ' + broken.join(', '))
+
 // dot keys → nested document, matching the bundled locales' shape.
 const nest = (doc, path, value) => {
   const parts = path.split('.')

@@ -5,15 +5,31 @@ hand-reviewed typed catalog maintained in
 [gradia64/hermes-agent](https://github.com/gradia64/hermes-agent/tree/gradia-desktop-it)
 (branch `gradia-desktop-it`).
 
-- `locales/it.desktop.yaml`: 7,862 of 7,906 desktop keys, including the
+- `locales/it.desktop.yaml`: 7,867 of 7,906 desktop keys, including the
   redesigned shell's copy modules (`redesign.*`). The rest fall back to English:
-  leaves the pack format cannot carry (composer placeholder rotations,
-  `intro.custom`, array and object leaves), functions whose branches drop an
-  argument, and text identical to English.
+  see [Missing keys](#missing-keys).
 - Core (CLI/gateway) and TUI Italian are **already bundled with Hermes** and are
   intentionally not shipped here; this pack only fills the Desktop gap.
 - Functions (plurals, ETAs, conditional tips) ship as positional `{0}` templates,
   a pack-format constraint; the fork's bundled locale renders them natively.
+
+## Missing keys
+
+Some keys are absent on purpose, and adding them to the YAML changes nothing
+or breaks a sentence:
+
+- **Text identical to English** (`Chat`, `Provider`, `v{0}`): the fallback
+  already shows it.
+- **Leaves the format cannot carry**: composer placeholder rotations,
+  `intro.custom`, array and object leaves.
+- **Functions that pick a sentence** from an on/off flag or a missing amount: one
+  `{0}` template cannot follow the choice, and filling it in by hand gives
+  "$NaN" or "3 attivati" when three were turned off. Those listed in
+  `BRANCH_FREE` in the generator ship a shorter sentence that is always true.
+
+To fix or add a translation, open an issue or a pull request with the key and
+the Italian text: it goes into the fork's catalog or the generator, and the next
+regeneration keeps it.
 
 ## Regenerating
 

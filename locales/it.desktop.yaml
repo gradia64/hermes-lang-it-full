@@ -3692,6 +3692,7 @@ redesign:
     attentionNoProvider: Nessun provider IA configurato. Aggiungine uno per iniziare a chattare.
     attentionRoutine: "{0} ha fallito nell’ultima esecuzione."
     browserPageDescription: Siti in cui questo agente può accedere nel browser integrato.
+    bulkDone: "Elementi modificati: {0}"
     chatApps: App di chat
     chatAppsDescription: Parlaci da Telegram, Discord o Slack
     connectedApps: App connesse
@@ -4041,8 +4042,10 @@ redesign:
     accountProvider: L’accesso Nous di questo Hermes
     desc: Macchine del tuo account Nous che girano su Hermes Cloud. Ognuna è salvata qui, con i suoi agenti, appena è pronta.
     disconnect: Disconnetti
+    disconnectConfirmDesc: “{0}” verrà disconnessa da questa app. Hermes non la riaggiungerà da solo e puoi riconnetterla qui quando vuoi. Il tuo account Nous resta connesso.
     disconnectConfirmTitle: Disconnetti macchina
     disconnectFailed: Impossibile scollegare la macchina
+    disconnectHandSavedDesc: “{0}” verrà rimossa da questa app. Il tuo account Nous resta connesso.
     disconnected: Disconnesso
     editorSignedIn: Le tue macchine Hermes Cloud vengono salvate automaticamente ed elencate in Hermes Cloud in questa pagina.
     errors:
@@ -4051,6 +4054,7 @@ redesign:
       agent_not_found: Questa macchina non è più in questo team. Aggiorna l’elenco.
       busy: Questa macchina è occupata con un’altra modifica. Riprova tra qualche secondo.
       forbidden: Il tuo account non può gestire le macchine Hermes Cloud in questo team. Chiedi l’accesso a un amministratore del team.
+      insufficient_balance: Il saldo è troppo basso per avviare una macchina. Aggiungi crediti su Nous Portal, poi riprova.
       insufficient_scope: Questo accesso non può avviare macchine. Accedi di nuovo a Nous (Impostazioni Provider, o `hermes auth add nous`), poi riprova.
       internal_error: Hermes Cloud ha riscontrato un errore. Riprova.
       invalid_agent_id: Hermes Cloud non conosce questa macchina. Aggiorna l’elenco.
@@ -4628,6 +4632,7 @@ redesign:
     position: "{0} di {1}"
     previousImage: Immagine precedente
     previousPage: Pagina precedente
+    range: "{0}–{1} di {2}"
     refresh: Aggiorna
     refreshing: Aggiornamento
     retry: Riprova
