@@ -203,6 +203,22 @@ assistant:
       other: Viene eseguito nell’ambiente {0} dell’agente
       sandbox: Viene eseguito nella sandbox cloud dell’agente
       ssh: Viene eseguito sull’host SSH dell’agente
+    schedule:
+      allowSession: Consenti per questa chat
+      alwaysAllowMenu: Consenti sempre le nuove attività…
+      alwaysDescription: Le attività suggerite da Hermes che inviano messaggi solo a te verranno salvate senza chiedere prima. Per quelle che pubblicano altrove, e per ogni modifica a un’attività, la conferma viene ancora chiesta. Per tornare a riceverla sempre, rimuovi cron_create da command_allowlist in config.yaml.
+      alwaysTitle: Consentire sempre le nuove attività?
+      batchNone: Seleziona almeno un’attività da consentire
+      batchSelected: "{0} di {1} selezionate"
+      batchTitle: Pianificare queste attività?
+      editTimedOutSystemLine: "Tempo di approvazione scaduto: l’attività non è stata modificata. Chiedi a Hermes di riprovare o aumenta il limite in Impostazioni → Sicurezza → Tempo di approvazione."
+      editTitle: Modificare questa attività?
+      savedJob: «{0}» salvata
+      timedOutSystemLine: "Tempo di approvazione scaduto: l’attività non è stata creata. Chiedi a Hermes di riprovare o aumenta il limite in Impostazioni → Sicurezza → Tempo di approvazione."
+      title: Pianificare questa attività?
+      undo: Annulla
+      undoFailed: Impossibile rimuovere
+      undone: Rimossa
     sendFailed: Impossibile inviare la tua risposta
     timedOutSystemLine: "Tempo di approvazione scaduto: il comando non è stato eseguito. Chiedi a Hermes di riprovare o aumenta il limite in Impostazioni → Sicurezza → Tempo di approvazione."
   catalogInstall:
@@ -616,6 +632,25 @@ assistant:
     copyQuery: Copia query
     copyResults: Copia risultati
     copyUrl: Copia URL
+    cronRow:
+      done:
+        create: Pianificata «{0}»
+        pause: Messa in pausa «{0}»
+        remove: Rimossa «{0}»
+        resume: Ripresa «{0}»
+        update: Aggiornata «{0}»
+      leftOut: Esclusa «{0}»
+      leftOutUnnamed: Esclusa un’attività
+      proposed: Proposta «{0}»
+      proposedUnnamed: Proposta un’attività
+      running: Pianificazione di un’attività
+      savedNotScheduled: Salvata ma non pianificata
+      unnamed:
+        create: Pianificata un’attività
+        pause: Messa in pausa un’attività
+        remove: Rimossa un’attività
+        resume: Ripresa un’attività
+        update: Aggiornata un’attività
     failedCalls: "{0} chiamate a strumenti non riuscite"
     failedMany: "{0} passi non sono riusciti"
     failedOne: 1 passo non è riuscito
@@ -1422,6 +1457,7 @@ composer:
   previewLabel: Anteprima di {0}
   previewUnavailable: Anteprima non disponibile
   promptSnippets: Frammenti di prompt…
+  queueAutomaticNote: Automatico, non inviato da te
   queueCancelFailed: Impossibile rimuovere il turno in coda
   queueCollapse: Riduci
   queueDelete: Elimina
@@ -1441,6 +1477,7 @@ composer:
   queueStuckBody: Un turno in coda non è stato inviato. È ancora in coda; riprova.
   queueStuckTitle: Messaggio in coda non inviato
   queued: "{0} in coda"
+  queuedAutomatic: "{0} automatici"
   queuedForRun: In coda · viene inviato al termine di questa esecuzione
   queuedPaused: "{0} in coda (in pausa)"
   queuedTerminalSelectionExpiredBody: Questa selezione del terminale in coda non è più disponibile. Riseleziona le righe (Ctrl/Cmd+L) e rimetti il messaggio in coda.
@@ -2357,6 +2394,8 @@ install:
   bundledLocalDesc: "Usa il runtime di Hermes incluso in questa app: il backend integrato è l’installazione locale."
   cancelInstall: Annulla installazione
   cancelling: Annullamento...
+  changeCloudAccount: Usa un altro account o team
+  chooseCloudAgents: Seleziona uno o più agenti. Il primo che selezioni si apre subito.
   connectExistingDesc: Usa un backend remoto con un token di sessione o l’accesso nel browser. Non verrà avviata alcuna installazione locale.
   connectExistingShort: Connetti esistente
   connectExistingTitle: Connetti a un Hermes esistente
@@ -2371,6 +2410,7 @@ install:
   failedTitle: Installazione non riuscita
   fetchingManifest: Recupero del manifesto del programma di installazione...
   finishingTitle: Completamento
+  fullDesktopDownload: Scarica l’app desktop completa.
   hideOutput: Nascondi output del programma di installazione
   identityProvider: il tuo provider di identità
   incompleteSignInTest: Accedi prima di testare questo gateway protetto da OAuth.
@@ -2390,12 +2430,14 @@ install:
   probing: Rilevamento dell’autenticazione del gateway…
   progress: "{0} di {1} passaggi completati"
   reloadRetry: Ricarica e riprova
+  remoteAccessOff: All’inizio gli agenti remoti non hanno accesso a questo computer.
   remoteSetupDesc: Inserisci l’URL del tuo gateway. Hermes Desktop rileverà se serve un token o l’accesso nel browser.
   remoteSetupTitle: Connetti a un Hermes esistente
   remoteUrlDesc: Usa l’URL di base del gateway di Hermes e includi https:// se è remoto.
   remoteUrlPlaceholder: https://gateway.example.com/hermes
   remoteUrlTitle: URL del gateway
   retryAfterRun: L’ho già eseguito -- riprova
+  runLocally: Esegui Hermes su questo computer
   settingUpTitle: Configurazione di Hermes Agent
   setupChoiceDesc: Collega questa app a un gateway di Hermes già in esecuzione oppure installa Hermes localmente su questo computer.
   setupChoiceDescLocal: Installa Hermes su questo computer, oppure connettiti a un gateway Hermes che già esegui.
@@ -3000,6 +3042,10 @@ notifications:
     networkTitle: Accesso al sito necessario
     networkTitleNamed: "Accesso al sito necessario: {0}"
     rejectAction: Rifiuta
+    scheduleEditTitle: Hermes vuole modificare un’attività pianificata
+    scheduleEditTitleNamed: "Hermes vuole modificare un’attività pianificata: {0}"
+    scheduleTitle: Hermes vuole pianificare un’attività
+    scheduleTitleNamed: "Hermes vuole pianificare un’attività: {0}"
     turnDoneBody: ""
     turnDoneTitle: Hermes ha terminato
     turnErrorTitle: Il turno non è riuscito
@@ -3124,6 +3170,8 @@ onboarding:
   copyAuthCode: Copia il codice di autorizzazione e incollalo qui sotto.
   couldNotSave: Impossibile salvare la credenziale.
   defaultModel: Modello predefinito
+  defaultReadyDesc: Puoi cambiare il modello predefinito adesso o in qualsiasi momento dal composer.
+  defaultUnchangedDesc: Il modello predefinito non è cambiato. I nuovi modelli sono pronti nel selettore dei modelli.
   deviceCodeOpened: "Abbiamo aperto {0} nel tuo browser. Inserisci questo codice lì:"
   docs: Documentazione di {0}
   errorDetails: Dettagli
@@ -3635,7 +3683,7 @@ redesign:
   agentOverview:
     actions: Azioni
     actionsDescription: Cose che può fare, come cercare sul web o eseguire codice
-    actionsValue: "{0} di  attivi"
+    actionsValue: "{0} di {1} attivi"
     advanced: Avanzate
     aiModel: Modello IA
     askBeforeActing: Chiedi prima di agire
@@ -3700,7 +3748,7 @@ redesign:
     runsInAppHint: Cambiare o rimuovere qui vale per tutti gli agenti.
     runtimeLimits: Runtime e limiti
     saveFailed: Salvataggio non riuscito. L’interruttore è stato riportato indietro.
-    searchPlaceholder: "Cerca {0} "
+    searchPlaceholder: Cerca {0} {1}
     setUp: Configura
     settings: Impostazioni
     sheetAskDescription: Quando questo agente ti chiede prima di agire.
@@ -3709,7 +3757,7 @@ redesign:
     sheetNameColorDescription: L’aspetto di questo agente e il suo nome.
     sheetStyleDescription: La personalità che questo agente porta in ogni chat.
     skillsDescription: Il know-how che segue per un tipo di attività
-    skillsValue: "{0} di  attive"
+    skillsValue: "{0} di {1} attive"
     tryAgain: Riprova
     turnAllOff: Disattiva tutto
     turnAllOn: Attiva tutto
@@ -4042,8 +4090,8 @@ redesign:
     reconnectFailed: Non è stato possibile riconnettere la macchina
     refresh: Aggiorna
     refreshFailed: Impossibile aggiornare le macchine Hermes Cloud
-    removeAutoDesc: “{0}” verrà disconnessa da questa app e Hermes non la aggiungerà più automaticamente quando elenca le macchine di . Puoi riconnetterla da Hermes Cloud in qualsiasi momento.
-    removeAutoLegacyDesc: “{0}” è stato rimosso da questa app, ma Hermes lo aggiunge di nuovo la prossima volta che elenca le macchine di .
+    removeAutoDesc: “{0}” verrà disconnessa da questa app e Hermes non la aggiungerà più automaticamente quando elenca le macchine di {1}. Puoi riconnetterla da Hermes Cloud in qualsiasi momento.
+    removeAutoLegacyDesc: “{0}” è stato rimosso da questa app, ma Hermes lo aggiunge di nuovo la prossima volta che elenca le macchine di {1}.
     retry: Riprova
     saved: Salvato
     scopeRequiredHint: Questo accesso è precedente all’accesso a Hermes Cloud. Accedi di nuovo a Nous (Impostazioni Provider, o `hermes auth add nous`) per aprire macchine da questo account.
@@ -4083,7 +4131,7 @@ redesign:
       rename: Rinomina
       toolsOff: "{0} strumenti disattivati"
       toolsOn: "{0} strumenti attivi"
-      toolsSomeOn: "{0} di  strumenti attivi"
+      toolsSomeOn: "{0} di {1} strumenti attivi"
       waiting: In attesa dell’accesso
     categories:
       customers-growth:
@@ -4211,7 +4259,6 @@ redesign:
       finishSignIn: Completa l’accesso
       finishSignInBody: Approva l’accesso nella pagina {0} del browser, poi torna qui.
       notConnected: Non connesso
-      numberedAccount: "{0} ()"
       permissionsTooltip: "{0} decide se ogni strumento è Lettura, Scrittura o Distruttivo. Tu scegli quali sono attivi."
       previewAll: Anteprima di tutti i {0}
       removeAccountBody: Gli agenti non possono più usare questo account {0}. Gli altri account restano connessi.
@@ -4293,7 +4340,7 @@ redesign:
       searchPlaceholder: Cerca strumenti
       showTools: Mostra {0} strumenti
       subtitle: Scegli cosa può fare {0}.
-      summary: "{0} di  attivi"
+      summary: "{0} di {1} attivi"
       title: Tutti gli strumenti
       toolNamePrefix: "Nome strumento:"
       whatItDoes: Cosa fa
@@ -4373,12 +4420,12 @@ redesign:
         machines: Dove girano i tuoi agenti
         routines: Attività che continuano a girare pianificate
       listLabel: Cosa è stato rinominato
-      renamed: "{0}, ora "
+      renamed: "{0}, ora {1}"
       subtitle: Nomi nuovi, concetti familiari. Seleziona una riga per trovare la sua nuova casa.
       title: Hermes ha un nuovo aspetto
     routineResult:
       action: Apri
-      description: "{0} · terminato "
+      description: "{0} · terminato {1}"
     tray:
       appUpdates: Aggiornamenti dell’app
       closeTray: Chiudi il pannello
@@ -4565,7 +4612,7 @@ redesign:
     errorDescription: Impossibile verificare le tue chat. Quello che è stato trovato prima è ancora qui.
     errorTitle: Impossibile caricare la libreria
     fit: Adatta
-    imageSource: "{0} · Da “” · "
+    imageSource: "{0} · Da “{1}” · {2}"
     imageUnavailable: Immagine non disponibile
     loading: Caricamento della libreria
     meta:
@@ -4578,7 +4625,7 @@ redesign:
     openChat: Apri chat
     page: Pagina {0}
     pages: Pagine
-    position: "{0} di "
+    position: "{0} di {1}"
     previousImage: Immagine precedente
     previousPage: Pagina precedente
     refresh: Aggiorna
@@ -4599,6 +4646,42 @@ redesign:
     viewAll: Vedi tutto
     zoomIn: Ingrandisci
     zoomOut: Riduci zoom
+  lightRipgrep:
+    cancelled: Download annullato.
+    description: Scarica ripgrep da GitHub per cercare nei file con rg. Possono usarlo tutti gli agenti autorizzati a usare il terminale su questo computer. L’installazione non concede alcun accesso al dispositivo.
+    failed: Impossibile scaricare o verificare ripgrep.
+    invalid: Non è stato possibile verificare questa copia. Rimuovila prima di reinstallare.
+    unavailable: Non disponibile per questo computer.
+  lightSetup:
+    choose: Scegli i tuoi agenti
+    choosePersonal: Scegli il tuo account personale nel browser.
+    emptyHelp: Apri Nous Portal per configurare un agente cloud per questo account.
+    gateway: URL del gateway Hermes
+    intro: Crea un account Nous o accedi a uno esistente.
+    noResults: Nessun agente corrisponde alla ricerca.
+    other: Altri modi per usare Hermes
+    personal: Account personale
+    refreshList: Aggiorna l’elenco degli agenti
+    remoteHelp: Inserisci l’indirizzo dell’istanza di Hermes che usi già.
+    remoteTitle: Connettiti a un Hermes esistente
+    returnHelp: Dopo aver configurato l’agente nel portale, aggiorna l’elenco qui.
+    search: Cerca agenti
+    selected: "{0} selezionati"
+    selfHosted: Connettiti a un agente ospitato da te
+    signInAnother: Accedi con un altro account
+    signedIn: Accesso effettuato a
+    switchAccount: Cambia account
+    welcome: Ti diamo il benvenuto in Hermes Agent
+  lightTools:
+    cancelled: Download annullato.
+    commands: Comandi
+    computerUse: Uso del computer
+    downloading: Download in corso… {0}%
+    failed: Impossibile scaricare o verificare questi strumenti.
+    installed: Installato. Disponibile nelle nuove chat.
+    offer: Scarica {0} da GitHub (circa {1} MB) per permettere agli agenti che autorizzi di lavorare su questo computer. L’installazione non concede alcun accesso al dispositivo.
+    removeFailed: Impossibile rimuovere questi strumenti. Forse un agente li sta ancora usando.
+    title: Comandi e uso del computer
   machineVersions:
     checking: Controllo della versione…
     cloudManaged: Aggiornato da Hermes Cloud
@@ -4606,7 +4689,7 @@ redesign:
     confirmTitle: Aggiornare {0}?
     failed: Impossibile aggiornare questa macchina
     machineAvailable: "{0}: aggiornamento disponibile"
-    machineAvailableBody: Attualmente su v{0}. L’aggiornamento installa v.
+    machineAvailableBody: Attualmente su v{0}. L’aggiornamento installa v{1}.
     machinesAvailable: Aggiornamenti per {0} macchine
     machinesTitle: Macchine
     started: Aggiornamento avviato
@@ -4621,7 +4704,7 @@ redesign:
     updateAllTitle: Aggiornare le macchine non aggiornate?
     updateAllUnknown: Impossibile verificare, quindi resta invariato
     updateAvailable: Aggiornamento disponibile
-    updateAvailableMove: Aggiornamento disponibile (v{0} → v)
+    updateAvailableMove: Aggiornamento disponibile (v{0} → v{1})
     updating: Aggiornamento…
   newSession:
     blank: Inizia una chat vuota
@@ -4658,7 +4741,7 @@ redesign:
     choosingFolder: Scelta della cartella…
     createAndMove: Crea e sposta
     createForAgent: Crea un progetto per {0}.
-    createForAgentAndMove: Crea un progetto per {0} e sposta .
+    createForAgentAndMove: Crea un progetto per {0} e sposta {1}.
     createProject: Crea progetto
     createTitle: Crea un nuovo progetto
     createdToast: "{0} creato."
@@ -4746,6 +4829,7 @@ redesign:
     editTitle: Modifica “{0}”
     emptyDescription: Lascia che un agente faccia qualcosa da solo agli orari che scegli e ti invii i risultati.
     everyRunKept: Ogni esecuzione viene anche conservata in Esecuzioni
+    externalSchedulerHint: Usa un pianificatore esterno. Da qui Hermes non può verificare lo stato di questa esecuzione.
     firstRun: "Prima esecuzione: {0}"
     frequencies:
       custom: Personalizzato
@@ -4759,6 +4843,7 @@ redesign:
     fromTemplate: "Da modello: {0}"
     groups:
       attention: Richiede attenzione
+      external: Pianificatore esterno
       finished: Concluse
       paused: In pausa
       scheduled: Pianificate
@@ -4822,10 +4907,10 @@ redesign:
       everyMinutes: Ogni {0} minuti
       hourly: Ogni ora
       hourlyAt: Ogni ora a :{0}
-      monthly: "Il giorno {0} di ogni mese alle "
-      once: "Una volta, il {0} alle "
+      monthly: Il giorno {0} di ogni mese alle {1}
+      once: Una volta, il {0} alle {1}
       weekdays: Dal lunedì al venerdì alle {0}
-      weekly: "Ogni {0} alle "
+      weekly: Ogni {0} alle {1}
     scheduleRequired: Scegli quando deve girare.
     scriptRoutine: Esegue uno script da solo, senza l’agente.
     search: Cerca routine
@@ -5007,8 +5092,8 @@ redesign:
     menuLive: Le chiamate usano la voce in tempo reale ({0})
     menuLiveHint: La voce live richiede un account Nous con accesso a pagamento, un accesso ChatGPT, o una chiave OpenAI, xAI o Gemini
     needsKey: "Richiede: chiave API {0}"
-    needsNousOrSignInOrKey: "Richiede: accesso Nous, accesso {0} o chiave API "
-    needsSignInOrKey: "Richiede: accesso a {0} o chiave API "
+    needsNousOrSignInOrKey: "Richiede: accesso Nous, accesso {0} o chiave API {1}"
+    needsSignInOrKey: "Richiede: accesso a {0} o chiave API {1}"
     notReady: Non configurato
     ready: Pronto
     readyNous: "Pronto: accesso effettuato a Nous"
