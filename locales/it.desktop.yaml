@@ -651,6 +651,10 @@ assistant:
         remove: Rimossa un’attività
         resume: Ripresa un’attività
         update: Aggiornata un’attività
+    delegateCancelled: "{0} annullati"
+    delegateDone: "{0} di {1} completati"
+    delegateRunning: "{0} in corso"
+    delegateWaiting: "{0} in attesa"
     failedCalls: "{0} chiamate a strumenti non riuscite"
     failedMany: "{0} passi non sono riusciti"
     failedOne: 1 passo non è riuscito
@@ -7109,18 +7113,35 @@ settings:
     activeBackend: Attivo
     activeBackendHint: Questo è il tuo backend attivo
     browserRealProfile:
-      description: Copia gli accessi e i cookie del tuo browser predefinito in uno snapshot gestito con cui naviga l’agente. Il tuo profilo in uso non viene mai aperto direttamente. Si applica alle nuove sessioni.
+      description: Copia gli accessi e i cookie del tuo browser in uno snapshot gestito con cui naviga l’agente, e li usa anche per il browser integrato. Il tuo profilo in uso non viene mai aperto direttamente. Si applica alle nuove sessioni.
       disabledMessage: Lo snapshot del profilo verrà eliminato; le nuove sessioni usano un browser pulito.
       disabledTitle: Navigazione con profilo reale disattivata
-      enabledMessage: Le nuove sessioni navigheranno con uno snapshot del tuo profilo predefinito del browser.
+      enabledMessage: Le nuove sessioni navigheranno con uno snapshot del tuo profilo del browser.
       enabledTitle: Navigazione con profilo reale attivata
       failedSave: Impossibile salvare l’impostazione del profilo reale
+      importingSignins: Importazione degli accessi…
       label: Usa il mio profilo reale del browser
+      picker:
+        browserDescription: Il browser installato da cui l’agente prende gli accessi.
+        browserLabel: Browser
+        browsingAs: Navigazione come {0}
+        failedLoad: Impossibile elencare i browser installati
+        lastUsed: Ultimo usato
+        lastUsedNamed: Ultimo usato ({0})
+        noAccess: Nessun accesso
+        noAccessHelp: Hermes non può leggere i file di {0}. Correggi i permessi o scegli un altro browser.
+        noProfile: Mai avviato
+        notInstalled: Non installato
+        profileDescription: Il profilo da usare in quel browser. I suoi cookie decidono con quali account naviga l’agente.
+        profileLabel: Profilo del browser
+        systemDefault: Predefinito di sistema
+        systemDefaultNamed: Predefinito di sistema ({0})
       prompt:
-        body: Lascia che Hermes navighi con uno snapshot del tuo profilo predefinito del browser, così i siti si aprono con l’accesso già effettuato.
+        body: Lascia che Hermes navighi con uno snapshot del tuo profilo del browser, così i siti si aprono con l’accesso già effettuato, sia per l’agente sia nel browser integrato.
         bulletLiveProfile: Il tuo profilo del browser in uso non viene mai aperto direttamente.
         bulletLocal: Nulla esce da questo computer.
         bulletSnapshot: Cookie e accessi vengono copiati in uno snapshot gestito.
+        bulletTarget: Usa {0}. Puoi cambiarlo quando vuoi nelle Impostazioni.
         dontShowAgain: Non mostrare più
         enable: Usa il mio profilo
         notNow: Non ora
@@ -7549,10 +7570,44 @@ shell:
     openStarmap: Apri grafo della memoria
     openWebhooks: Apri webhooks
     planUsageTitle: "{0} di utilizzo del piano usati · si azzera tra {1} · apri Fatturazione"
-    promptCacheCold: Cache fredda
-    promptCacheColdTitle: "La cache del prompt è fredda: il prossimo messaggio rielabora l’intero prompt al prezzo pieno"
-    promptCacheLive: Cache attiva
-    promptCacheLiveTitle: "La cache del prompt è attiva fino alle {0}: il prossimo messaggio la riusa, quindi costa meno e parte più in fretta"
+    promptCache:
+      cold: Cache fredda
+      coldTitle: "La cache del prompt è fredda: il prossimo messaggio rielabora l’intero prompt al prezzo pieno"
+      live: Cache attiva
+      liveTitle: "La cache del prompt è attiva fino alle {0}: il prossimo messaggio la riusa, quindi costa meno e parte più in fretta"
+      missCause:
+        compaction: compressione
+        effort_changed: livello di ragionamento cambiato
+        expired: cache scaduta
+        history_changed: messaggi precedenti cambiati
+        new_session: nuova chat
+        route_change: cambio di modello o di route
+        scope_changed: ambito della cache cambiato
+        system_changed: prompt di sistema cambiato
+        thinking_changed: modalità di ragionamento cambiata
+        tools_changed: elenco degli strumenti cambiato
+        unexplained: nessun cambiamento trovato da parte di Hermes
+        upstream_changed: risposta servita da un altro upstream
+      missChildren: "Subagenti: {0} previsti · {1} imprevisti"
+      missConfidence:
+        expected: previsto
+        likely: probabile
+        possible: possibile
+        unknown: causa sconosciuta
+      missCounts: "Ricostruzioni previste: {0} · mancati riusi imprevisti: {1}"
+      missHeading: Ultimo mancato riuso della cache
+      missLastTokens: "Token letti: {0} · scritti: {1} (dati del provider)"
+      missNone: Finora nessun mancato riuso in questa chat.
+      missRecached: "Token non letti dalla cache: ~{0} (stima di Hermes)"
+      missReplyUnreported: L’ultima risposta non riporta le letture dalla cache.
+      missUnreported: Questo provider non riporta le letture dalla cache, quindi un mancato riuso non si può rilevare.
+      missWriteUnknown: non riportato
+      missWritten: "Token scritti per mancati riusi imprevisti: {0} (dati del provider)"
+      scopeChild: Riguarda questo subagente. I keep-alive non sono conteggiati.
+      scopeMain: Riguarda questa chat. I keep-alive non sono conteggiati.
+      toggle: Cache del prompt
+      unknown: Cache
+      unknownTitle: "Questa route non indica quanto dura la cache del prompt: apri per vedere l’ultimo mancato riuso"
     providerModelTitle: "{0} · {1}"
     releaseAvailable: La versione {0} è disponibile.
     resetStatusbar: Ripristina i valori predefiniti
@@ -7577,7 +7632,6 @@ shell:
     toggleContextUsage: Misuratore di contesto
     toggleFreeTier: Piano gratuito
     togglePlanUsage: Utilizzo del piano
-    togglePromptCache: Cache del prompt
     toggleRunningTimer: Timer di turno
     toggleSessionTimer: Timer di sessione
     toggleTerminal: Terminale
