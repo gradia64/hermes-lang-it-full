@@ -3770,6 +3770,9 @@ redesign:
     whatItCanUse: Cosa può usare
     whoItIs: Chi è
     workspacePageDescription: Dove lavora questo agente e come gira il suo codice.
+    bulkDone: "{0} attivati"
+    skills: Skills
+    workspace: Workspace
   agentSettings:
     approvalMode: Modalità di approvazione
     approvals: Accesso
@@ -3798,6 +3801,8 @@ redesign:
     unavailable: Non disponibile
     viewHistory: Vedi tutto in Cronologia
     voice: Voce
+    provider: Provider
+    skills: Skills
   agentSettingsEditor:
     access: Accesso
     browser: Browser e accessi
@@ -3860,6 +3865,7 @@ redesign:
       listening: Ascolto
       speaking: Parlato
     voiceModeDescription: Esistono due tipi di chiamata vocale. La voce live (GPT-Live, Grok Voice, Gemini Live) parla con te in tempo reale e affida attività reali all’agente; richiede un accesso a ChatGPT o xAI, oppure una chiave API di OpenAI, xAI o Gemini (una chiave API OpenAI costa $0,05 al minuto per il livello voce). La Voice Chat (non live) ti ascolta, lascia che l’agente risponda e poi legge la risposta ad alta voce, usando le impostazioni di riconoscimento vocale e sintesi vocale qui sotto.
+    runtime: Runtime
   agentSettingsLayout:
     groups:
       execution: Esecuzione
@@ -3952,6 +3958,8 @@ redesign:
     groups:
       device: Questo dispositivo
       text: Testo
+      chat: Chat
+      layout: Layout
     hideCodeDiffs:
       "0": Nascondi i diff del codice
       "1": Mostra le modifiche ai file come riepilogo su una riga di righe aggiunte e rimosse.
@@ -4019,6 +4027,7 @@ redesign:
   capabilitiesPage:
     "0": "Tutto ciò che Hermes può usare: cosa esiste, cosa è consentito e cosa ha l’accesso."
     "1": " Per attivare o disattivare qualcosa per un singolo agente, apri "
+    "2": .
   chatItems:
     allItems: Tutti gli elementi
     artifactsIntro: Pagine, grafici e codice lungo creati in questa chat. Una nuova versione dello stesso pezzo resta in un’unica card.
@@ -4035,7 +4044,9 @@ redesign:
       all: Tutti
       artifacts: Libreria
       files: File
+      web: Web
     tabsLabel: Elementi della chat
+    version: v{0}
   cloudMachines:
     accountMenu: "Opzioni account: {0}"
     accountProvider: L’accesso Nous di questo Hermes
@@ -4068,6 +4079,7 @@ redesign:
       temporarily_unavailable: Hermes Cloud è temporaneamente non disponibile. Riprova tra un momento.
       unknown: Qualcosa è andato storto. Riprova.
       unknown_account: Questa macchina appartiene a un account Nous a cui Hermes non è più connesso. Aggiorna l’elenco.
+      insufficient_balance: Per avviare una macchina serve un saldo di almeno $NaN. Aggiungi crediti su Nous Portal, poi riprova.
     health:
       degraded: Degradato
       unhealthy: Non funzionante
@@ -4107,11 +4119,16 @@ redesign:
       stopped: Fermo
     tooOld: Questa versione di Hermes è troppo vecchia per elencare le tue macchine Cloud. Aggiornala per vederle qui.
     waking: Risveglio {0}… può richiedere fino a un minuto.
+    disconnectConfirmDesc: “{0}” verrà disconnessa da questa app e questa finestra tornerà a Questo dispositivo. Hermes non la riaggiungerà automaticamente e puoi riconnetterla qui quando vuoi. Il tuo account Nous resta connesso.
+    disconnectHandSavedDesc: “{0}” verrà rimosso da questa app e questa finestra tornerà a Questo dispositivo. Il tuo account Nous resta connesso.
+    rowTeam: Hermes Cloud · {0}
+    title: Hermes Cloud
   connections:
     badges:
       destructive: Distruttivo
       read: Lettura
       write: Scrittura
+      "off": "Off"
     bulk:
       someOn: Alcuni attivi
       turnAllOff: Disattiva tutto
@@ -4148,6 +4165,7 @@ redesign:
         subtitle: Crea, ospita e monitora.
       google:
         subtitle: Gmail, Calendar, Drive e il resto del tuo account Google.
+        name: Google
       model-providers:
         name: Provider di modelli
         subtitle: Accedi a un abbonamento IA e usa i suoi modelli in Hermes.
@@ -4278,6 +4296,8 @@ redesign:
       toolsCount: "{0} strumenti"
       waiting: In attesa dell’accesso
       waitingFor: In attesa di {0}…
+      account: Account
+      numberedAccount: "{0} ({1})"
     subgroups:
       ai-media-presentations: IA, media e presentazioni
       ai-subscriptions: Abbonamenti IA
@@ -4302,6 +4322,7 @@ redesign:
       spend-investing-crypto: Spese, investimenti e cripto
       travel: Viaggi
       websites-assets: Siti web e risorse
+      google-workspace: Google Workspace
     toast:
       connected: "{0} è connesso."
       disconnected: "{0} è disconnesso."
@@ -4345,6 +4366,7 @@ redesign:
       toolNamePrefix: "Nome strumento:"
       whatItDoes: Cosa fa
       whatItDoesHint: Scegline uno o più. Tutti cancella le altre scelte.
+      areaChipLabel: Area
   designSystem:
     accent: Accento
     components: Componenti
@@ -4365,12 +4387,15 @@ redesign:
       space: Spazio e layout
       tailwind: Utility
       type: Tipografia
+      bridge: Bridge
     groups:
       actions: Azioni
       icons: Icone
       inputs: Input
       overlays: Overlay
       text: Testo
+      feedback: Feedback
+      layout: Layout
     light: Chiaro
     mode: Modalità
     notShown: Non mostrato
@@ -4423,6 +4448,7 @@ redesign:
       renamed: "{0}, ora {1}"
       subtitle: Nomi nuovi, concetti familiari. Seleziona una riga per trovare la sua nuova casa.
       title: Hermes ha un nuovo aspetto
+      atLeast: "{0}+"
     routineResult:
       action: Apri
       description: "{0} · terminato {1}"
@@ -4479,6 +4505,7 @@ redesign:
       signUp: Registrati per iniziare
       title: Posso farlo
       you: Tu
+      hermes: Hermes
     landing:
       awayLine: Le tue chat e la Library sono qui quando ti servono.
       awayTitle: Che piacere rivederti.
@@ -4545,6 +4572,8 @@ redesign:
             sword: Spada
             throne: Trono
             wing: Ala
+            karborn: Karborn
+            vanilla: Vanilla
           selected: Selezionato
           title: Rendilo bello
         back: Indietro
@@ -4567,6 +4596,7 @@ redesign:
         dismiss: Chiudi
         open: Apri nel browser
         title: Hermes funziona anche nel browser
+      eyebrow: Hermes Agent
     tray:
       checkIn:
         action: Apri
@@ -4604,6 +4634,8 @@ redesign:
       location: Posizione
       name: Nome
       path: Percorso
+      chat: Chat
+      url: URL
     copyPath: Copia percorso
     download: Scarica
     emptyDescription: Immagini, file e link dalle tue chat recenti compaiono qui.
@@ -4618,6 +4650,7 @@ redesign:
     meta:
       created: Creato
       path: Percorso
+      chat: Chat
     nextImage: Immagine successiva
     nextPage: Pagina successiva
     noMatchesDescription: Qui niente corrisponde a “{0}”.
@@ -4646,6 +4679,7 @@ redesign:
     viewAll: Vedi tutto
     zoomIn: Ingrandisci
     zoomOut: Riduci zoom
+    range: "{0}–{1} di {2} non definito"
   lightRipgrep:
     cancelled: Download annullato.
     description: Scarica ripgrep da GitHub per cercare nei file con rg. Possono usarlo tutti gli agenti autorizzati a usare il terminale su questo computer. L’installazione non concede alcun accesso al dispositivo.
@@ -4706,6 +4740,7 @@ redesign:
     updateAvailable: Aggiornamento disponibile
     updateAvailableMove: Aggiornamento disponibile (v{0} → v{1})
     updating: Aggiornamento…
+    version: v{0}
   newSession:
     blank: Inizia una chat vuota
     blankHint: Usa l’agente predefinito su questa macchina.
@@ -4731,6 +4766,7 @@ redesign:
     branchOf: ramo di {0}
     branchedFrom:
       before: "Derivato da "
+      after: ""
     moreBranches: Altre {0} diramazioni
     openParentChat: "Apri la chat genitore: {0}"
     untitledChat: Chat senza titolo
@@ -4932,9 +4968,11 @@ redesign:
       daily: Giornaliere
       general: Generali
       weekly: Settimanali
+      email: Email
     templateHint: Scegli dai template
     templatesFailed: Impossibile caricare i modelli.
     undoFailed: "{0} è tornato, ma non è stato possibile riprenderlo. È in pausa."
+    template: Template
   settingsHome:
     agentSettingsLink: Vai alle impostazioni dell’agente
     banner:
