@@ -7232,7 +7232,7 @@ settings:
       unavailableTitle: I comandi del terminale non sono disponibili
       useLocal: Usa Local
     useBackend: Usa questo backend
-    webCapabilitySelectedMessage: "{0} ora si occupa di dell’estrazione di contenuti web."
+    webCapabilitySelectedMessage: "{0} ora gestisce la funzione web selezionata."
     webCapabilityUnset: non definito
     webExtractActive: "Estrazione: {0}"
     webSearchActive: "Ricerca: {0}"
