@@ -5,7 +5,7 @@ hand-reviewed typed catalog maintained in
 [gradia64/hermes-agent](https://github.com/gradia64/hermes-agent/tree/gradia-desktop-it)
 (branch `gradia-desktop-it`).
 
-- `locales/it.desktop.yaml`: 7,917 of 7,956 desktop keys, including the
+- `locales/it.desktop.yaml`: 8,018 of 8,057 desktop keys, including the
   redesigned shell's copy modules (`redesign.*`). The rest fall back to English:
   see [Missing keys](#missing-keys).
 - Core (CLI/gateway) and TUI Italian are **already bundled with Hermes** and are
