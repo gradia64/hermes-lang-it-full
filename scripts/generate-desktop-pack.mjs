@@ -19,9 +19,11 @@ const yaml = require('js-yaml')
 
 // Bundle the TS catalog with the checkout's own toolchain. String-concat only:
 // the entry below cannot contain template literals (it is itself a template).
+const enPath = JSON.stringify(resolve(desktop, 'src/i18n/en.ts'))
 const itPath = JSON.stringify(resolve(desktop, 'src/i18n/it.ts'))
 const redesignPath = JSON.stringify(resolve(desktop, 'src/i18n/redesign-copy-keys.ts'))
 const entry = [
+  "import { en } from " + enPath,
   "import { itOverrides } from " + itPath,
   "import { REDESIGN_COPY_MODULES } from " + redesignPath,
   "const flat = (obj, prefix = '') => {",
@@ -34,6 +36,19 @@ const entry = [
   "  return out",
   "}",
   "const leaves = {}",
+  "// Paths whose one template would state a branch as fact: an argument only picks the wording (on/off),",
+  "// or the template lost a value English prints ('search' | 'extract').",
+  "const branchy = []",
+  "const call = (fn, args) => { try { return fn(...args) } catch { return undefined } }",
+  "const picks = (fn, probes) => probes.some((_, i) => {",
+  "  const [on, off] = [true, false].map(flag => call(fn, probes.map((probe, j) => (j === i ? flag : probe))))",
+  "  return typeof on === 'string' && typeof off === 'string' && on !== off && !/true/.test(on) && !/false/.test(off)",
+  "})",
+  "const loses = (path, probes, out) => {",
+  "  const fn = path.split('.').reduce((node, key) => node?.[key], en)",
+  "  const source = typeof fn === 'function' ? call(fn, probes) : undefined",
+  "  return typeof source === 'string' && probes.some(probe => source.includes(probe) && !out.includes(probe))",
+  "}",
   "for (const [path, value] of flat(itOverrides)) {",
   "  if (path.startsWith('intro.')) continue // display-only, lives in the app",
   "  if (typeof value === 'function') {",
@@ -45,6 +60,7 @@ const entry = [
   "    // object, replace the function and break the consumer's call. Omit it",
   "    // so the English fallback wins.",
   "    if (typeof out !== 'string') continue",
+  "    if (picks(value, probes) || loses(path, probes, out)) branchy.push(path)",
   "    leaves[path] = out.replace(/\\u00A7(\\d+)\\u00A7/g, (_, i) => '{' + i + '}')",
   "  } else if (Array.isArray(value)) {",
   "    continue // the pack format is text-only; arrays fall back to English",
@@ -73,7 +89,7 @@ const entry = [
   "  if (mine !== undefined && mine !== leaf(en)) leaves[path] = mine",
   "}",
   "for (const module of REDESIGN_COPY_MODULES) differs(module('it'), module.english, 'redesign.' + module.namespace)",
-  "console.log(JSON.stringify(leaves))"
+  "console.log(JSON.stringify({ branchy, leaves }))"
 ].join('\n')
 const tmpIn = resolve('scripts/.gen-entry.mjs')
 writeFileSync(tmpIn, entry)
@@ -81,11 +97,19 @@ const tmpOut = resolve('scripts/.gen-bundle.mjs')
 execFileSync('npx', ['esbuild', tmpIn, '--bundle', '--format=esm', '--platform=node',
   '--alias:@=' + resolve(desktop, 'src'), '--outfile=' + tmpOut, '--log-level=error'],
   { cwd: desktop, stdio: 'inherit' })
-const leaves = JSON.parse(execFileSync('node', [tmpOut], { encoding: 'utf8' }))
+const { branchy, leaves } = JSON.parse(execFileSync('node', [tmpOut], { encoding: 'utf8' }))
 
-// Copy whose function picks a branch the pack cannot see (on/off, a missing amount) is skipped above.
+// Copy whose function picks a branch the pack cannot see (on/off, a missing amount).
 // These say less than the fork's Italian but hold for every branch, so the pack still reads in Italian.
+// `null` ships nothing: the state is the message, and the English function still tells it right.
 const BRANCH_FREE = {
+  'commandCenter.pets.toggleFailed': 'Impossibile attivare o disattivare la mascotte.',
+  'composer.voiceAccessNous': 'Crediti Nous: serve un account Nous a pagamento',
+  'desktop.yoloSystem': null,
+  'notifications.voice.authFallbackToNous': 'Questa chiamata {0} usa i tuoi crediti Nous (a pagamento al secondo).',
+  'notifications.voice.subscriptionRefused':
+    '{0} non si è avviato con il tuo piano {1}: la franchigia vocale è esaurita o la voce non è inclusa. Per continuare a parlare serve una chiave API di {2}.',
+  'promptNotices.sessionCommands.titleSet': 'Titolo della sessione impostato: {0}',
   'redesign.agentOverview.bulkDone': 'Elementi modificati: {0}',
   'redesign.cloudMachines.disconnectConfirmDesc':
     '“{0}” verrà disconnessa da questa app. Hermes non la riaggiungerà da solo e puoi riconnetterla qui quando vuoi. Il tuo account Nous resta connesso.',
@@ -93,11 +117,23 @@ const BRANCH_FREE = {
     '“{0}” verrà rimossa da questa app. Il tuo account Nous resta connesso.',
   'redesign.cloudMachines.errors.insufficient_balance':
     'Il saldo è troppo basso per avviare una macchina. Aggiungi crediti su Nous Portal, poi riprova.',
-  'redesign.library.range': '{0}–{1} di {2}'
+  'redesign.library.range': '{0}–{1} di {2}',
+  'settings.model.moaReferenceToggle': 'Attiva o disattiva il riferimento {1}',
+  'settings.plugins.installModal.skillsReady': 'Skill pronte: {0}',
+  // Wording by BTekV4 (#3).
+  'settings.toolsets.webCapabilitySelectedMessage': '{0} ora gestisce la funzione web selezionata.',
+  'sidebar.projects.toggle': 'Mostra o nascondi le sessioni di {0}',
+  'skills.hub.installBlockedMessage':
+    'L’analisi di sicurezza ha segnalato pattern di rischio da esaminare. Leggi l’analisi prima di decidere se ti fidi dell’autore.',
+  'skills.toggleToolset': 'Attiva o disattiva il set di strumenti {0}',
+  'ui.sidebar.toggle': 'Mostra o nascondi la barra laterale',
+  'webhooks.toggleFailed': 'Impossibile attivare o disattivare "{0}"'
 }
+const uncovered = branchy.filter(path => !(path in BRANCH_FREE))
+if (uncovered.length) throw new Error('one template would freeze a branch, add to BRANCH_FREE: ' + uncovered.join(', '))
 for (const [path, value] of Object.entries(BRANCH_FREE)) {
-  if (path in leaves) throw new Error(path + ' is generated now: drop it from BRANCH_FREE')
-  leaves[path] = value
+  if (value === null) delete leaves[path]
+  else leaves[path] = value
 }
 const broken = Object.keys(leaves).filter(path => /\bNaN\b|\bundefined\b|\[object /.test(leaves[path]))
 if (broken.length) throw new Error('probe text leaked into: ' + broken.join(', '))

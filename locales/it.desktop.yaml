@@ -1245,7 +1245,7 @@ commandCenter:
     placeholder: Cerca mascotte…
     staleBackend: Riavvia Hermes per usare le mascotte; il backend è precedente a questa funzione.
     title: Mascotte
-    toggleFailed: Impossibile attivare la mascotte.
+    toggleFailed: Impossibile attivare o disattivare la mascotte.
     turnOff: Disattiva
     turnOn: Attiva
   pinSession: Fissa sessione
@@ -1581,7 +1581,7 @@ composer:
   voiceAccessNextSubscription: "Prossima chiamata: il tuo piano {0}"
   voiceAccessNoSubscription: "{0} non prevede l’accesso con un account: usa la tua chiave API di {1}."
   voiceAccessNotSignedIn: "Accesso a {0}: non collegato"
-  voiceAccessNous: "Crediti Nous: disponibili (account Nous a pagamento)"
+  voiceAccessNous: "Crediti Nous: serve un account Nous a pagamento"
   voiceAccessNousOnly: Solo crediti Nous
   voiceAccessNousRefresh: "Crediti Nous: l’accesso a Nous si rinnova quando parte una chiamata"
   voiceAccessSignedIn: "Accesso a {0}: collegato"
@@ -2188,7 +2188,6 @@ desktop:
   warningLine: "avviso: {0}"
   yoloArmed: YOLO attivato per questa chat
   yoloOff: YOLO disattivato
-  yoloSystem: YOLO attivato per questa sessione
   yoloTitle: YOLO
   yoloToggleFailed: Impossibile cambiare lo stato di YOLO
   zoomIn: Ingrandisci
@@ -3085,7 +3084,7 @@ notifications:
     ackWeb: Controllo subito.
     authFallbackQuota: La franchigia vocale di {1} è esaurita, quindi questa chiamata {0} usa la tua chiave API di {2} (a pagamento al minuto).
     authFallbackRefused: Il tuo piano {1} ha rifiutato {0}, quindi questa chiamata usa la tua chiave API di {2} (a pagamento al minuto).
-    authFallbackToNous: La tua chiave API di {2} non ha potuto gestire questa chiamata {0}, quindi usa i tuoi crediti Nous (a pagamento al secondo).
+    authFallbackToNous: Questa chiamata {0} usa i tuoi crediti Nous (a pagamento al secondo).
     autoFallback: "{0} non si è avviato con il tuo account {1}, quindi Automatico usa {2} per questa chiamata."
     configureSpeechToText: Configura la conversione da voce a testo per usare la modalità vocale.
     couldNotStartSession: Impossibile avviare la sessione vocale
@@ -3125,7 +3124,7 @@ notifications:
     speechKeyRejected: "Impossibile leggere ad alta voce le risposte: {0} ha rifiutato la chiave. Correggila in Impostazioni > Voce."
     speechProviderUnknown: il servizio vocale
     speechUnavailable: "Impossibile leggere ad alta voce le risposte: per questo agente non è configurata nessuna voce. Le risposte restano nella chat."
-    subscriptionRefused: "{0} non si è avviato con il tuo piano {1}: la franchigia vocale è esaurita o la voce non è inclusa. Passa {0} alla tua chiave API di {2} per continuare a parlare."
+    subscriptionRefused: "{0} non si è avviato con il tuo piano {1}: la franchigia vocale è esaurita o la voce non è inclusa. Per continuare a parlare serve una chiave API di {2}."
     transcriptionFailed: Trascrizione vocale non riuscita
     transcriptionUnavailable: La trascrizione vocale non è ancora disponibile.
     tryRecordingAgain: Prova a registrare di nuovo.
@@ -3648,7 +3647,7 @@ promptNotices:
     steerRejected: "steer rifiutato: nessun turno attivo, messo in coda per il prossimo turno"
     steerUsage: "uso: /steer <prompt>"
     titleCleared: Titolo della sessione cancellato.
-    titleSet: "Titolo della sessione impostato: {0} (in coda mentre la sessione si inizializza)"
+    titleSet: "Titolo della sessione impostato: {0}"
     undidOne: "annullato {0} messaggio: il messaggio rimosso è nel compositore"
     undidOther: "annullati {0} messaggi: il messaggio rimosso è nel compositore"
     undoNothing: niente da annullare
@@ -6661,7 +6660,7 @@ settings:
     moaPreset: Preset
     moaReferenceHint: consiglia una volta per turno per impostazione predefinita
     moaReferenceTitle: Riferimento {0}
-    moaReferenceToggle: Disattiva il riferimento {1}
+    moaReferenceToggle: Attiva o disattiva il riferimento {1}
     moaSetDefault: Imposta come predefinito
     moaTitle: Mixture of Agents
     model: Modello
@@ -6997,7 +6996,7 @@ settings:
       securityIntro: Installa solo da fonti attendibili; controlla il repository qui sotto se vuoi vedere cosa verrà aggiunto.
       selectComponent: Seleziona almeno un componente da installare.
       serverNotConnected: "Il server MCP {0} non è connesso: {1}"
-      skillsReady: 3 skills pronte
+      skillsReady: "Skill pronte: {0}"
       sourceHeading: Codice sorgente
       sourceMoved: Il repository è cambiato da quando l'hai esaminato. Esamina la nuova versione (commit {0}) prima di installarla.
       title: Installa plugin
@@ -7332,7 +7331,7 @@ settings:
       unavailableTitle: I comandi del terminale non sono disponibili
       useLocal: Usa Local
     useBackend: Usa questo backend
-    webCapabilitySelectedMessage: "{0} ora si occupa di dell’estrazione di contenuti web."
+    webCapabilitySelectedMessage: "{0} ora gestisce la funzione web selezionata."
     webCapabilityUnset: non definito
     webExtractActive: "Estrazione: {0}"
     webSearchActive: "Ricerca: {0}"
@@ -7920,7 +7919,7 @@ sidebar:
     staleBackend: "Aggiorna il backend di Hermes per creare progetti: il tuo backend è più vecchio di questa applicazione desktop (Impostazioni → Aggiornamenti → Backend)."
     startWork: Nuovo worktree
     startWorkFailed: Impossibile creare il worktree
-    toggle: Mostra le sessioni di {0}
+    toggle: Mostra o nascondi le sessioni di {0}
     undoHide: Annulla
     worktreeProjectLabel: Progetto
     worktreeProjectNone: Nessun progetto con cartella
@@ -8080,7 +8079,7 @@ skills:
     files: File
     findings: "{0} riscontri"
     install: Installa
-    installBlockedMessage: L’analisi di sicurezza ha segnalato pattern di rischio da esaminare e la skill proviene da una fonte non verificata. Leggi l’analisi prima di decidere se ti fidi dell’autore.
+    installBlockedMessage: L’analisi di sicurezza ha segnalato pattern di rischio da esaminare. Leggi l’analisi prima di decidere se ti fidi dell’autore.
     installBlockedTitle: Impossibile installare {0}
     installStarted: Installazione di {0}…
     installed: Installato
@@ -8289,7 +8288,7 @@ skills:
   tabPlugins: Plugin
   tabSkills: Skills
   tabToolsets: Set di strumenti
-  toggleToolset: Attiva/disattiva set di strumenti {0} attivato
+  toggleToolset: Attiva o disattiva il set di strumenti {0}
   toolSecretsHint: Chiavi API, endpoint e provider usati da questo agente. Gli accessi ai provider possono essere condivisi tra agenti; gli account dei connettori ospitati sono condivisi dagli agenti che usano lo stesso account Nous.
   toolsetDisabled: Set disattivato
   toolsetEnabled: Set attivato
@@ -8565,7 +8564,7 @@ ui:
   sidebar:
     description: Mostra la barra laterale mobile.
     title: Barra laterale
-    toggle: Mostra barra laterale
+    toggle: Mostra o nascondi la barra laterale
 updates:
   allSetTitle: Tutto pronto
   appName: Hermes
@@ -8810,7 +8809,7 @@ webhooks:
     gitlab: GitLab
     linear: Linear
   subscriptions: Abbonamenti ({0})
-  toggleFailed: Impossibile attivare "{0}"
+  toggleFailed: Impossibile attivare o disattivare "{0}"
   webhookUrl: URL del webhook
 zones:
   closeAll: Chiudi tutto

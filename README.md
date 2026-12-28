@@ -5,7 +5,7 @@ hand-reviewed typed catalog maintained in
 [gradia64/hermes-agent](https://github.com/gradia64/hermes-agent/tree/gradia-desktop-it)
 (branch `gradia-desktop-it`).
 
-- `locales/it.desktop.yaml`: 8,018 of 8,057 desktop keys, including the
+- `locales/it.desktop.yaml`: 8,017 of 8,057 desktop keys, including the
   redesigned shell's copy modules (`redesign.*`). The rest fall back to English:
   see [Missing keys](#missing-keys).
 - Core (CLI/gateway) and TUI Italian are **already bundled with Hermes** and are
@@ -25,7 +25,9 @@ or breaks a sentence:
 - **Functions that pick a sentence** from an on/off flag or a missing amount: one
   `{0}` template cannot follow the choice, and filling it in by hand gives
   "$NaN" or "3 attivati" when three were turned off. Those listed in
-  `BRANCH_FREE` in the generator ship a shorter sentence that is always true.
+  `BRANCH_FREE` in the generator ship a shorter sentence that is always true,
+  or stay in English where the state is the whole message (YOLO on/off). The
+  generator stops if a new function of this kind is not listed there.
 
 To fix or add a translation, open an issue or a pull request with the key and
 the Italian text: it goes into the fork's catalog or the generator, and the next
