@@ -103,6 +103,8 @@ const { branchy, leaves } = JSON.parse(execFileSync('node', [tmpOut], { encoding
 // These say less than the fork's Italian but hold for every branch, so the pack still reads in Italian.
 // `null` ships nothing: the state is the message, and the English function still tells it right.
 const BRANCH_FREE = {
+  'assistant.thread.errorCodes.local_model_not_found.title': 'Modello locale non trovato su questo computer: {1}',
+  'boot.errors.gatewayStopped': 'Hermes è fermo sulla macchina {0}',
   'commandCenter.pets.toggleFailed': 'Impossibile attivare o disattivare la mascotte.',
   'composer.voiceAccessNous': 'Crediti Nous: serve un account Nous a pagamento',
   'desktop.yoloSystem': null,
@@ -118,14 +120,21 @@ const BRANCH_FREE = {
   'redesign.cloudMachines.errors.insufficient_balance':
     'Il saldo è troppo basso per avviare una macchina. Aggiungi crediti su Nous Portal, poi riprova.',
   'redesign.library.range': '{0}–{1} di {2}',
+  'redesign.voiceKinds.gptTerms':
+    'Accesso ChatGPT o chiave API OpenAI ($0.05/min per la voce). Dove disponibile, anche accesso Nous a pagamento (crediti addebitati al secondo).',
   'settings.model.moaReferenceToggle': 'Attiva o disattiva il riferimento {1}',
   'settings.plugins.installModal.skillsReady': 'Skill pronte: {0}',
   // Wording by BTekV4 (#3).
   'settings.toolsets.webCapabilitySelectedMessage': '{0} ora gestisce la funzione web selezionata.',
+  'rightSidebar.terminalExitedBody':
+    'Shell terminata. Premi Invio per avviarne una nuova; l’output precedente resta disponibile.',
   'sidebar.projects.toggle': 'Mostra o nascondi le sessioni di {0}',
   'skills.hub.installBlockedMessage':
     'L’analisi di sicurezza ha segnalato pattern di rischio da esaminare. Leggi l’analisi prima di decidere se ti fidi dell’autore.',
   'skills.toggleToolset': 'Attiva o disattiva il set di strumenti {0}',
+  // The count of new folders is the warning: reverting deletes them with everything inside.
+  'statusStack.coding.revertAllCount':
+    'Modifiche che verranno scartate: {0}. Nuove cartelle eliminate con tutto il contenuto: {1}.',
   'ui.sidebar.toggle': 'Mostra o nascondi la barra laterale',
   'webhooks.toggleFailed': 'Impossibile attivare o disattivare "{0}"'
 }
